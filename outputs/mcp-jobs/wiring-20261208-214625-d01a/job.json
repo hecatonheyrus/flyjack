@@ -1,0 +1,17 @@
+{
+  "job_id": "wiring-20261208-214625-d01a",
+  "kind": "wiring",
+  "command": [
+    "/home/vadim/doomfly/.venv-neural/bin/python",
+    "-m",
+    "flyjack.wiring",
+    "--out",
+    "/home/vadim/flyjack/outputs/wiring/2026-12-08-mbon11-to-descending.json",
+    "--steps",
+    "4"
+  ],
+  "pid": 72154,
+  "started": "2026-12-08T21:46:25Z",
+  "memory_heavy": true,
+  "note": "out=outputs/wiring/2026-12-08-mbon11-to-descending.json"
+}

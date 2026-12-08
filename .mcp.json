@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "flyjack": {
+      "command": "/home/vadim/doomfly/.venv-neural/bin/python",
+      "args": ["-m", "flyjack.mcp_server"],
+      "cwd": "/home/vadim/flyjack",
+      "env": {"OPENBLAS_NUM_THREADS": "1"}
+    }
+  }
+}

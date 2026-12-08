@@ -1,0 +1,10 @@
+# Built from ~/claude/blackjack at setup time; not bundled (see docs/PROVENANCE.md)
+bridge/build/
+outputs/**/*.npz
+.venv*/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# MCP SDK installed locally for flyjack.mcp_server (see README)
+.mcp-deps/

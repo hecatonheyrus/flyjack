@@ -1,0 +1,49 @@
+{
+  "naive": {
+    "memory_after_training": {
+      "mock_bias": {}
+    },
+    "wall_seconds": 4.99345064163208,
+    "punishments": null
+  },
+  "plastic": {
+    "memory_after_training": {
+      "mock_bias": {
+        "(9792000, 9792000)": 0.44999999999999996,
+        "(19584000, 9792000)": 0.2,
+        "(9792000, 0)": -0.10000000000000002
+      }
+    },
+    "wall_seconds": 9.451965093612671,
+    "punishments": 153
+  },
+  "frozen": {
+    "memory_after_training": {
+      "mock_bias": {}
+    },
+    "wall_seconds": 7.477214336395264,
+    "punishments": 175
+  },
+  "shuffled": {
+    "memory_after_training": {
+      "mock_bias": {
+        "(19584000, 9792000)": 0.05000000000000002,
+        "(9792000, 0)": 0.10000000000000002,
+        "(9792000, 9792000)": 0.35
+      }
+    },
+    "wall_seconds": 7.812307119369507,
+    "punishments": 140
+  },
+  "reset": {
+    "memory_after_training": {
+      "mock_bias": {
+        "(19584000, 9792000)": 0.3,
+        "(9792000, 0)": -0.10000000000000002,
+        "(9792000, 9792000)": 0.5499999999999999
+      }
+    },
+    "wall_seconds": 8.76398777961731,
+    "punishments": 165
+  }
+}

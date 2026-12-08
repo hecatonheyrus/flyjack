@@ -1,0 +1,140 @@
+{
+  "interpretable_as_learning": false,
+  "diagnostic": true,
+  "brain": "mock-not-a-brain",
+  "arms": {
+    "frozen": {
+      "eval_hands": 300,
+      "decisions": 345,
+      "low_decisions": 63,
+      "high_decisions": 107,
+      "P_hit_low": 0.47619047619047616,
+      "P_hit_high": 0.42990654205607476,
+      "D": 0.046283934134401405,
+      "D_ci95": [
+        -0.10893468243916898,
+        0.1965507320700678
+      ],
+      "tie_fraction": 0.14202898550724638,
+      "mean_result_per_hand": -0.25666666666666665,
+      "mean_result_ci95": [
+        -0.36833333333333335,
+        -0.14666666666666667
+      ]
+    },
+    "naive": {
+      "eval_hands": 300,
+      "decisions": 356,
+      "low_decisions": 76,
+      "high_decisions": 114,
+      "P_hit_low": 0.4868421052631579,
+      "P_hit_high": 0.5263157894736842,
+      "D": -0.03947368421052627,
+      "D_ci95": [
+        -0.18333548436076522,
+        0.09691955878396533
+      ],
+      "tie_fraction": 0.1151685393258427,
+      "mean_result_per_hand": -0.3333333333333333,
+      "mean_result_ci95": [
+        -0.435,
+        -0.22666666666666666
+      ]
+    },
+    "plastic": {
+      "eval_hands": 300,
+      "decisions": 397,
+      "low_decisions": 74,
+      "high_decisions": 127,
+      "P_hit_low": 0.8783783783783784,
+      "P_hit_high": 0.29133858267716534,
+      "D": 0.587039795701213,
+      "D_ci95": [
+        0.4758002983802216,
+        0.6952963901342476
+      ],
+      "tie_fraction": 0.09319899244332494,
+      "mean_result_per_hand": -0.25166666666666665,
+      "mean_result_ci95": [
+        -0.36,
+        -0.14166666666666666
+      ]
+    },
+    "reset": {
+      "eval_hands": 300,
+      "decisions": 345,
+      "low_decisions": 60,
+      "high_decisions": 109,
+      "P_hit_low": 0.43333333333333335,
+      "P_hit_high": 0.4036697247706422,
+      "D": 0.029663608562691124,
+      "D_ci95": [
+        -0.1211878139883865,
+        0.1832974856609309
+      ],
+      "tie_fraction": 0.1536231884057971,
+      "mean_result_per_hand": -0.23,
+      "mean_result_ci95": [
+        -0.3383333333333333,
+        -0.11329166666666689
+      ]
+    },
+    "shuffled": {
+      "eval_hands": 300,
+      "decisions": 397,
+      "low_decisions": 70,
+      "high_decisions": 133,
+      "P_hit_low": 0.8571428571428571,
+      "P_hit_high": 0.5263157894736842,
+      "D": 0.3308270676691729,
+      "D_ci95": [
+        0.20475950279228972,
+        0.44323968661588276
+      ],
+      "tie_fraction": 0.11838790931989925,
+      "mean_result_per_hand": -0.25833333333333336,
+      "mean_result_ci95": [
+        -0.37,
+        -0.14833333333333334
+      ]
+    }
+  },
+  "contrasts": {
+    "plastic-frozen": {
+      "D_difference": 0.5407558615668115,
+      "ci95": [
+        0.345117717812444,
+        0.7339677493912522
+      ]
+    },
+    "plastic-shuffled": {
+      "D_difference": 0.2562127280320401,
+      "ci95": [
+        0.09458765234421779,
+        0.4233229960259785
+      ]
+    },
+    "reset-naive": {
+      "D_difference": 0.0691372927732174,
+      "ci95": [
+        -0.1453244385853498,
+        0.28122562194561695
+      ]
+    },
+    "plastic-naive": {
+      "D_difference": 0.6265134799117393,
+      "ci95": [
+        0.4579806547473391,
+        0.8106451083104689
+      ]
+    }
+  },
+  "criteria": {
+    "interpretable_run": false,
+    "plastic_beats_frozen": true,
+    "plastic_beats_shuffled": true,
+    "reset_erases": true
+  },
+  "learning_supported": false,
+  "verdict": "Learning not supported by this run. (Diagnostic or gate-failed run: not interpretable as learning whatever the numbers.)"
+}

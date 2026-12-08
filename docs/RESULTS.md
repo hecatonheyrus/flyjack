@@ -1,0 +1,182 @@
+# Results log
+
+Newest first. Every run is kept, including failures.
+
+## 2026-12-08 — Decoder response check (interactive, diagnostic only)
+
+Same host and graph as 2026-12-07. Doomfly commit bc0084f, engine commit 3f5f600.
+Interactive MCP session `outputs/mcp-sessions/20261208-212117-07f7/` (doomfly v6
+calibrated brain, decoder HIT = DNp52 L 11121, STAND = DNp52 R 15833, weights frozen,
+memory equal to initial throughout). Diagnostic: nothing here is evidence about learning.
+Neuron names and groups follow `flyjack/naming.py` (MaleCNS superclass mapped to the
+groups of Hoeller et al. 2026).
+
+### Verdict
+
+**DNp52 never fires.** 0 spikes on both sides in one played hand and in 16 cue
+presentations (8 cues, with and without a reset before each). The decoder can only tie,
+which is played as STAND, so the current setup cannot make a choice.
+
+### One hand (seed 1)
+
+9♠ 10♠ (hard 19, HIGH cue right_blue) vs A♠; decoder 0 vs 0, tie, played as STAND;
+dealer busted (A♠ 4♠ 8♦ 10♥), +1. 10,263 of 166,700 neurons active in the 500 ms
+decision window, almost all visual input (R8p) and VINs (Dm19); 11 VPNs, 1 of 4,064 KCs.
+
+### Cue sweep from rest (`reset_brain(keep_memory=true)` before each 1 s cue)
+
+| Cue (task class) | DNp52 L / R | Active neurons | KCs active | DAN spikes | Pattern | Most active |
+|---|---|---|---|---|---|---|
+| black | 0 / 0 | 8,655 | 0 | 41 | A | Dm19 (VIN) |
+| left_blue (LOW) | 0 / 0 | 10,181 | 1 | 49 | A | R8p (visual input) |
+| green | 0 / 0 | 10,265 | 0 | 41 | A | R8y (visual input) |
+| right_blue (HIGH) | 0 / 0 | 16,181 | 1 | 51 | B | ExR6 (CX), DNg33 L/R ~180, GLNO |
+| blue | 0 / 0 | 16,266 | 4 | 51 | B | ExR6, DNg33 ~187, GLNO |
+| vertical | 0 / 0 | 15,640 | 0 | 58 | B | ExR6, DNg33 ~182, GLNO |
+| horizontal | 0 / 0 | 14,964 | 2 | 85 | B | DNg33 ~183, AN27X013, ExR6 |
+| white (MID) | 0 / 0 | 24,496 | 1,528 (38%) | 190 | C | antennal-lobe LNs (lLN2T_a, lLN1_bc, v2LN30) ~240 |
+
+A: activity stays in the optic lobe. B: reaches the central complex (ExR6, GLNO) and
+drives the descending pair DNg33 symmetrically (L ≈ R). C: network-wide runaway with
+olfactory local neurons and 38% of KCs active.
+
+Presented back to back without reset, all 8 cues gave pattern C (22–24k active neurons,
+~37% KCs, the same antennal-lobe LNs on top, black included): once the runaway starts
+it persists and the cues no longer produce distinct responses.
+
+### MBON11 → DNp52 / DNg33 (`outputs/wiring/2026-12-08-mbon11-to-descending.json`)
+
+Rerun of step 2 with DNp52 and DNg33 added to the report; other values match 2026-12-07.
+
+| Cell | Cumulative influence (4 steps) | Rank of 1,314 DNs |
+|---|---|---|
+| DNp52 L (11121) | −4.6e-3 (direct target) | 1 |
+| DNp52 R (15833) | +3.0e-5 | 110 |
+| DNg33 L (13317) | −2.2e-5 | 147 |
+| DNg33 R (13442) | −3.3e-5 | 103 |
+
+### Interpretation
+
+- The only DN pair MBON11 plasticity can plausibly reach (DNp52) is silent, and the only
+  DN pair the cues drive (DNg33) responds bilaterally and gets ~140× less MBON11
+  influence than DNp52 L. The cue → CX → DNg33 route bypasses the mushroom body, so
+  KC→MBON11 learning would have no plausible way to change it.
+- MBON11 is GABAergic onto DNp52 L, so depressing it can only disinhibit. With DNp52 L at
+  0 spikes and no other drive seen here, there may be nothing to disinhibit (inference,
+  not tested).
+- In patterns A and B, 0–4 KCs fire, so there is no cue-specific KC code for memory to form on.
+- **Which cue runs away depends on the protocol.** The 2026-12-07 gate (2 s dark before
+  each cue) had right_blue running away (36% KCs) and white nearly silent (4 KCs). Here,
+  from reset with no dark lead-in, white ran away and right_blue stayed sparse (1 KC).
+  Same host, graph and model. Together with the cross-platform divergence below, the
+  runaway threshold is too sensitive to state for any single cue result to count.
+- Do not swap the decoder to DNg33 from this: the protocol fixes the decoder before
+  training, DNg33 L/R gives no left/right contrast, and it is not downstream of the plastic site.
+
+### Software changes this day
+
+Hand events now record the fly's and dealer's cards. With `play_hand(top_neurons=N)`,
+each decision records the decoder cells and the N most active neurons (body ID, name,
+type, class, paper group, MaleCNS superclass, spikes) and saves the full spike vector to
+`neurons/*.npy`. This is off by default in experiment runs, and it is read only after the
+decoder has decided.
+
+## 2026-12-07 — Realistic path, steps 1–4, first pass
+
+Host: Linux x86-64, 1 CPU, 3.9 GB RAM, no swap. Doomfly commit bc0084f.
+Blackjack engine commit 3f5f600 (no uncommitted engine changes).
+MaleCNS v1.0 downloaded and checked against doomfly's source lock; the prepared
+`graph.npz` is byte-identical to doomfly's recorded graph
+(sha256 346b8af8…c344b): 166,700 neurons, 25,582,938 edges, 124,177,617 contacts.
+
+### Verdict
+
+**No training run was started, and none should be with the current model.** Three of
+the four pre-training gates fail. The fourth (decoder path) gives a candidate only.
+
+| Gate | Result | Evidence |
+|---|---|---|
+| 1 Vision (task cues) | **Fail** | LOW cue silent (1 KC); HIGH cue recruits 36% of KCs and runs away after the cue |
+| 2 Conditioning | **Fail** | doomfly v5 `development_gate: false` (not rerun) |
+| 3 Decoder path | Candidate | Current doomfly decoder gets no MBON11 influence; DNp52 L/R is the only strong asymmetric pair |
+| 4 Operant capacity | **Fail** | Cue-only plasticity with one punishment-only site cannot learn class-specific actions |
+
+### Step 2 — MBON11 → descending neurons (`outputs/wiring/mbon11-to-descending.json`)
+
+Signed, input-normalised propagation over 4 steps from both MBON11 cells (GABAergic,
+all outgoing weights negative in the model).
+
+- All 1,314 descending neurons are reached; median |influence| 1.2e-6, 99th
+  percentile 2.8e-4, maximum 4.6e-3.
+- **Current doomfly decoder cells sit at background:** DNp20 R 2.1e-6 (rank 548),
+  DNp20 L 4.9e-7 (836), DNpe017 R 1.3e-6 (648), DNpe017 L 1.9e-7 (1,033).
+  KC→MBON11 plasticity therefore has no plausible route to the existing controls.
+- **Direct MBON11 targets among descending neurons:** DNp52 L (body 11121), −4.4e-3
+  in one step, rank 1; DNp62 R (10504), rank 2.
+- **Strongest left/right asymmetry:** DNp52, L −4.6e-3 vs R (15833) +3.0e-5.
+  DNp52 L vs DNp52 R is the only defensible HIT/STAND readout pair. Its behavioural
+  function is not established here.
+
+This is a static anatomical index (Hoeller et al. 2026 style, with signs added).
+Hoeller et al. report that signs did not systematically improve their predictions;
+the pair must still be shown to respond in the spiking model.
+
+### Gate 4 — operant capacity (`scripts/valence_check.py`)
+
+The v6 rule's eligibility is presynaptic KC activity only; dopamine from one
+punishment-only compartment (PPL101) depresses KC→MBON11 for whichever cue was
+active. With DNp52 L disinhibited by depression and a fixed readout, punishment
+can only push the punished cue toward one action. Abstract simulation, 200,000 hands:
+
+| Punished cue pushed toward | P(HIT) LOW / MID / HIGH | D | Return per hand |
+|---|---|---|---|
+| HIT | 0.99 / 1.00 / 1.00 | −0.01 | −64.2% |
+| STAND | 0.00 / 0.00 / 0.00 | 0.00 | −15.2% |
+| No learning | 0.50 / 0.50 / 0.50 | 0.00 | −30.2% |
+
+Every cue converges to the same action. The STAND mapping raises return without
+any discrimination, which is why D, not return, is the primary measure.
+
+### Step 1 — vision gate on the task cues (`outputs/gates/2026-12-07-v6-default-cues.json`)
+
+Doomfly v6 calibrated brain; 2 s dark, 1 s cue, 3 s dark; weights frozen.
+
+| Cue (class) | Active KCs | KC spikes in cue | KC spikes, last recovery second | Wall time |
+|---|---|---|---|---|
+| black | 0 | 0 | 0 | 131 s |
+| left_blue (LOW) | 1 (0.02%) | 4 | 0 | 76 s |
+| white (MID) | 4 (0.1%) | 28 | 0 | 119 s |
+| right_blue (HIGH) | 1,464 (36%) | 4,829 | 9,287 | 225 s |
+
+Fails V1 (LOW silent), V2 and V4 (HIGH not sparse, persistent runaway).
+V3 (distinct codes) passes only because LOW recruits almost nothing.
+
+**Cross-platform divergence.** Doomfly's recorded v6 run (macOS arm64, same graph
+bytes, same protocol) gave different KC outcomes: left_blue recovery 8,950 Hz
+(here 0), white during-cue 7,005 Hz (here 28 spikes in 1 s). Right_blue agreed
+roughly (4,343 vs 4,829 during; 8,935 vs 9,287 recovery). The same model on two
+platforms lands on opposite sides of a runaway threshold. Any future gate result
+must be shown to hold across platforms and small perturbations before it counts.
+
+### Speed on this host
+
+0.03–0.08× real time for the full graph (6 neural seconds in 76–225 s wall, slower
+when KCs run away). At about 2.2 neural seconds per hand, a 1,000-hand training arm
+would take roughly 8–20 hours here, and the five-arm v0 protocol several days.
+
+### Software checks
+
+`tests/`: bridge determinism and HIT/STAND-only restriction, hand classes, cue
+images identical to doomfly's, decoder rule, gate refusal (including the operant
+gate), gate logic on synthetic data, and a full five-arm mock pipeline (labelled
+non-interpretable). These test software only, not biology.
+
+### What would unblock the experiment
+
+1. A model version whose KC responses to the task cues are sparse, distinct and
+   recover, robustly across platforms and perturbations (doomfly's open problem;
+   graded APL feedback inhibition is the obvious missing mechanism to evaluate).
+2. A rerun of conditioning that passes doomfly's development gate.
+3. An operant-capable plasticity model, validated separately (protocol gate 4).
+4. Then a spiking-model check that DNp52 L/R respond to MBON11 changes, before
+   fixing the decoder and running the v0 pilot.

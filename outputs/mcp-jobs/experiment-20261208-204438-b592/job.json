@@ -1,0 +1,22 @@
+{
+  "job_id": "experiment-20261208-204438-b592",
+  "kind": "experiment",
+  "command": [
+    "/home/vadim/doomfly/.venv-neural/bin/python",
+    "-m",
+    "flyjack.experiment",
+    "--config",
+    "/home/vadim/flyjack/configs/mock.json",
+    "--out",
+    "/home/vadim/flyjack/outputs/runs/20261208-204438-c5f1",
+    "--arms",
+    "naive,plastic,frozen,shuffled,reset",
+    "--brain",
+    "mock",
+    "--diagnostic"
+  ],
+  "pid": 69429,
+  "started": "2026-12-08T20:44:38Z",
+  "memory_heavy": false,
+  "note": "out=outputs/runs/20261208-204438-c5f1"
+}

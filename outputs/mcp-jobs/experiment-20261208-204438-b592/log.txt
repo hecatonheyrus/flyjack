@@ -1,0 +1,1 @@
+{"out": "/home/vadim/flyjack/outputs/runs/20261208-204438-c5f1", "diagnostic": true}

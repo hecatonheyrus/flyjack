@@ -1,0 +1,44 @@
+{
+  "brain": "mock-not-a-brain",
+  "diagnostic": true,
+  "interpretable_as_learning": false,
+  "note": "Interactive MCP session: diagnostic only, never interpretable as learning. Learning claims come only from a gated experiment run and flyjack.analysis.",
+  "config": {
+    "cues": {
+      "LOW": "left_blue",
+      "MID": "white",
+      "HIGH": "right_blue"
+    },
+    "timing_ms": {
+      "iti": 200,
+      "decision": 500,
+      "between_decisions": 200,
+      "outcome": 1000,
+      "punishment_pulse": 200
+    },
+    "punishment_current": 4.0,
+    "decoder": {
+      "hit_body_ids": [
+        1
+      ],
+      "stand_body_ids": [
+        2
+      ],
+      "rule": "HIT iff summed HIT spikes > summed STAND spikes in the decision window; tie = no response, played as STAND"
+    },
+    "eta": 0.001
+  },
+  "engine": {
+    "engine_repo": "blackjack",
+    "engine_commit": "3f5f600b8093cf899ce8fa9765a2ff3af2a416cb",
+    "engine_uncommitted_files": 0,
+    "engine_ts_sha256": "a367316d97b407afb1f58fde8ec32811a6a38ec90712c06c607715e0e37a9e34",
+    "bundle_sha256": "e32c4c3643145ee804e2897e93f1b264dbd1de521ce24b901359e6a3730f03d2"
+  },
+  "flyjack": {
+    "commit": null,
+    "uncommitted_changes": null
+  },
+  "doomfly": null,
+  "started": "2026-12-07T22:07:26Z"
+}

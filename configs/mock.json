@@ -1,0 +1,11 @@
+{
+  "_note": "Software test only. MockBrain is not a brain; readout IDs 1 and 2 are its two fake cells.",
+  "gate_file": null,
+  "cues": {"LOW": "left_blue", "MID": "white", "HIGH": "right_blue"},
+  "timing_ms": {"iti": 200, "decision": 500, "between_decisions": 200, "outcome": 1000, "punishment_pulse": 200},
+  "punishment_current": 4.0,
+  "train_seed": 1001, "train_hands": 300,
+  "eval_seeds": [2001, 2002], "eval_hands_per_seed": 150,
+  "shuffle_seed": 7,
+  "decoder": {"hit_body_ids": [1], "stand_body_ids": [2]}
+}

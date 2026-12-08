@@ -1,0 +1,70 @@
+{
+  "brain": "mock-not-a-brain",
+  "interpretable_as_learning": false,
+  "diagnostic": true,
+  "gate_file": null,
+  "gate_status": {},
+  "gates_passed": false,
+  "config": {
+    "_note": "Software test only. MockBrain is not a brain; readout IDs 1 and 2 are its two fake cells.",
+    "gate_file": null,
+    "cues": {
+      "LOW": "left_blue",
+      "MID": "white",
+      "HIGH": "right_blue"
+    },
+    "timing_ms": {
+      "iti": 200,
+      "decision": 500,
+      "between_decisions": 200,
+      "outcome": 1000,
+      "punishment_pulse": 200
+    },
+    "punishment_current": 4.0,
+    "train_seed": 1001,
+    "train_hands": 300,
+    "eval_seeds": [
+      2001,
+      2002
+    ],
+    "eval_hands_per_seed": 150,
+    "shuffle_seed": 7,
+    "decoder": {
+      "hit_body_ids": [
+        1
+      ],
+      "stand_body_ids": [
+        2
+      ]
+    }
+  },
+  "arms": [
+    "naive",
+    "plastic",
+    "frozen",
+    "shuffled",
+    "reset"
+  ],
+  "decoder": {
+    "hit_body_ids": [
+      1
+    ],
+    "stand_body_ids": [
+      2
+    ],
+    "rule": "HIT iff summed HIT spikes > summed STAND spikes in the decision window; tie = no response, played as STAND"
+  },
+  "engine": {
+    "engine_repo": "blackjack",
+    "engine_commit": "3f5f600b8093cf899ce8fa9765a2ff3af2a416cb",
+    "engine_uncommitted_files": 0,
+    "engine_ts_sha256": "a367316d97b407afb1f58fde8ec32811a6a38ec90712c06c607715e0e37a9e34",
+    "bundle_sha256": "e32c4c3643145ee804e2897e93f1b264dbd1de521ce24b901359e6a3730f03d2"
+  },
+  "flyjack": {
+    "commit": null,
+    "uncommitted_changes": null
+  },
+  "doomfly": null,
+  "started": "2026-12-08T20:44:39Z"
+}
