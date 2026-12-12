@@ -2,6 +2,43 @@
 
 Newest first. Every run is kept, including failures.
 
+## 2026-12-08 — Gate rerun with dark lead-in (`outputs/gates/2026-12-08-v6-dark-leadin.json`)
+
+Same host, graph and model as 2026-12-07; the standard gate protocol (2 s dark lead-in,
+1 s cue, 3 s dark recovery; weights frozen, learning off). Job
+`gates-20261208-221604-4047`, 7.5 min wall time.
+
+### Verdict
+
+**Identical to 2026-12-07.** All gates still fail. With wall time and the new operant
+field set aside, every check, KC count, spike count and the Jaccard value match
+yesterday's file exactly.
+
+| Cue (class) | Active KCs 12-07 / 12-08 | KC spikes in cue | KC spikes, last recovery second | Wall time 12-07 / 12-08 |
+|---|---|---|---|---|
+| black | 0 / 0 | 0 / 0 | 0 / 0 | 131 s / 51 s |
+| left_blue (LOW) | 1 / 1 (0.02%) | 4 / 4 | 0 / 0 | 76 s / 65 s |
+| white (MID) | 4 / 4 (0.1%) | 28 / 28 | 0 / 0 | 119 s / 100 s |
+| right_blue (HIGH) | 1,464 / 1,464 (36%) | 4,829 / 4,829 | 9,287 / 9,287 | 225 s / 182 s |
+
+| Gate | 12-07 | 12-08 |
+|---|---|---|
+| Vision | fail (V1 LOW, V2 HIGH, V4 HIGH) | fail (same checks) |
+| V3 LOW/HIGH Jaccard | 0.0 | 0.0 |
+| Conditioning | fail (doomfly physiology-v5) | fail (same source) |
+| Operant | not recorded | fail (now written to the gate file: cue-only eligibility, one punishment-only compartment; see gate 4 below) |
+
+### Interpretation
+
+- The dark-lead-in protocol is deterministic on this host: same right_blue runaway,
+  same near-silent white and left_blue, down to the spike.
+- This confirms the protocol dependence noted in the decoder check below. From reset
+  with no lead-in, white runs away and right_blue stays sparse. With a 2 s dark lead-in,
+  it is the reverse, and that holds across reruns. The state-sensitivity concern is
+  about protocol and platform, not run-to-run noise on one host.
+- Being reproducible doesn't make it a pass: LOW still recruits ~0 KCs, and HIGH still
+  runs away and fails to recover.
+
 ## 2026-12-08 — Decoder response check (interactive, diagnostic only)
 
 Same host and graph as 2026-12-07. Doomfly commit bc0084f, engine commit 3f5f600.
