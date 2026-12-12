@@ -2,6 +2,76 @@
 
 Newest first. Every run is kept, including failures.
 
+## 2026-12-12 — APL and KC recurrence in the runaway (diagnostic only, no model change)
+
+Scratch scripts run against doomfly at commit bc0084f (v6 calibrated brain), with doomfly
+left unchanged. Efficacies were scaled in memory for each run only. The scaling factors
+are probes, not proposed model values. Scripts and raw output are in
+`outputs/diagnostics/2026-12-12-apl/`. The scripts were run from a scratch folder, and
+their output paths still point there.
+Protocol as in the vision gate: 2 s dark, 1 s cue, 3 s dark; weights frozen, learning off.
+
+### Verdict
+
+**Stronger APL inhibition contains the right_blue runaway, and removing KC-to-KC
+excitation doesn't.** With APL→KC efficacy ×3, right_blue recruits 35 KCs (0.86%,
+within the 0.5–15% band) instead of 1,464 (36%). Recovery falls from 9,287 to
+110 KC spikes, which still misses V4's limit of 50. Left_blue stays silent under
+every condition. This is one value on one cue on one host, so it isn't a gate result.
+
+### APL wiring (`apl_probe.py`)
+
+| | APL_R | APL_L |
+|---|---|---|
+| KCs reached (of 4,064) | 2,259 | 2,374 |
+| Outgoing efficacy onto KCs, sum / mean per edge | −26,274 / −11.6 | −27,681 / −11.7 |
+| Incoming efficacy from KCs, sum / mean per edge | +29,793 / +13.1 | +28,054 / +11.6 |
+
+The mean APL→KC edge (−11.6) is comparable to the 15 mV gap from KC rest (−60 mV) to
+threshold (−45 mV). 62.8% of all excitatory efficacy onto KCs comes from other KCs (mostly
+axo-axonal in this point-neuron model). The next sources are DPM (1.8%) and PAM08 (1.7%).
+
+### Right_blue runaway trace (`apl_runaway.py`, `apl_runaway_trace.json`)
+
+KCs are silent through the 2 s lead-in and for the first 620 ms of the cue. They then
+ignite, at 25–381 KC spikes per 10 ms through to the end of recovery. Both APL cells
+are silent until ignition, then fire on every bin, at 3–8 spikes per 10 ms for the two
+cells combined (mostly 2–3 each, ~200–300 Hz). That's near their refractory ceiling. The runaway continues regardless. Network-wide spikes
+rise from ~2,700 to ~4,700 per 10 ms at cue onset, and to ~8,000–10,500 once KCs ignite.
+
+### Efficacy scaling (`apl_sensitivity.py`, `apl_sensitivity.json`)
+
+| Condition | right_blue: active KCs during cue | right_blue: KC spikes in cue | right_blue: last recovery second | left_blue: active KCs |
+|---|---|---|---|---|
+| v6 unchanged (12-08 gate) | 1,464 (36%) | 4,829 | 9,287 | 1 |
+| APL→KC ×3 | 35 (0.86%) | 62 | 110 | 1 |
+| KC→KC ×0.5 | 1,346 (33%) | 4,290 | 8,178 | 1 |
+| KC→KC ×0 | 1,254 (31%) | 3,970 | 7,902 | 1 |
+
+### APL strength sweep (`apl_sweep.py`, `apl_sweep.jsonl`): stopped at 2 of 32 runs
+
+The planned sweep was APL→KC ×1.5, ×2, ×3 and ×5 over 8 cues. It was stopped by request
+after 2 runs, both at ×1.5. Black: 0 KCs. Left_blue: 1 KC, 4 spikes in the cue, 0 in
+recovery. Both are unchanged from v6, so these runs say nothing about containment. In
+`apl_sweep.jsonl`, the `cue` field was overwritten by the cue-window spike count (a
+script bug). The rows are black then left_blue, in the script's cue order.
+
+### Interpretation
+
+- KC-to-KC recurrence isn't the engine. Removing it entirely leaves right_blue at 31%.
+  The drive comes from outside the KCs, consistent with the network-wide pattern C in
+  the 12-08 cue sweep (antennal-lobe local neurons most active).
+- APL has the anatomical reach. In v6 it engages only after ignition, by which time
+  even near-maximal spiking can't stop it. A threefold stronger APL prevents
+  ignition on right_blue. A graded APL, inhibiting from the first KC spikes, is the
+  candidate mechanism. That's inference, not yet tested.
+- Inhibition can't fix V1 for LOW. Left_blue drives about 1 KC in every condition.
+  That needs more visual drive into the calyx.
+- Open: whether containment holds over a range of APL strengths and across all cues,
+  or only near one value (the stopped sweep). Tuning APL strength until the gate
+  passes would be circular, because the gate's band is based on reported KC sparseness.
+  Any model value has to be fixed from independent physiology before a gate run.
+
 ## 2026-12-12 — Alternative cues under the gate protocol (diagnostic only, not a gate result)
 
 Question: does any non-task cue land in the vision gate's 0.5–15% KC band under the
