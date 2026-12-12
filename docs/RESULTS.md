@@ -2,6 +2,53 @@
 
 Newest first. Every run is kept, including failures.
 
+## 2026-12-12 — Alternative cues under the gate protocol (diagnostic only, not a gate result)
+
+Question: does any non-task cue land in the vision gate's 0.5–15% KC band under the
+gate's own protocol (2 s dark lead-in, 1 s cue, 3 s dark recovery; weights frozen,
+learning off)? The 12-08 cue sweep, the only earlier evidence, ran from reset with no
+lead-in. Same host, graph and model as 12-08. Two runs, because a gate run takes
+three cues:
+`outputs/gates/2026-12-12-diagnostic-alt-cues-a.json` (blue, green, vertical; job
+`gates-20261212-201205-331c`) and `outputs/gates/2026-12-12-diagnostic-alt-cues-b.json`
+(horizontal; job `gates-20261212-203122-b07a`). The pass/fail fields in these files
+apply to cues that aren't the task cues and mean nothing. Cue images are fixed in
+`docs/PROTOCOL.md`, so this doesn't propose a swap.
+
+### Verdict
+
+**No cue lands in the band.** Under the gate protocol, all 7 cues are either silent
+(0–4 KCs, ≤0.1%) or run away (36% during the cue, or about 9,000 KC spikes per second
+after it). Choosing different cues can't pass the vision gate on this model.
+
+| Cue | Active KCs during cue | KC spikes in cue | KC spikes, last recovery second | Outcome | Source |
+|---|---|---|---|---|---|
+| black | 0 | 0 | 0 | silent | both runs |
+| green | 0 | 0 | 0 | silent | run a |
+| vertical | 0 | 0 | 0 | silent | run a |
+| left_blue (LOW) | 1 (0.02%) | 4 | 0 | silent | 12-08 gate |
+| white (MID) | 4 (0.1%) | 28 | 0 | silent | 12-08 gate |
+| horizontal | 2 (0.05%) | 2 | 8,902 | **late runaway** | run b |
+| blue | 4 (0.1%) | 26 | 9,108 | **late runaway** | run a |
+| right_blue (HIGH) | 1,464 (36%) | 4,829 | 9,287 | runaway during cue | 12-08 gate |
+
+### Interpretation
+
+- **A new failure mode: late runaway.** For blue and horizontal, almost no KCs fire
+  during the cue, but the network is in runaway by the end of recovery (~9,000 KC
+  spikes per second, about the level of right_blue). Something the cue sets off keeps
+  building after the cue ends. The gate counts active KCs only during the cue, so how
+  many KCs take part in the late runaway isn't recorded.
+- **Still all-or-nothing.** The cue-window KC fraction is either ≤0.1% or 36%,
+  never in between. This rules out choosing new cues as a fix for the vision gate.
+- **The lead-in changes the pattern again.** From reset with no lead-in (12-08 sweep),
+  blue, vertical and horizontal all gave pattern B (central complex, DNg33, 0–4 KCs, no
+  runaway). With the dark lead-in, vertical stays silent but blue and horizontal run away
+  late. This is more evidence that the runaway threshold is sensitive to state.
+- This points back to the model: graded APL feedback inhibition (to stop the runaway
+  during and after the cue) and more visual drive into the calyx (for the silent
+  cues). See "What would unblock the experiment" under 2026-12-07.
+
 ## 2026-12-08 — Gate rerun with dark lead-in (`outputs/gates/2026-12-08-v6-dark-leadin.json`)
 
 Same host, graph and model as 2026-12-07; the standard gate protocol (2 s dark lead-in,
