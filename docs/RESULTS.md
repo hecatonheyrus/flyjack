@@ -72,6 +72,47 @@ script bug). The rows are black then left_blue, in the script's cue order.
   passes would be circular, because the gate's band is based on reported KC sparseness.
   Any model value has to be fixed from independent physiology before a gate run.
 
+### Next time: continue from here
+
+Work stopped partway through the APL strength sweep. To pick up:
+
+1. **Fix the sweep script.** In `outputs/diagnostics/2026-12-12-apl/apl_sweep.py`, the
+   result dict's `cue` key is overwritten by `**win`. Rename the window key (for
+   example to `cue_window`) or store the label as `cue_label`. Also point `OUT` at a
+   durable path such as `outputs/diagnostics/<date>-apl-sweep/apl_sweep.jsonl`
+   instead of the scratch folder.
+2. **Rerun the sweep in full.** That's 32 runs: ×1.5, ×2, ×3, ×5 × 8 cues, about an
+   hour on this host. Rerun the 2 finished ×1.5 runs too, so the file is complete and
+   consistent. Make sure the flyjack interactive brain is unloaded (`status` shows
+   `session: null`), then run it from doomfly:
+   `cd ~/doomfly && PYTHONPATH=$PWD .venv-neural/bin/python <path>/apl_sweep.py`.
+   Run it in the background. It appends one JSON line per run, so a stopped run
+   keeps what it finished.
+3. **Read it against criteria fixed now, before the data.** For each strength, does
+   every cue stay at or below 15% active KCs during the cue, with last-second recovery
+   at or below 2 × baseline + 50 (V2, V4)? Do cues that responded keep responding (V1),
+   rather than everything going silent? Treat containment as robust only if it holds
+   at two or more adjacent strengths across all 8 cues, not at one value. Check the
+   `all_per_100ms` trace too: KCs can be clamped while the network-wide runaway outside
+   them goes on.
+4. **If containment is robust, build the graded APL in doomfly.** Branch off `main`
+   (`main` is the default branch there) and add a new model version, leaving v6
+   untouched (doomfly's AGENTS.md: keep failed models, keep every edge, document chosen
+   dynamics separately). Replace APL's spiking output onto KCs with a graded
+   inhibitory current. Drive it from the real KC→APL input, and deliver it through
+   the real APL→KC edges, inside the 0.1 ms kernel loop (`kernel.cpp`). Doing it per
+   10 ms Python bin would add feedback delay. Fix its gain and time constant from
+   published physiology (APL graded responses and KC sparseness under APL block),
+   not from gate cues. Write the values down before any gate run.
+5. **If containment isn't robust** (a knife-edge, or every cue goes silent), record it
+   here as a failure. Look next at what drives the network-wide runaway outside the
+   KCs: the antennal-lobe local neurons on top in pattern C.
+6. **Separately, LOW (left_blue) needs more visual drive into the calyx.** Inhibition
+   can't fix V1. That's its own model question (visual projection neurons into KCγ-d).
+7. **Before any result counts**, rerun the flyjack vision gate on the new model. Show
+   it holds across platforms (the macOS/Linux divergence above) and under small
+   perturbations.
+
 ## 2026-12-12 — Alternative cues under the gate protocol (diagnostic only, not a gate result)
 
 Question: does any non-task cue land in the vision gate's 0.5–15% KC band under the
