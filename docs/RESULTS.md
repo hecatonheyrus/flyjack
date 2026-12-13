@@ -58,6 +58,38 @@ after two cues but not after the third.**
 - This is necessity by lesion on one host and one APL value. It hasn't been checked
   across platforms or for sufficiency.
 
+### Next time: continue from here
+
+Work stopped after the cuts. Nothing is running and no brain is loaded. Start with the
+antennal-lobe local neurons (class ALLN, 420 cells):
+
+1. **Check the signs and strengths of their connections**, from the prepared graph and
+   the v6 calibrated efficacies, before running any simulation. This step only reads
+   the wiring. Steps to it:
+   - Look up each local-neuron type's transmitter, using the MaleCNS predictions if the
+     annotations have them. Compare it with the sign the model gives the type's
+     outgoing edges.
+   - Count how much of their output efficacy is excitatory and how much inhibitory.
+     Split it by target: other local neurons, projection neurons (ALPN), receptor
+     neurons, and everything else.
+   - Compare the excitatory input onto each local neuron with its inhibitory input.
+     Do the same for the projection neurons.
+   - Do this first for the types that ignite first or contribute most: lLN1_bc, lLN2P_a,
+     lLN2P_b, lLN2P_c, lLN2X12 and v2LN30.
+   - Place the results in a new folder, `outputs/diagnostics/<date>-alln-wiring/`.
+2. **If a large share is excitatory** where the fly has GABA (or glutamate acting as an
+   inhibitor), that's a candidate model error. Record it, and check doomfly's sign rule
+   for the affected transmitters. Any fix becomes a new doomfly model version, branched
+   off `main`, with v6 untouched. It has to be justified from the anatomy and
+   physiology, not from the gate.
+3. **If the signs are right**, find what makes them a self-starting amplifier. Possible
+   causes: inhibition between local neurons that frees the projection neurons
+   (disinhibition), efficacy scale, or excitatory local neurons (some are cholinergic).
+   A probe would then test the specific edge class responsible.
+4. **Still open:** what keeps the earlier stage (the VNC loop plus the central complex)
+   running at 1.3× dark when the local neurons are cut. Visual drive for LOW
+   (left_blue) into the calyx. The cross-platform rerun of the vision gate.
+
 ## 2026-12-13 — Which cells ignite the network-wide runaway (diagnostic only, no model change)
 
 This follows the APL sweep below: it is step 5 of the 12-12 plan. Doomfly is at bc0084f
