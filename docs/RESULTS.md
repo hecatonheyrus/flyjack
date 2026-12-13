@@ -2,6 +2,95 @@
 
 Newest first. Every run is kept, including failures.
 
+## 2026-12-13 — Which cells ignite the network-wide runaway (diagnostic only, no model change)
+
+This follows the APL sweep below: it is step 5 of the 12-12 plan. Doomfly is at bc0084f
+(v6 calibrated brain), unchanged. APL→KC efficacy was ×3, in memory only, so the KCs are
+mostly clamped. Gate protocol: 2 s dark, 1 s cue, 3 s dark; weights frozen, learning off.
+Cues: right_blue, blue and horizontal, the three that run away. For every cell type, spikes
+were recorded per 10 ms bin. Files are in `outputs/diagnostics/2026-12-13-runaway-trace/`:
+`runaway_trace.py`, `trace_*.npz`, `analyze_trace.py` and `trace_analysis.json`.
+Totals match the sweep's ×3 runs exactly.
+
+The criteria were fixed in `analyze_trace.py` before the data:
+- **Threshold:** each type's threshold comes from the dark second before the cue. It is
+  the largest of its mean + 5 SD, 2 × its mean, and 1 spike per bin.
+- **Sustained:** the type is still above its threshold, on average, in the last
+  recovery second.
+- **Ignition:** the first 50 ms window after cue onset where the type is above its
+  threshold.
+
+### Verdict
+
+**The runaway is a single network state that the cue only triggers, and it builds in
+two stages.** First, the cue switches on a small visual → central brain → descending →
+VNC loop, which then stays on. Then the antennal lobe ignites, and the network jumps
+to its plateau. Whichever cue sets it off, the end state is the same: about 780k spikes
+per second (2.9× dark), about 1,240 types and 8,500 cells. Every type's share of the
+extra spikes matches across the three cues to within 0.1 points.
+
+### Stage 1: a loop through the VNC (first and persistent, but not the plateau)
+
+| | right_blue | blue | horizontal |
+|---|---|---|---|
+| First sustained type | PLP231 (4 cells), 40 ms | PLP231, 0 ms | PLP231, 30 ms |
+| Loop on (DNg33, ascending AN09A005, untyped central-brain cells, leg INs/MNs) | 400–410 ms | 30–50 ms | 380–400 ms |
+
+Next come PS059, MeVPLo1 (a visual projection neuron), LoVC18 and the descending pair
+DNg33. Then VNC leg circuitry fires: IN19A*, IN26X001, dMS2, and the trochanter flexor,
+tibia extensor and pleural promotor motor neurons. Ascending neurons (AN09A005, AN27X013,
+AN08B047) carry it back up. All of these were silent in the dark second, and all stay on
+to the end. This is pattern B from the 12-08 cue sweep, the cue → DNg33 route, now shown
+to hold itself up through the VNC. For blue, it is on from 30–50 ms after cue onset. After the
+cue ends, it holds the network at about 35k spikes per 100 ms (1.3× dark) for about
+0.8 s, before stage 2 begins.
+
+### Stage 2: the antennal lobe (just before the plateau)
+
+| | right_blue | blue | horizontal |
+|---|---|---|---|
+| AL local neurons ignite (lLN2P_a/b/c; lLN1_bc, lLN2X12) | 560 / 570 ms | 380 / 1,630 ms | 720 / 970 ms |
+| ORNs (VA6, DM1), HRN_VP1d, M_lPNm11D | 580–600 ms | 1,630–1,650 ms | 980–1,000 ms |
+| Network reaches ~78k per 100 ms | ~800 ms | ~1,800–1,900 ms | ~1,200–1,300 ms |
+
+In all three cues, lLN1_bc, the largest single source of extra spikes (1.9%), ignites
+about 200–300 ms before the network jumps to its plateau. The timing varies by more than
+a second across cues, but the order doesn't change. Central-complex PEN_a, PEN_b and EPG
+ignite between the two stages.
+
+Share of extra spikes in the last second (the same for all three cues): central-brain
+intrinsic 81%, VNC intrinsic 5.6%, central-brain sensory 5.1%. By class: AL projection
+neurons 16.4%, AL local neurons 13.8%, central complex 5.3%, olfactory receptor neurons
+3.6%. 58% have no class annotation. No single type carries more than 2.1%.
+
+### Interpretation
+
+- **The runaway is cue-independent once it starts.** It looks like the network has a
+  second stable state, and the cue only decides whether and when the network falls into
+  it. This explains the all-or-nothing pattern and the sensitivity to state, platform and
+  protocol. A cue-specific KC code can't survive while the network has this state.
+- **The VNC loop comes first, but on its own it doesn't create the plateau.** For blue,
+  the loop is on from 30–50 ms after cue onset. After the cue, it holds the network at
+  only 1.3× dark for about 0.8 s, until the antennal lobe ignites. The
+  antennal-lobe local neurons are the step to the plateau, in agreement with 12-08
+  pattern C.
+- Two things look biologically wrong. Olfactory and hygrosensory receptor neurons fire
+  persistently with no odour, driven only by recurrent input (their axon terminals
+  receive synapses). And leg motor neurons fire tonically after a visual cue. Both
+  suggest the model's axo-axonic and presynaptic connections act as ordinary excitation.
+  That's inference: it isn't tested here.
+- All of this is ordering and correlation. It doesn't show cause.
+
+### Next
+
+Test cause with in-memory cuts, with criteria fixed beforehand. The question for each
+cut: does the plateau still form after right_blue, blue and horizontal?
+1. Cut the brain–VNC loop: DN→VNC and ascending→brain edges.
+2. Silence the antennal-lobe local neurons' output.
+3. Remove the input onto the receptor neurons' axons (ORN, HRN, TRN).
+These are probes, not model changes. Any real fix has to come from independent physiology
+and go through doomfly as a new model version.
+
 ## 2026-12-13 — APL strength sweep, full (diagnostic only, no model change): containment fails
 
 Continues from "Next time: continue from here" under 2026-12-12. The sweep script was
