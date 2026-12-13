@@ -2,6 +2,75 @@
 
 Newest first. Every run is kept, including failures.
 
+## 2026-12-13 — APL strength sweep, full (diagnostic only, no model change): containment fails
+
+Continues from "Next time: continue from here" under 2026-12-12. The sweep script was
+fixed (window key `cue_window`, so the cue label is kept; output written to a durable
+path) and rerun in full: APL→KC efficacy ×1.5, ×2, ×3, ×5 × 8 cues = 32 runs, including
+the 2 runs from the stopped sweep. Doomfly at bc0084f (v6 calibrated brain), unchanged.
+Efficacies were scaled in memory only. Gate protocol: 2 s dark, 1 s cue, 3 s dark,
+weights frozen, learning off. Files are in `outputs/diagnostics/2026-12-12-apl-sweep/`:
+`apl_sweep.py`, `apl_sweep.jsonl`, `apl_sweep.log` and `analyze_sweep.py`.
+
+The criteria were fixed in `analyze_sweep.py` before any data came in. The thresholds
+come from `flyjack/gates.py`:
+- **Per run:** at most 15% of KCs active during the cue (V2). At most 2 × baseline + 50
+  KC spikes in the last recovery second (V4). A cue counts as responding if at least
+  0.5% of KCs are active (V1).
+- **Network check (added for this sweep, not a gate check):** spikes over all neurons
+  in the last recovery second must be at most 1.5 × the dark baseline second.
+- **Per strength:** a strength is "contained" if all 8 cues pass V2, V4 and the network
+  check, and right_blue must still respond.
+- **Overall:** containment is robust only if it holds at 2 or more adjacent strengths.
+
+### Verdict
+
+**Not robust, and not contained at any strength.** Stronger APL does clamp the KCs, in
+a graded way. But V4 passes only at ×5, where right_blue is silenced too. At every
+strength, the network outside the KCs runs away after right_blue, blue and horizontal,
+reaching about 2.9× its dark level. Per step 5 of the plan, this is recorded as a
+failure, and the graded-APL model (step 4) is not built.
+
+| APL→KC | right_blue: active KCs during cue | right_blue: KC spikes, last recovery s | blue / horizontal: KC spikes, last recovery s | Network, last recovery s (right_blue / blue / horizontal) | Cues responding (≥0.5%) |
+|---|---|---|---|---|---|
+| ×1 (v6, 12-08 gate) | 1,464 (36%) | 9,287 | 9,108 / 8,902 | not recorded in the same form | right_blue |
+| ×1.5 | 654 (16.1%), fails V2 | 3,146 | 3,417 / 3,247 | 782k / 785k / 783k | right_blue |
+| ×2 | 259 (6.4%) | 1,172 | 1,158 / 1,119 | 782k / 782k / 783k | right_blue |
+| ×3 | 35 (0.86%) | 110 | 106 / 118 | 783k / 780k / 779k | right_blue |
+| ×5 | 6 (0.15%), fails V1 | 8 | 6 / 7 | 778k / 783k / 778k | none |
+
+The network's dark baseline second is 267k spikes in every run. Black, left_blue, green
+and vertical are the same at every strength: 0–1 KCs, no KC recovery spikes, and the
+network back at its dark level. White is also unchanged: 4 KCs, 28 spikes, and the
+network at 346k in the last second, which is 1.3× dark and passes. The ×1.5 black and
+left_blue runs match the stopped sweep exactly.
+
+### Interpretation
+
+- **APL controls how many KCs fire, not whether the runaway happens.** At ×5, KCs fire
+  only 6–8 spikes in the last second. Yet the network outside them sits at about
+  780k spikes per second after right_blue, blue and horizontal, the same level as at
+  ×1.5. The runaway engine is outside the mushroom body. It confirms the 12-12 KC→KC
+  result from the other side: clamping the KCs, like cutting their recurrence, leaves
+  the network-wide runaway in place.
+- **There's no window that works.** Only at ×5 does KC recovery fall under V4's limit,
+  and there right_blue stops responding. At ×2–×3, right_blue lands in the band but
+  KC recovery is still 2–23× over the limit. That's because the network keeps driving
+  the KCs after the cue.
+- **V1 can't be fixed by inhibition**, as expected. Only one cue in eight ever reaches
+  0.5% of KCs.
+- A graded APL might shift these numbers, but it can't remove drive that comes from
+  outside the KCs. So building it now would only treat a symptom. This is inference
+  from scaled spiking APL, not a test of a graded APL.
+
+### Next
+
+Find out what drives the runaway outside the KCs (step 5 of the 12-12 plan). Start
+with the antennal-lobe local neurons that topped pattern C. Use a per-group trace of
+the network after right_blue, blue and horizontal at ×3, where KCs are mostly clamped,
+to see which group ignites first. Steps 6 (visual drive into the calyx for LOW) and 7
+(the cross-platform gate rerun) still stand.
+
 ## 2026-12-12 — APL and KC recurrence in the runaway (diagnostic only, no model change)
 
 Scratch scripts run against doomfly at commit bc0084f (v6 calibrated brain), with doomfly
