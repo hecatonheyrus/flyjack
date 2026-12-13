@@ -2,6 +2,62 @@
 
 Newest first. Every run is kept, including failures.
 
+## 2026-12-13 — Cuts that test what causes the runaway (diagnostic only, no model change)
+
+This follows up the trace below. Base: doomfly bc0084f (v6 calibrated brain), APL→KC ×3,
+gate protocol, weights frozen, learning off. Cues: right_blue, blue and horizontal. Each
+cut set the listed edges' efficacy to 0, in memory only. Files are in
+`outputs/diagnostics/2026-12-13-runaway-cuts/`: `runaway_cuts.py` (the cut definitions and
+criterion are in its docstring), `runaway_cuts.jsonl` and `runaway_cuts.log`.
+
+Criterion, fixed before the data: a plateau forms if the whole network fires more than
+1.5 × its dark baseline second in the last recovery second. A cut counts as necessary if
+no plateau forms for any cue. With no cut, the ratio is 2.9 for all three cues. The dark
+baseline was 267,357 spikes in every run, so none of the cuts changed the dark state.
+
+| Cut (edges removed) | right_blue | blue | horizontal | Necessary? |
+|---|---|---|---|---|
+| Neck: all brain↔VNC edges (817,529) | 1.00, back to dark | 1.00, back to dark | **2.70, plateau** | No |
+| Antennal-lobe local neurons' output (165,061) | 1.29 | 1.31 | 1.29 | **Yes** |
+| Inputs onto olfactory, hygro- and thermoreceptor neurons (155,268) | 2.68, plateau | 2.67, plateau | 2.69, plateau | No |
+
+### Verdict
+
+**The output of the antennal-lobe local neurons is needed for the plateau after every
+cue. Input onto the receptor neurons' axons isn't, and the brain–VNC loop is needed
+after two cues but not after the third.**
+
+- **Antennal-lobe local neurons' output cut:** no plateau after any cue. The network
+  stops at 1.3× dark. That's the stage-1 level from the trace, with the VNC still on
+  (18–20k spikes in the last second, from 0 in the dark) and the central complex on
+  (22–24k). The plateau goes, but the loop that runs before it stays.
+- **Neck cut:** after right_blue and blue, the network returns fully to dark. After
+  horizontal, the plateau still forms with the VNC silent (2.70×). In that run, the
+  central complex comes on at cue end (about 2k spikes per 100 ms). Then, about 1.2 s
+  after cue onset, the antennal lobe ignites in a single 100 ms bin: local neurons go
+  from 73 to 6,055 and projection neurons from 1 to 6,818. So the VNC loop is one way
+  in, not the only one. DNg33 keeps firing at about 385 spikes per second with the neck
+  cut after all three cues, so it holds itself up on the brain side.
+- **Receptor-input cut:** the plateau forms after every cue, slightly lower than with
+  no cut (about 715k against 780k spikes per second). So the receptors firing with no
+  odour follows from the runaway rather than causing it.
+
+### Interpretation
+
+- **Main finding:** the antennal-lobe local neurons are where the plateau forms. Several
+  upstream routes can push the network there: the VNC loop, and something through the
+  central complex.
+- **The precursor state survives the cut:** after the cue the network stays at 1.3×
+  dark, with the VNC and central complex on. This is far below runaway, but it is
+  still a lasting change after the cue ends.
+- **Next model question:** why do the antennal-lobe local neurons act as an amplifier
+  that turns itself on? They are mostly GABAergic in the fly. Check the signs and
+  efficacies of their edges in the model, especially LN→LN and LN→PN, and the
+  fraction the model treats as excitatory. Silencing them is a probe only. It isn't a
+  fix, because real antennal-lobe local neurons have a function.
+- This is necessity by lesion on one host and one APL value. It hasn't been checked
+  across platforms or for sufficiency.
+
 ## 2026-12-13 — Which cells ignite the network-wide runaway (diagnostic only, no model change)
 
 This follows the APL sweep below: it is step 5 of the 12-12 plan. Doomfly is at bc0084f

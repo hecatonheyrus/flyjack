@@ -1,0 +1,12 @@
+neck edges cut 817529
+neck right_blue base 267357 last 268000 ratio 1.00 plateau False {'kc': 0, 'DNg33': 384, 'ALLN': 0, 'ALPN': 0, 'receptor': 0, 'CX': 0, 'vnc': 0, 'PLP231': 0}
+neck blue base 267357 last 267860 ratio 1.00 plateau False {'kc': 0, 'DNg33': 385, 'ALLN': 0, 'ALPN': 0, 'receptor': 0, 'CX': 0, 'vnc': 0, 'PLP231': 0}
+neck horizontal base 267357 last 722974 ratio 2.70 plateau True {'kc': 110, 'DNg33': 388, 'ALLN': 74186, 'ALPN': 85214, 'receptor': 26358, 'CX': 25965, 'vnc': 0, 'PLP231': 253}
+alln_out edges cut 165061
+alln_out right_blue base 267357 last 345829 ratio 1.29 plateau False {'kc': 0, 'DNg33': 401, 'ALLN': 1211, 'ALPN': 36, 'receptor': 0, 'CX': 22512, 'vnc': 20099, 'PLP231': 0}
+alln_out blue base 267357 last 351094 ratio 1.31 plateau False {'kc': 0, 'DNg33': 401, 'ALLN': 227, 'ALPN': 43, 'receptor': 0, 'CX': 24177, 'vnc': 18236, 'PLP231': 60}
+alln_out horizontal base 267357 last 343697 ratio 1.29 plateau False {'kc': 0, 'DNg33': 398, 'ALLN': 228, 'ALPN': 11, 'receptor': 0, 'CX': 24199, 'vnc': 18685, 'PLP231': 0}
+rn_in edges cut 155268
+rn_in right_blue base 267357 last 717101 ratio 2.68 plateau True {'kc': 67, 'DNg33': 408, 'ALLN': 67695, 'ALPN': 76237, 'receptor': 0, 'CX': 27348, 'vnc': 44763, 'PLP231': 247}
+rn_in blue base 267357 last 714091 ratio 2.67 plateau True {'kc': 74, 'DNg33': 408, 'ALLN': 67662, 'ALPN': 76044, 'receptor': 0, 'CX': 26828, 'vnc': 44491, 'PLP231': 243}
+rn_in horizontal base 267357 last 719019 ratio 2.69 plateau True {'kc': 74, 'DNg33': 408, 'ALLN': 67720, 'ALPN': 76325, 'receptor': 0, 'CX': 26573, 'vnc': 45459, 'PLP231': 243}
