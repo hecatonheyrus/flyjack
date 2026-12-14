@@ -1,0 +1,108 @@
+by nt acetylcholine {'ALLN': 108770, 'ALPN': 59540, 'receptor': 21753, 'other': 3056, 'all': 193119}
+by nt gaba {'ALLN': 36228, 'ALPN': 37111, 'receptor': 33992, 'other': 2810, 'all': 110141}
+by nt glutamate {'ALLN': 5564, 'ALPN': 8006, 'receptor': 375, 'other': 1484, 'all': 15430}
+by nt octopamine {'ALLN': 1091, 'ALPN': 593, 'receptor': 106, 'other': 331, 'all': 2122}
+by nt unclear {'ALLN': 26531, 'ALPN': 20141, 'receptor': 14496, 'other': 2346, 'all': 63514}
+ALLN cells with ground truth 65
+ALLN 420 tonic 0.0
+consensus {'acetylcholine': 137, 'gaba': 115, 'glutamate': 99, 'unclear': 67, 'octopamine': 2}
+model signs {'1': 206, '-1': 214}
+ out-> ALLN exc 136391 inh 41792 excfrac 0.765
+ out-> ALPN exc 80274 inh 45117 excfrac 0.64
+ out-> receptor exc 36355 inh 34367 excfrac 0.514
+ out-> other exc 5733 inh 4294 excfrac 0.572
+ out-> all exc 258755 inh 125571 excfrac 0.673
+ in<- ALLN exc 136391 inh 41792 excfrac 0.765
+ in<- ALPN exc 110551 inh 1234 excfrac 0.989
+ in<- receptor exc 188772 inh -0 excfrac 1.0
+ in<- other exc 13042 inh 5071 excfrac 0.72
+ in<- all exc 448756 inh 48097 excfrac 0.903
+ALPN in<- ALLN exc 80274 inh 45117 excfrac 0.64
+ALPN in<- ALPN exc 35839 inh 2740 excfrac 0.929
+ALPN in<- receptor exc 150887 inh -0 excfrac 1.0
+ALPN in<- other exc 16066 inh 31246 excfrac 0.34
+ALPN in<- all exc 283066 inh 79102 excfrac 0.782
+ALLN balance {'exc_fraction_quantiles': {'min': 0.6014492750436444, 'q10': 0.7795398918631765, 'q50': 0.8847220947485257, 'q90': 0.9451487979446852, 'max': 0.9702064530918424}, 'exc_total_median': 237.46250669658184, 'inh_total_median': 40.15000116825104}
+ALPN balance {'exc_fraction_quantiles': {'min': 0.3704135135568006, 'q10': 0.6686926594382587, 'q50': 0.7941928731164747, 'q90': 0.8681461296952984, 'max': 0.9660194175864982}, 'exc_total_median': 221.92500498890877, 'inh_total_median': 60.36250181496143}
+
+per type: cells | consensus | celltype pred (conf) | gt | model signs | out excfrac | out total
+* lLN1_bc 30 {'acetylcholine': 30} {'acetylcholine': 30} 0.75 {'acetylcholine': 30} {'1': 30} 1.0 62985
+  lLN2F_b 4 {'gaba': 4} {'gaba': 4} 0.58 {} {'-1': 4} 0.0 34448
+  lLN2F_a 4 {'unclear': 4} {'unclear': 4} 0.47 {} {'1': 4} 1.0 20853
+* lLN2X12 11 {'acetylcholine': 11} {'acetylcholine': 11} 0.54 {} {'1': 11} 1.0 18890
+* lLN2P_b 12 {'gaba': 12} {'gaba': 12} 0.75 {'gaba': 12} {'-1': 12} 0.0 16625
+  il3LN6 2 {'gaba': 2} {'gaba': 2} 0.56 {'gaba': 2} {'-1': 2} 0.0 15261
+* v2LN30 2 {'unclear': 2} {'unclear': 2} 0.44 {} {'1': 2} 1.0 14110
+  lLN2T_b 4 {'acetylcholine': 4} {'acetylcholine': 4} 0.52 {'acetylcholine': 4} {'1': 4} 1.0 13632
+  lLN2T_a 5 {'acetylcholine': 5} {'acetylcholine': 5} 0.8 {'acetylcholine': 5} {'1': 5} 1.0 13396
+  lLN2T_c 4 {'acetylcholine': 4} {'acetylcholine': 4} 0.74 {'acetylcholine': 4} {'1': 4} 1.0 12999
+* lLN2P_c 9 {'gaba': 9} {'gaba': 9} 0.6 {} {'-1': 9} 0.0 12265
+   21 {'gaba': 9, 'acetylcholine': 7, 'unclear': 4, 'glutamate': 1} {'unclear': 21} None {} {'1': 11, '-1': 10} 0.96 11229
+  lLN2X11 4 {'acetylcholine': 4} {'acetylcholine': 4} 0.55 {} {'1': 4} 1.0 10888
+  lLN2T_e 4 {'acetylcholine': 4} {'acetylcholine': 4} 0.65 {} {'1': 4} 1.0 10769
+  lLN2X04 4 {'acetylcholine': 4} {'acetylcholine': 4} 0.58 {} {'1': 4} 1.0 10547
+  lLN2T_d 4 {'unclear': 4} {'unclear': 4} 0.48 {} {'1': 4} 1.0 9605
+  lLN2X05 4 {'acetylcholine': 4} {'acetylcholine': 4} 0.71 {'acetylcholine': 4} {'1': 4} 1.0 8887
+* lLN2P_a 7 {'gaba': 7} {'gaba': 7} 0.63 {} {'-1': 7} 0.0 7818
+  lLN2R_a 6 {'gaba': 6} {'gaba': 6} 0.55 {} {'-1': 6} 0.0 5622
+  v2LN3A1_b 9 {'acetylcholine': 9} {'acetylcholine': 9} 0.53 {} {'1': 9} 1.0 4719
+  lLN2X02 6 {'gaba': 6} {'gaba': 6} 0.57 {} {'-1': 6} 0.0 4626
+  lLN1_a 2 {'acetylcholine': 2} {'acetylcholine': 2} 0.7 {} {'1': 2} 1.0 3787
+  vLN24 4 {'acetylcholine': 4} {'acetylcholine': 4} 0.55 {} {'1': 4} 1.0 3504
+  LN60 4 {'gaba': 4} {'gaba': 4} 0.52 {} {'-1': 4} 0.0 3312
+  v2LN36 2 {'glutamate': 2} {'unclear': 2} 0.33 {'glutamate': 2} {'-1': 2} 0.0 3268
+  v2LN3A 4 {'unclear': 4} {'unclear': 4} 0.49 {} {'1': 4} 1.0 2437
+  CB3417 10 {'unclear': 10} {'unclear': 10} 0.46 {} {'1': 10} 1.0 2329
+  OA-VUMa5 2 {'octopamine': 2} {'octopamine': 2} 0.74 {'octopamine': 2} {'1': 2} 1.0 2122
+  lLN8 4 {'gaba': 4} {'gaba': 4} 0.61 {} {'-1': 4} 0.0 2030
+  ALBN1 2 {'unclear': 2} {'unclear': 2} 0.48 {} {'1': 2} 1.0 1977
+  v2LN4 6 {'acetylcholine': 6} {'acetylcholine': 6} 0.76 {} {'1': 6} 1.0 1909
+  lLN10 2 {'unclear': 2} {'unclear': 2} 0.48 {} {'1': 2} 1.0 1670
+  lLN12A 10 {'acetylcholine': 10} {'acetylcholine': 10} 0.62 {} {'1': 10} 1.0 1663
+  lLN15 7 {'gaba': 7} {'gaba': 7} 0.56 {} {'-1': 7} 0.0 1645
+  vLN25 4 {'glutamate': 4} {'glutamate': 4} 0.61 {} {'-1': 4} 0.0 1423
+  vLN26 2 {'unclear': 2} {'unclear': 2} 0.48 {} {'1': 2} 1.0 1392
+  l2LN22 3 {'unclear': 3} {'unclear': 3} 0.48 {} {'1': 3} 1.0 1379
+  l2LN19 4 {'gaba': 4} {'gaba': 4} 0.58 {} {'-1': 4} 0.0 1214
+  CB4083 15 {'glutamate': 15} {'glutamate': 15} 0.53 {} {'-1': 15} 0.0 1179
+  v2LN34A 7 {'glutamate': 7} {'glutamate': 7} 0.52 {} {'-1': 7} 0.0 1175
+  v2LN34F 4 {'acetylcholine': 4} {'acetylcholine': 4} 0.51 {} {'1': 4} 1.0 1116
+  v2LN5 3 {'acetylcholine': 3} {'acetylcholine': 3} 0.5 {} {'1': 3} 1.0 1055
+  CB1048 8 {'glutamate': 8} {'glutamate': 8} 0.53 {} {'-1': 8} 0.0 1053
+  lLN9 6 {'gaba': 6} {'gaba': 6} 0.58 {} {'-1': 6} 0.0 1049
+  lLN13 6 {'gaba': 6} {'gaba': 6} 0.7 {} {'-1': 6} 0.0 977
+  v2LN50 7 {'glutamate': 7} {'glutamate': 7} 0.57 {} {'-1': 7} 0.0 946
+  v2LN42 7 {'glutamate': 7} {'glutamate': 7} 0.52 {} {'-1': 7} 0.0 923
+  v2LN38 4 {'acetylcholine': 4} {'acetylcholine': 4} 0.54 {} {'1': 4} 1.0 890
+  l2LN20 5 {'gaba': 5} {'gaba': 5} 0.82 {} {'-1': 5} 0.0 886
+  v2LN34E 7 {'glutamate': 7} {'glutamate': 7} 0.63 {} {'-1': 7} 0.0 885
+  v2LN34C 2 {'acetylcholine': 2} {'acetylcholine': 2} 0.64 {} {'1': 2} 1.0 884
+  v2LN34D 8 {'glutamate': 8} {'glutamate': 8} 0.51 {} {'-1': 8} 0.0 864
+  v2LN41 4 {'unclear': 4} {'unclear': 4} 0.46 {} {'1': 4} 1.0 862
+  v2LN3A1_a 2 {'acetylcholine': 2} {'acetylcholine': 2} 0.6 {} {'1': 2} 1.0 854
+  CB3202 5 {'acetylcholine': 5} {'acetylcholine': 5} 0.65 {} {'1': 5} 1.0 766
+  vLN27 2 {'unclear': 2} {'unclear': 2} 0.43 {} {'1': 2} 1.0 704
+  v2LN33 4 {'acetylcholine': 4} {'acetylcholine': 4} 0.57 {} {'1': 4} 1.0 687
+  v2LN46 10 {'glutamate': 10} {'glutamate': 10} 0.65 {} {'-1': 10} 0.0 634
+  l2LN23 4 {'gaba': 4} {'gaba': 4} 0.74 {} {'-1': 4} 0.0 607
+  CB1824 12 {'gaba': 12} {'gaba': 12} 0.58 {} {'-1': 12} 0.0 576
+  v2LN31 2 {'unclear': 2} {'unclear': 2} 0.41 {} {'1': 2} 1.0 568
+  v2LN32 2 {'glutamate': 2} {'glutamate': 2} 0.6 {} {'-1': 2} 0.0 541
+  v2LN49 4 {'glutamate': 4} {'glutamate': 4} 0.57 {} {'-1': 4} 0.0 529
+  CB2471 5 {'unclear': 5} {'unclear': 5} 0.44 {} {'1': 5} 1.0 504
+  CB1545 3 {'glutamate': 3} {'glutamate': 3} 0.55 {} {'-1': 3} 0.0 498
+  v2LN39a 4 {'glutamate': 4} {'glutamate': 4} 0.57 {} {'-1': 4} 0.0 493
+  CB2908 4 {'acetylcholine': 4} {'acetylcholine': 4} 0.56 {} {'1': 4} 1.0 488
+  v2LN40_2 4 {'unclear': 4} {'unclear': 4} 0.45 {} {'1': 4} 1.0 481
+  vLN28 2 {'glutamate': 2} {'glutamate': 2} 0.59 {} {'-1': 2} 0.0 384
+  vLN29 2 {'unclear': 2} {'unclear': 2} 0.42 {} {'1': 2} 1.0 359
+  v2LNX01 2 {'unclear': 2} {'unclear': 2} 0.42 {} {'1': 2} 1.0 338
+  l2LN21 2 {'gaba': 2} {'gaba': 2} 0.84 {} {'-1': 2} 0.0 334
+  CB3007 4 {'gaba': 4} {'gaba': 4} 0.6 {} {'-1': 4} 0.0 327
+  CB2845 4 {'unclear': 4} {'unclear': 4} 0.49 {} {'1': 4} 1.0 296
+  v2LN47 5 {'glutamate': 5} {'glutamate': 5} 0.62 {} {'-1': 5} 0.0 280
+  CB3172 3 {'unclear': 3} {'unclear': 3} 0.39 {} {'1': 3} 1.0 278
+  v2LN34B 3 {'glutamate': 3} {'glutamate': 3} 0.52 {} {'-1': 3} 0.0 273
+  CB3679 1 {'acetylcholine': 1} {'acetylcholine': 1} 0.57 {} {'1': 1} 1.0 221
+  CB3326 2 {'unclear': 2} {'unclear': 2} 0.45 {} {'1': 2} 1.0 216
+  lLN14 2 {'gaba': 2} {'gaba': 2} 0.55 {} {'-1': 2} 0.0 112

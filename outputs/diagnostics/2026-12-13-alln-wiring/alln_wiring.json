@@ -1,0 +1,6913 @@
+{
+ "base": "doomfly bc0084f v6 calibrated brain; read only",
+ "tonic_on_ALLN": 0.0,
+ "tonic_on_ALPN": 0.0,
+ "n_ALLN": 420,
+ "n_ALPN": 686,
+ "ALLN_all": {
+  "cells": 420,
+  "consensus_nt": {
+   "acetylcholine": 137,
+   "gaba": 115,
+   "glutamate": 99,
+   "unclear": 67,
+   "octopamine": 2
+  },
+  "cell_predicted_nt": {
+   "acetylcholine": 128,
+   "gaba": 114,
+   "unclear": 89,
+   "glutamate": 87,
+   "octopamine": 2
+  },
+  "celltype_predicted_nt": {
+   "acetylcholine": 130,
+   "gaba": 106,
+   "glutamate": 96,
+   "unclear": 86,
+   "octopamine": 2
+  },
+  "celltype_confidence_mean": 0.5882540408293655,
+  "ground_truth": {
+   "acetylcholine": 47,
+   "gaba": 14,
+   "octopamine": 2,
+   "glutamate": 2
+  },
+  "model_out_sign_cells": {
+   "1": 206,
+   "-1": 214
+  },
+  "output_by_target": {
+   "ALLN": {
+    "exc": 136391.47807598114,
+    "inh": 41792.30099084973,
+    "edges": 36859,
+    "exc_fraction": 0.7654539531616129
+   },
+   "ALPN": {
+    "exc": 80274.42704680562,
+    "inh": 45117.051162838936,
+    "edges": 45746,
+    "exc_fraction": 0.6401904514802288
+   },
+   "receptor": {
+    "exc": 36355.27605730295,
+    "inh": 34367.300977021456,
+    "edges": 76416,
+    "exc_fraction": 0.5140547415241716
+   },
+   "other": {
+    "exc": 5733.475159168243,
+    "inh": 4294.400103539228,
+    "edges": 6040,
+    "exc_fraction": 0.5717537373535534
+   },
+   "all": {
+    "exc": 258754.65633925796,
+    "inh": 125571.05323424935,
+    "edges": 165061,
+    "exc_fraction": 0.673269182606603
+   }
+  },
+  "input_by_source": {
+   "ALLN": {
+    "exc": 136391.47807598114,
+    "inh": 41792.30099084973,
+    "edges": 36859,
+    "exc_fraction": 0.7654539531616129
+   },
+   "ALPN": {
+    "exc": 110550.82764786482,
+    "inh": 1233.6500302255154,
+    "edges": 29042,
+    "exc_fraction": 0.9889640310009937
+   },
+   "receptor": {
+    "exc": 188771.5552225411,
+    "inh": -0.0,
+    "edges": 124342,
+    "exc_fraction": 1.0
+   },
+   "other": {
+    "exc": 13042.150331109762,
+    "inh": 5071.275111228228,
+    "edges": 5962,
+    "exc_fraction": 0.7200267212089702
+   },
+   "all": {
+    "exc": 448756.0112774968,
+    "inh": 48097.226132303476,
+    "edges": 196205,
+    "exc_fraction": 0.9031963112828965
+   }
+  }
+ },
+ "ALPN_all": {
+  "cells": 686,
+  "input_by_source": {
+   "ALLN": {
+    "exc": 80274.42704680562,
+    "inh": 45117.051162838936,
+    "edges": 45746,
+    "exc_fraction": 0.6401904514802288
+   },
+   "ALPN": {
+    "exc": 35838.82589903474,
+    "inh": 2739.5500717163086,
+    "edges": 23552,
+    "exc_fraction": 0.928987418397463
+   },
+   "receptor": {
+    "exc": 150886.72854310274,
+    "inh": -0.0,
+    "edges": 36329,
+    "exc_fraction": 1.0
+   },
+   "other": {
+    "exc": 16065.775418311357,
+    "inh": 31245.775807589293,
+    "edges": 44365,
+    "exc_fraction": 0.3395740575404378
+   },
+   "all": {
+    "exc": 283065.75690725446,
+    "inh": 79102.37704214454,
+    "edges": 149992,
+    "exc_fraction": 0.7815865902404421
+   }
+  },
+  "output_by_target": {
+   "ALLN": {
+    "exc": 110550.82764786482,
+    "inh": 1233.6500302255154,
+    "edges": 29042,
+    "exc_fraction": 0.9889640310009937
+   },
+   "ALPN": {
+    "exc": 35838.82589903474,
+    "inh": 2739.5500717163086,
+    "edges": 23552,
+    "exc_fraction": 0.928987418397463
+   },
+   "receptor": {
+    "exc": 2508.8250690698624,
+    "inh": 140.52500367164612,
+    "edges": 5012,
+    "exc_fraction": 0.9469586880505252
+   },
+   "other": {
+    "exc": 295073.3576480448,
+    "inh": 42229.27613323927,
+    "edges": 155622,
+    "exc_fraction": 0.8748030050645207
+   },
+   "all": {
+    "exc": 443971.83626401424,
+    "inh": 46343.00123885274,
+    "edges": 213228,
+    "exc_fraction": 0.9054831759224873
+   }
+  }
+ },
+ "types": {
+  "": {
+   "cells": 21,
+   "consensus_nt": {
+    "gaba": 9,
+    "acetylcholine": 7,
+    "unclear": 4,
+    "glutamate": 1
+   },
+   "cell_predicted_nt": {
+    "gaba": 9,
+    "acetylcholine": 7,
+    "unclear": 4,
+    "glutamate": 1
+   },
+   "celltype_predicted_nt": {
+    "unclear": 21
+   },
+   "celltype_confidence_mean": null,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "1": 11,
+    "-1": 10
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 6090.150157481432,
+     "inh": 153.45000448822975,
+     "edges": 1519,
+     "exc_fraction": 0.9754228328996934
+    },
+    "ALPN": {
+     "exc": 2980.1750823259354,
+     "inh": 277.20000848174095,
+     "edges": 2004,
+     "exc_fraction": 0.9149008017946719
+    },
+    "receptor": {
+     "exc": 1416.8000376820564,
+     "inh": 11.825000256299973,
+     "edges": 2962,
+     "exc_fraction": 0.9917228104350148
+    },
+    "other": {
+     "exc": 252.7250066101551,
+     "inh": 46.20000183582306,
+     "edges": 233,
+     "exc_fraction": 0.8454461803781388
+    },
+    "all": {
+     "exc": 10739.850284099579,
+     "inh": 488.67501506209373,
+     "edges": 6718,
+     "exc_fraction": 0.956479145565217
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 3001.900070756674,
+     "inh": 608.3000171780586,
+     "edges": 1351,
+     "exc_fraction": 0.8315051791143118
+    },
+    "ALPN": {
+     "exc": 2226.1250643134117,
+     "inh": 13.750000387430191,
+     "edges": 1285,
+     "exc_fraction": 0.99386126458385
+    },
+    "receptor": {
+     "exc": 4136.275124549866,
+     "inh": -0.0,
+     "edges": 5479,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 157.85000467300415,
+     "inh": 265.6500062048435,
+     "edges": 169,
+     "exc_fraction": 0.37272727418780077
+    },
+    "all": {
+     "exc": 9522.150264292955,
+     "inh": 887.7000237703323,
+     "edges": 8284,
+     "exc_fraction": 0.9147249961137063
+    }
+   }
+  },
+  "ALBN1": {
+   "cells": 2,
+   "consensus_nt": {
+    "unclear": 2
+   },
+   "cell_predicted_nt": {
+    "glutamate": 1,
+    "unclear": 1
+   },
+   "celltype_predicted_nt": {
+    "unclear": 2
+   },
+   "celltype_confidence_mean": 0.47517714346997625,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "1": 2
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 632.7750118672848,
+     "inh": -0.0,
+     "edges": 206,
+     "exc_fraction": 1.0
+    },
+    "ALPN": {
+     "exc": 1021.3500264286995,
+     "inh": -0.0,
+     "edges": 318,
+     "exc_fraction": 1.0
+    },
+    "receptor": {
+     "exc": 15.950000375509262,
+     "inh": -0.0,
+     "edges": 46,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 306.62501260638237,
+     "inh": -0.0,
+     "edges": 87,
+     "exc_fraction": 1.0
+    },
+    "all": {
+     "exc": 1976.700051277876,
+     "inh": 0.0,
+     "edges": 657,
+     "exc_fraction": 1.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 610.2250119745731,
+     "inh": 657.8000194728374,
+     "edges": 308,
+     "exc_fraction": 0.4812405093281325
+    },
+    "ALPN": {
+     "exc": 499.40001234412193,
+     "inh": 6.875000149011612,
+     "edges": 291,
+     "exc_fraction": 0.9864204237235491
+    },
+    "receptor": {
+     "exc": 3267.0000877976418,
+     "inh": -0.0,
+     "edges": 1334,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 293.9750087559223,
+     "inh": 86.62500265240669,
+     "edges": 297,
+     "exc_fraction": 0.7723988437838734
+    },
+    "all": {
+     "exc": 4670.600120872259,
+     "inh": 751.3000222742558,
+     "edges": 2230,
+     "exc_fraction": 0.8614323387670784
+    }
+   }
+  },
+  "CB1048": {
+   "cells": 8,
+   "consensus_nt": {
+    "glutamate": 8
+   },
+   "cell_predicted_nt": {
+    "glutamate": 6,
+    "unclear": 1,
+    "acetylcholine": 1
+   },
+   "celltype_predicted_nt": {
+    "glutamate": 8
+   },
+   "celltype_confidence_mean": 0.5289959468667831,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "-1": 8
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 0.0,
+     "inh": 355.85000842809677,
+     "edges": 274,
+     "exc_fraction": 0.0
+    },
+    "ALPN": {
+     "exc": 0.0,
+     "inh": 666.6000137925148,
+     "edges": 288,
+     "exc_fraction": 0.0
+    },
+    "receptor": {
+     "exc": 0.0,
+     "inh": 7.700000137090683,
+     "edges": 14,
+     "exc_fraction": 0.0
+    },
+    "other": {
+     "exc": 0.0,
+     "inh": 22.825000554323196,
+     "edges": 28,
+     "exc_fraction": 0.0
+    },
+    "all": {
+     "exc": 0.0,
+     "inh": 1052.9750229120255,
+     "edges": 604,
+     "exc_fraction": 0.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 141.62500447034836,
+     "inh": 55.55000165104866,
+     "edges": 290,
+     "exc_fraction": 0.7182705721999697
+    },
+    "ALPN": {
+     "exc": 99.0000031888485,
+     "inh": 3.0250000655651093,
+     "edges": 141,
+     "exc_fraction": 0.9703504046157995
+    },
+    "receptor": {
+     "exc": 309.9250077307224,
+     "inh": -0.0,
+     "edges": 248,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 15.675000458955765,
+     "inh": 1.6500000655651093,
+     "edges": 40,
+     "exc_fraction": 0.904761903860852
+    },
+    "all": {
+     "exc": 566.225015848875,
+     "inh": 60.22500178217888,
+     "edges": 719,
+     "exc_fraction": 0.9038630376132446
+    }
+   }
+  },
+  "CB1545": {
+   "cells": 3,
+   "consensus_nt": {
+    "glutamate": 3
+   },
+   "cell_predicted_nt": {
+    "glutamate": 2,
+    "unclear": 1
+   },
+   "celltype_predicted_nt": {
+    "glutamate": 3
+   },
+   "celltype_confidence_mean": 0.5450607837942112,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "-1": 3
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 0.0,
+     "inh": 148.50000473856926,
+     "edges": 98,
+     "exc_fraction": 0.0
+    },
+    "ALPN": {
+     "exc": 0.0,
+     "inh": 338.25000789761543,
+     "edges": 127,
+     "exc_fraction": 0.0
+    },
+    "receptor": {
+     "exc": 0.0,
+     "inh": 1.100000023841858,
+     "edges": 4,
+     "exc_fraction": 0.0
+    },
+    "other": {
+     "exc": 0.0,
+     "inh": 10.450000494718552,
+     "edges": 9,
+     "exc_fraction": 0.0
+    },
+    "all": {
+     "exc": 0.0,
+     "inh": 498.3000131547451,
+     "edges": 238,
+     "exc_fraction": 0.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 32.17500054836273,
+     "inh": 13.475000262260437,
+     "edges": 80,
+     "exc_fraction": 0.7048192766050361
+    },
+    "ALPN": {
+     "exc": 25.850000500679016,
+     "inh": 0.8250000178813934,
+     "edges": 45,
+     "exc_fraction": 0.9690721648793461
+    },
+    "receptor": {
+     "exc": 49.500001311302185,
+     "inh": -0.0,
+     "edges": 63,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 7.975000083446503,
+     "inh": -0.0,
+     "edges": 8,
+     "exc_fraction": 1.0
+    },
+    "all": {
+     "exc": 115.50000244379044,
+     "inh": 14.30000028014183,
+     "edges": 196,
+     "exc_fraction": 0.8898305086282928
+    }
+   }
+  },
+  "CB1824": {
+   "cells": 12,
+   "consensus_nt": {
+    "gaba": 12
+   },
+   "cell_predicted_nt": {
+    "gaba": 9,
+    "unclear": 3
+   },
+   "celltype_predicted_nt": {
+    "gaba": 12
+   },
+   "celltype_confidence_mean": 0.5759488853303133,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "-1": 12
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 0.0,
+     "inh": 208.45000529289246,
+     "edges": 425,
+     "exc_fraction": 0.0
+    },
+    "ALPN": {
+     "exc": 0.0,
+     "inh": 311.02500906586647,
+     "edges": 412,
+     "exc_fraction": 0.0
+    },
+    "receptor": {
+     "exc": 0.0,
+     "inh": 2.7500000596046448,
+     "edges": 10,
+     "exc_fraction": 0.0
+    },
+    "other": {
+     "exc": 0.0,
+     "inh": 53.90000161528587,
+     "edges": 58,
+     "exc_fraction": 0.0
+    },
+    "all": {
+     "exc": 0.0,
+     "inh": 576.1250160336494,
+     "edges": 905,
+     "exc_fraction": 0.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 159.5000042617321,
+     "inh": 83.3250021636486,
+     "edges": 500,
+     "exc_fraction": 0.656851642298817
+    },
+    "ALPN": {
+     "exc": 198.82500544190407,
+     "inh": 5.5000001192092896,
+     "edges": 260,
+     "exc_fraction": 0.9730820997454261
+    },
+    "receptor": {
+     "exc": 339.62501007318497,
+     "inh": -0.0,
+     "edges": 623,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 12.375000268220901,
+     "inh": 0.8250000178813934,
+     "edges": 39,
+     "exc_fraction": 0.9375
+    },
+    "all": {
+     "exc": 710.325020045042,
+     "inh": 89.65000230073929,
+     "edges": 1422,
+     "exc_fraction": 0.8879339981917723
+    }
+   }
+  },
+  "CB2471": {
+   "cells": 5,
+   "consensus_nt": {
+    "unclear": 5
+   },
+   "cell_predicted_nt": {
+    "unclear": 3,
+    "acetylcholine": 1,
+    "gaba": 1
+   },
+   "celltype_predicted_nt": {
+    "unclear": 5
+   },
+   "celltype_confidence_mean": 0.4386069083214865,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "1": 5
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 136.95000433921814,
+     "inh": -0.0,
+     "edges": 185,
+     "exc_fraction": 1.0
+    },
+    "ALPN": {
+     "exc": 307.17501017451286,
+     "inh": -0.0,
+     "edges": 301,
+     "exc_fraction": 1.0
+    },
+    "receptor": {
+     "exc": 7.97500017285347,
+     "inh": -0.0,
+     "edges": 26,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 52.25000190734863,
+     "inh": -0.0,
+     "edges": 34,
+     "exc_fraction": 1.0
+    },
+    "all": {
+     "exc": 504.3500165939331,
+     "inh": 0.0,
+     "edges": 546,
+     "exc_fraction": 1.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 57.7500017285347,
+     "inh": 33.275000870227814,
+     "edges": 183,
+     "exc_fraction": 0.6344410884896785
+    },
+    "ALPN": {
+     "exc": 35.75000113248825,
+     "inh": 0.550000011920929,
+     "edges": 73,
+     "exc_fraction": 0.9848484849977577
+    },
+    "receptor": {
+     "exc": 251.0750072300434,
+     "inh": -0.0,
+     "edges": 437,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 15.950000554323196,
+     "inh": 1.3750000298023224,
+     "edges": 32,
+     "exc_fraction": 0.9206349215905827
+    },
+    "all": {
+     "exc": 360.52501064538956,
+     "inh": 35.200000911951065,
+     "edges": 725,
+     "exc_fraction": 0.911049340112659
+    }
+   }
+  },
+  "CB2845": {
+   "cells": 4,
+   "consensus_nt": {
+    "unclear": 4
+   },
+   "cell_predicted_nt": {
+    "unclear": 3,
+    "gaba": 1
+   },
+   "celltype_predicted_nt": {
+    "unclear": 4
+   },
+   "celltype_confidence_mean": 0.4898566836339295,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "1": 4
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 53.900001376867294,
+     "inh": -0.0,
+     "edges": 99,
+     "exc_fraction": 1.0
+    },
+    "ALPN": {
+     "exc": 193.87500566244125,
+     "inh": -0.0,
+     "edges": 152,
+     "exc_fraction": 1.0
+    },
+    "receptor": {
+     "exc": 1.6500000953674316,
+     "inh": -0.0,
+     "edges": 2,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 47.025001138448715,
+     "inh": -0.0,
+     "edges": 26,
+     "exc_fraction": 1.0
+    },
+    "all": {
+     "exc": 296.4500082731247,
+     "inh": 0.0,
+     "edges": 279,
+     "exc_fraction": 1.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 37.950001090765,
+     "inh": 53.62500157952309,
+     "edges": 155,
+     "exc_fraction": 0.4144144142414319
+    },
+    "ALPN": {
+     "exc": 118.80000296235085,
+     "inh": 1.3750000298023224,
+     "edges": 120,
+     "exc_fraction": 0.9885583524396325
+    },
+    "receptor": {
+     "exc": 34.375000923871994,
+     "inh": -0.0,
+     "edges": 75,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 5.500000089406967,
+     "inh": 3.3000001311302185,
+     "edges": 12,
+     "exc_fraction": 0.6249999944967304
+    },
+    "all": {
+     "exc": 196.6250050663948,
+     "inh": 58.30000174045563,
+     "edges": 362,
+     "exc_fraction": 0.7713052851475339
+    }
+   }
+  },
+  "CB2908": {
+   "cells": 4,
+   "consensus_nt": {
+    "acetylcholine": 4
+   },
+   "cell_predicted_nt": {
+    "acetylcholine": 4
+   },
+   "celltype_predicted_nt": {
+    "acetylcholine": 4
+   },
+   "celltype_confidence_mean": 0.5634995552977577,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "1": 4
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 113.0250033736229,
+     "inh": -0.0,
+     "edges": 161,
+     "exc_fraction": 1.0
+    },
+    "ALPN": {
+     "exc": 338.2500098645687,
+     "inh": -0.0,
+     "edges": 288,
+     "exc_fraction": 1.0
+    },
+    "receptor": {
+     "exc": 18.425000488758087,
+     "inh": -0.0,
+     "edges": 53,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 17.875000596046448,
+     "inh": -0.0,
+     "edges": 16,
+     "exc_fraction": 1.0
+    },
+    "all": {
+     "exc": 487.57501432299614,
+     "inh": 0.0,
+     "edges": 518,
+     "exc_fraction": 1.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 44.550001353025436,
+     "inh": 22.275000631809235,
+     "edges": 148,
+     "exc_fraction": 0.6666666671126423
+    },
+    "ALPN": {
+     "exc": 47.575001150369644,
+     "inh": 0.550000011920929,
+     "edges": 89,
+     "exc_fraction": 0.988571428599738
+    },
+    "receptor": {
+     "exc": 190.57500556111336,
+     "inh": -0.0,
+     "edges": 325,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 4.400000095367432,
+     "inh": 0.2750000059604645,
+     "edges": 14,
+     "exc_fraction": 0.9411764705882353
+    },
+    "all": {
+     "exc": 287.10000815987587,
+     "inh": 23.100000649690628,
+     "edges": 576,
+     "exc_fraction": 0.9255319149140584
+    }
+   }
+  },
+  "CB3007": {
+   "cells": 4,
+   "consensus_nt": {
+    "gaba": 4
+   },
+   "cell_predicted_nt": {
+    "gaba": 4
+   },
+   "celltype_predicted_nt": {
+    "gaba": 4
+   },
+   "celltype_confidence_mean": 0.6042445802494704,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "-1": 4
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 0.0,
+     "inh": 101.20000293850899,
+     "edges": 183,
+     "exc_fraction": 0.0
+    },
+    "ALPN": {
+     "exc": 0.0,
+     "inh": 187.55000510811806,
+     "edges": 245,
+     "exc_fraction": 0.0
+    },
+    "receptor": {
+     "exc": 0.0,
+     "inh": 1.9250000417232513,
+     "edges": 7,
+     "exc_fraction": 0.0
+    },
+    "other": {
+     "exc": 0.0,
+     "inh": 36.025000900030136,
+     "edges": 19,
+     "exc_fraction": 0.0
+    },
+    "all": {
+     "exc": 0.0,
+     "inh": 326.70000898838043,
+     "edges": 454,
+     "exc_fraction": 0.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 64.07500183582306,
+     "inh": 57.47500145435333,
+     "edges": 209,
+     "exc_fraction": 0.5271493221012654
+    },
+    "ALPN": {
+     "exc": 110.55000337958336,
+     "inh": 2.200000047683716,
+     "edges": 139,
+     "exc_fraction": 0.9804878050482464
+    },
+    "receptor": {
+     "exc": 68.47500187158585,
+     "inh": -0.0,
+     "edges": 122,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 4.675000101327896,
+     "inh": -0.0,
+     "edges": 13,
+     "exc_fraction": 1.0
+    },
+    "all": {
+     "exc": 247.77500718832016,
+     "inh": 59.67500150203705,
+     "edges": 483,
+     "exc_fraction": 0.8059033995275061
+    }
+   }
+  },
+  "CB3172": {
+   "cells": 3,
+   "consensus_nt": {
+    "unclear": 3
+   },
+   "cell_predicted_nt": {
+    "unclear": 2,
+    "glutamate": 1
+   },
+   "celltype_predicted_nt": {
+    "unclear": 3
+   },
+   "celltype_confidence_mean": 0.3918569839106927,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "1": 3
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 146.85000404715538,
+     "inh": -0.0,
+     "edges": 174,
+     "exc_fraction": 1.0
+    },
+    "ALPN": {
+     "exc": 125.40000405907631,
+     "inh": -0.0,
+     "edges": 126,
+     "exc_fraction": 1.0
+    },
+    "receptor": {
+     "exc": 1.3750000298023224,
+     "inh": -0.0,
+     "edges": 4,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 4.400000095367432,
+     "inh": -0.0,
+     "edges": 11,
+     "exc_fraction": 1.0
+    },
+    "all": {
+     "exc": 278.02500823140144,
+     "inh": 0.0,
+     "edges": 315,
+     "exc_fraction": 1.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 39.600001096725464,
+     "inh": 32.450000643730164,
+     "edges": 139,
+     "exc_fraction": 0.5496183225557135
+    },
+    "ALPN": {
+     "exc": 38.50000125169754,
+     "inh": 0.2750000059604645,
+     "edges": 45,
+     "exc_fraction": 0.9929078014947542
+    },
+    "receptor": {
+     "exc": 10.45000046491623,
+     "inh": -0.0,
+     "edges": 19,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 3.8500000834465027,
+     "inh": -0.0,
+     "edges": 11,
+     "exc_fraction": 1.0
+    },
+    "all": {
+     "exc": 92.40000289678574,
+     "inh": 32.72500064969063,
+     "edges": 214,
+     "exc_fraction": 0.7384615406821126
+    }
+   }
+  },
+  "CB3202": {
+   "cells": 5,
+   "consensus_nt": {
+    "acetylcholine": 5
+   },
+   "cell_predicted_nt": {
+    "acetylcholine": 5
+   },
+   "celltype_predicted_nt": {
+    "acetylcholine": 5
+   },
+   "celltype_confidence_mean": 0.652807874274257,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "1": 5
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 145.75000402331352,
+     "inh": -0.0,
+     "edges": 233,
+     "exc_fraction": 1.0
+    },
+    "ALPN": {
+     "exc": 570.3500155210495,
+     "inh": -0.0,
+     "edges": 416,
+     "exc_fraction": 1.0
+    },
+    "receptor": {
+     "exc": 42.62500110268593,
+     "inh": -0.0,
+     "edges": 117,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 6.875000149011612,
+     "inh": -0.0,
+     "edges": 15,
+     "exc_fraction": 1.0
+    },
+    "all": {
+     "exc": 765.6000207960606,
+     "inh": 0.0,
+     "edges": 781,
+     "exc_fraction": 1.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 56.10000145435333,
+     "inh": 44.27500116825104,
+     "edges": 215,
+     "exc_fraction": 0.5589041094751579
+    },
+    "ALPN": {
+     "exc": 63.25000157952309,
+     "inh": 1.9250000417232513,
+     "edges": 100,
+     "exc_fraction": 0.9704641351156373
+    },
+    "receptor": {
+     "exc": 231.00000682473183,
+     "inh": -0.0,
+     "edges": 457,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 5.5000001192092896,
+     "inh": 0.550000011920929,
+     "edges": 19,
+     "exc_fraction": 0.9090909090909091
+    },
+    "all": {
+     "exc": 355.85000997781754,
+     "inh": 46.75000122189522,
+     "edges": 791,
+     "exc_fraction": 0.8838797816160404
+    }
+   }
+  },
+  "CB3326": {
+   "cells": 2,
+   "consensus_nt": {
+    "unclear": 2
+   },
+   "cell_predicted_nt": {
+    "unclear": 2
+   },
+   "celltype_predicted_nt": {
+    "unclear": 2
+   },
+   "celltype_confidence_mean": 0.4503428092258907,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "1": 2
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 144.10000386834145,
+     "inh": -0.0,
+     "edges": 120,
+     "exc_fraction": 1.0
+    },
+    "ALPN": {
+     "exc": 67.92500188946724,
+     "inh": -0.0,
+     "edges": 105,
+     "exc_fraction": 1.0
+    },
+    "receptor": {
+     "exc": 2.750000089406967,
+     "inh": -0.0,
+     "edges": 7,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 1.3750000298023224,
+     "inh": -0.0,
+     "edges": 4,
+     "exc_fraction": 1.0
+    },
+    "all": {
+     "exc": 216.15000587701797,
+     "inh": 0.0,
+     "edges": 236,
+     "exc_fraction": 1.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 162.52500465512276,
+     "inh": 37.40000131726265,
+     "edges": 175,
+     "exc_fraction": 0.8129298476928468
+    },
+    "ALPN": {
+     "exc": 30.525000721216202,
+     "inh": 2.7500001192092896,
+     "edges": 50,
+     "exc_fraction": 0.9173553704056308
+    },
+    "receptor": {
+     "exc": 96.52500241994858,
+     "inh": -0.0,
+     "edges": 33,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 11.550000369548798,
+     "inh": -0.0,
+     "edges": 12,
+     "exc_fraction": 1.0
+    },
+    "all": {
+     "exc": 301.12500816583633,
+     "inh": 40.15000143647194,
+     "edges": 270,
+     "exc_fraction": 0.8823529402775222
+    }
+   }
+  },
+  "CB3417": {
+   "cells": 10,
+   "consensus_nt": {
+    "unclear": 10
+   },
+   "cell_predicted_nt": {
+    "unclear": 4,
+    "glutamate": 4,
+    "acetylcholine": 2
+   },
+   "celltype_predicted_nt": {
+    "unclear": 10
+   },
+   "celltype_confidence_mean": 0.45844098332448435,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "1": 10
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 1437.4250325262547,
+     "inh": -0.0,
+     "edges": 864,
+     "exc_fraction": 1.0
+    },
+    "ALPN": {
+     "exc": 815.6500222086906,
+     "inh": -0.0,
+     "edges": 918,
+     "exc_fraction": 1.0
+    },
+    "receptor": {
+     "exc": 10.450000256299973,
+     "inh": -0.0,
+     "edges": 31,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 65.1750019788742,
+     "inh": -0.0,
+     "edges": 105,
+     "exc_fraction": 1.0
+    },
+    "all": {
+     "exc": 2328.7000569701195,
+     "inh": 0.0,
+     "edges": 1918,
+     "exc_fraction": 1.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 1516.9000417590141,
+     "inh": 360.52501130104065,
+     "edges": 974,
+     "exc_fraction": 0.8079683603276662
+    },
+    "ALPN": {
+     "exc": 188.3750053346157,
+     "inh": 20.62500062584877,
+     "edges": 389,
+     "exc_fraction": 0.9013157892935644
+    },
+    "receptor": {
+     "exc": 907.2250231802464,
+     "inh": -0.0,
+     "edges": 391,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 185.90000435709953,
+     "inh": 26.125000774860382,
+     "edges": 142,
+     "exc_fraction": 0.8767833975120023
+    },
+    "all": {
+     "exc": 2798.4000746309757,
+     "inh": 407.2750127017498,
+     "edges": 1896,
+     "exc_fraction": 0.8729518739091484
+    }
+   }
+  },
+  "CB3679": {
+   "cells": 1,
+   "consensus_nt": {
+    "acetylcholine": 1
+   },
+   "cell_predicted_nt": {
+    "acetylcholine": 1
+   },
+   "celltype_predicted_nt": {
+    "acetylcholine": 1
+   },
+   "celltype_confidence_mean": 0.5658979857800146,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "1": 1
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 88.5500029027462,
+     "inh": -0.0,
+     "edges": 91,
+     "exc_fraction": 1.0
+    },
+    "ALPN": {
+     "exc": 110.00000262260437,
+     "inh": -0.0,
+     "edges": 87,
+     "exc_fraction": 1.0
+    },
+    "receptor": {
+     "exc": 9.625000208616257,
+     "inh": -0.0,
+     "edges": 33,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 12.650000482797623,
+     "inh": -0.0,
+     "edges": 13,
+     "exc_fraction": 1.0
+    },
+    "all": {
+     "exc": 220.82500621676445,
+     "inh": 0.0,
+     "edges": 224,
+     "exc_fraction": 1.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 31.625000774860382,
+     "inh": 34.65000110864639,
+     "edges": 58,
+     "exc_fraction": 0.47717842136690447
+    },
+    "ALPN": {
+     "exc": 73.15000146627426,
+     "inh": 0.8250000178813934,
+     "edges": 59,
+     "exc_fraction": 0.9888475836251508
+    },
+    "receptor": {
+     "exc": 75.07500222325325,
+     "inh": -0.0,
+     "edges": 131,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 1.1000000536441803,
+     "inh": 26.400000393390656,
+     "edges": 5,
+     "exc_fraction": 0.04000000130046496
+    },
+    "all": {
+     "exc": 180.95000451803207,
+     "inh": 61.87500151991844,
+     "edges": 253,
+     "exc_fraction": 0.745186863043882
+    }
+   }
+  },
+  "CB4083": {
+   "cells": 15,
+   "consensus_nt": {
+    "glutamate": 15
+   },
+   "cell_predicted_nt": {
+    "glutamate": 10,
+    "unclear": 5
+   },
+   "celltype_predicted_nt": {
+    "glutamate": 15
+   },
+   "celltype_confidence_mean": 0.5298589657585423,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "-1": 15
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 0.0,
+     "inh": 276.3750078678131,
+     "edges": 457,
+     "exc_fraction": 0.0
+    },
+    "ALPN": {
+     "exc": 0.0,
+     "inh": 853.8750243484974,
+     "edges": 426,
+     "exc_fraction": 0.0
+    },
+    "receptor": {
+     "exc": 0.0,
+     "inh": 6.325000196695328,
+     "edges": 13,
+     "exc_fraction": 0.0
+    },
+    "other": {
+     "exc": 0.0,
+     "inh": 42.90000092983246,
+     "edges": 66,
+     "exc_fraction": 0.0
+    },
+    "all": {
+     "exc": 0.0,
+     "inh": 1179.4750333428383,
+     "edges": 962,
+     "exc_fraction": 0.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 243.37500682473183,
+     "inh": 351.1750100851059,
+     "edges": 935,
+     "exc_fraction": 0.40934320057657847
+    },
+    "ALPN": {
+     "exc": 294.5250070095062,
+     "inh": 31.625000923871994,
+     "edges": 335,
+     "exc_fraction": 0.9030354126793952
+    },
+    "receptor": {
+     "exc": 1425.8750436902046,
+     "inh": -0.0,
+     "edges": 1105,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 47.575001418590546,
+     "inh": 173.2500038444996,
+     "edges": 129,
+     "exc_fraction": 0.21544209344367435
+    },
+    "all": {
+     "exc": 2011.3500589430332,
+     "inh": 556.0500148534775,
+     "edges": 2504,
+     "exc_fraction": 0.7834190235761638
+    }
+   }
+  },
+  "LN60": {
+   "cells": 4,
+   "consensus_nt": {
+    "gaba": 4
+   },
+   "cell_predicted_nt": {
+    "unclear": 2,
+    "gaba": 2
+   },
+   "celltype_predicted_nt": {
+    "gaba": 4
+   },
+   "celltype_confidence_mean": 0.5180258020157463,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "-1": 4
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 0.0,
+     "inh": 262.6250074207783,
+     "edges": 388,
+     "exc_fraction": 0.0
+    },
+    "ALPN": {
+     "exc": 0.0,
+     "inh": 2982.6500777304173,
+     "edges": 962,
+     "exc_fraction": 0.0
+    },
+    "receptor": {
+     "exc": 0.0,
+     "inh": 32.450000792741776,
+     "edges": 93,
+     "exc_fraction": 0.0
+    },
+    "other": {
+     "exc": 0.0,
+     "inh": 34.10000106692314,
+     "edges": 35,
+     "exc_fraction": 0.0
+    },
+    "all": {
+     "exc": 0.0,
+     "inh": 3311.8250870108604,
+     "edges": 1478,
+     "exc_fraction": 0.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 705.6500169932842,
+     "inh": 469.15001025795937,
+     "edges": 560,
+     "exc_fraction": 0.6006554312433408
+    },
+    "ALPN": {
+     "exc": 821.1500204205513,
+     "inh": 7.700000166893005,
+     "edges": 539,
+     "exc_fraction": 0.9907100199364951
+    },
+    "receptor": {
+     "exc": 1659.3500497043133,
+     "inh": -0.0,
+     "edges": 1500,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 28.600001007318497,
+     "inh": 8.525000303983688,
+     "edges": 55,
+     "exc_fraction": 0.7703703702930679
+    },
+    "all": {
+     "exc": 3214.7500881254673,
+     "inh": 485.37501072883606,
+     "edges": 2654,
+     "exc_fraction": 0.8688219998618084
+    }
+   }
+  },
+  "OA-VUMa5": {
+   "cells": 2,
+   "consensus_nt": {
+    "octopamine": 2
+   },
+   "cell_predicted_nt": {
+    "octopamine": 2
+   },
+   "celltype_predicted_nt": {
+    "octopamine": 2
+   },
+   "celltype_confidence_mean": 0.7436931059885953,
+   "ground_truth": {
+    "octopamine": 2
+   },
+   "model_out_sign_cells": {
+    "1": 2
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 1090.925024241209,
+     "inh": -0.0,
+     "edges": 578,
+     "exc_fraction": 1.0
+    },
+    "ALPN": {
+     "exc": 593.4500183165073,
+     "inh": -0.0,
+     "edges": 680,
+     "exc_fraction": 1.0
+    },
+    "receptor": {
+     "exc": 105.87500289082527,
+     "inh": -0.0,
+     "edges": 261,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 331.3750085234642,
+     "inh": -0.0,
+     "edges": 469,
+     "exc_fraction": 1.0
+    },
+    "all": {
+     "exc": 2121.625053972006,
+     "inh": 0.0,
+     "edges": 1988,
+     "exc_fraction": 1.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 218.3500061929226,
+     "inh": 135.57500377297401,
+     "edges": 344,
+     "exc_fraction": 0.6169386170645649
+    },
+    "ALPN": {
+     "exc": 167.20000502467155,
+     "inh": 3.5750001072883606,
+     "edges": 214,
+     "exc_fraction": 0.9790660225451264
+    },
+    "receptor": {
+     "exc": 357.22500970959663,
+     "inh": -0.0,
+     "edges": 485,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 191.95000591874123,
+     "inh": 71.77500209212303,
+     "edges": 292,
+     "exc_fraction": 0.7278415018981961
+    },
+    "all": {
+     "exc": 934.725026845932,
+     "inh": 210.9250059723854,
+     "edges": 1335,
+     "exc_fraction": 0.8158905425477041
+    }
+   }
+  },
+  "il3LN6": {
+   "cells": 2,
+   "consensus_nt": {
+    "gaba": 2
+   },
+   "cell_predicted_nt": {
+    "gaba": 2
+   },
+   "celltype_predicted_nt": {
+    "gaba": 2
+   },
+   "celltype_confidence_mean": 0.5605724892592925,
+   "ground_truth": {
+    "gaba": 2
+   },
+   "model_out_sign_cells": {
+    "-1": 2
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 0.0,
+     "inh": 6054.675136089325,
+     "edges": 603,
+     "exc_fraction": 0.0
+    },
+    "ALPN": {
+     "exc": 0.0,
+     "inh": 3566.750083386898,
+     "edges": 836,
+     "exc_fraction": 0.0
+    },
+    "receptor": {
+     "exc": 0.0,
+     "inh": 4890.600139439106,
+     "edges": 3640,
+     "exc_fraction": 0.0
+    },
+    "other": {
+     "exc": 0.0,
+     "inh": 749.3750143349171,
+     "edges": 95,
+     "exc_fraction": 0.0
+    },
+    "all": {
+     "exc": 0.0,
+     "inh": 15261.400373250246,
+     "edges": 5174,
+     "exc_fraction": 0.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 4094.7500893473625,
+     "inh": 1344.7500303089619,
+     "edges": 606,
+     "exc_fraction": 0.7527805863171991
+    },
+    "ALPN": {
+     "exc": 398.4750116765499,
+     "inh": 110.82500326633453,
+     "edges": 442,
+     "exc_fraction": 0.7823974081784328
+    },
+    "receptor": {
+     "exc": 20048.60049173236,
+     "inh": -0.0,
+     "edges": 4244,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 308.27500703930855,
+     "inh": 680.0750151872635,
+     "edges": 139,
+     "exc_fraction": 0.3119087368914317
+    },
+    "all": {
+     "exc": 24850.10059979558,
+     "inh": 2135.65004876256,
+     "edges": 5431,
+     "exc_fraction": 0.9208600836576444
+    }
+   }
+  },
+  "l2LN19": {
+   "cells": 4,
+   "consensus_nt": {
+    "gaba": 4
+   },
+   "cell_predicted_nt": {
+    "gaba": 4
+   },
+   "celltype_predicted_nt": {
+    "gaba": 4
+   },
+   "celltype_confidence_mean": 0.5778162558901695,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "-1": 4
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 0.0,
+     "inh": 454.02501395344734,
+     "edges": 351,
+     "exc_fraction": 0.0
+    },
+    "ALPN": {
+     "exc": 0.0,
+     "inh": 642.6750159859657,
+     "edges": 317,
+     "exc_fraction": 0.0
+    },
+    "receptor": {
+     "exc": 0.0,
+     "inh": 88.55000260472298,
+     "edges": 157,
+     "exc_fraction": 0.0
+    },
+    "other": {
+     "exc": 0.0,
+     "inh": 28.325001150369644,
+     "edges": 32,
+     "exc_fraction": 0.0
+    },
+    "all": {
+     "exc": 0.0,
+     "inh": 1213.5750336945057,
+     "edges": 857,
+     "exc_fraction": 0.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 175.4500048160553,
+     "inh": 215.87500634789467,
+     "edges": 397,
+     "exc_fraction": 0.4483485588978839
+    },
+    "ALPN": {
+     "exc": 284.62500736117363,
+     "inh": 3.3000000417232513,
+     "edges": 200,
+     "exc_fraction": 0.9885386820981982
+    },
+    "receptor": {
+     "exc": 487.0250144302845,
+     "inh": -0.0,
+     "edges": 595,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 18.150000542402267,
+     "inh": 34.375000685453415,
+     "edges": 42,
+     "exc_fraction": 0.3455497404686731
+    },
+    "all": {
+     "exc": 965.2500271499157,
+     "inh": 253.55000707507133,
+     "edges": 1234,
+     "exc_fraction": 0.7919675090620594
+    }
+   }
+  },
+  "l2LN20": {
+   "cells": 5,
+   "consensus_nt": {
+    "gaba": 5
+   },
+   "cell_predicted_nt": {
+    "gaba": 5
+   },
+   "celltype_predicted_nt": {
+    "gaba": 5
+   },
+   "celltype_confidence_mean": 0.8201493749786348,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "-1": 5
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 0.0,
+     "inh": 368.7750082910061,
+     "edges": 172,
+     "exc_fraction": 0.0
+    },
+    "ALPN": {
+     "exc": 0.0,
+     "inh": 468.87501379847527,
+     "edges": 198,
+     "exc_fraction": 0.0
+    },
+    "receptor": {
+     "exc": 0.0,
+     "inh": 6.325000196695328,
+     "edges": 15,
+     "exc_fraction": 0.0
+    },
+    "other": {
+     "exc": 0.0,
+     "inh": 41.800000965595245,
+     "edges": 70,
+     "exc_fraction": 0.0
+    },
+    "all": {
+     "exc": 0.0,
+     "inh": 885.7750232517719,
+     "edges": 455,
+     "exc_fraction": 0.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 191.12500566244125,
+     "inh": 227.15000557899475,
+     "edges": 161,
+     "exc_fraction": 0.45693622742411544
+    },
+    "ALPN": {
+     "exc": 466.6750111281872,
+     "inh": 0.2750000059604645,
+     "edges": 168,
+     "exc_fraction": 0.9994110718505124
+    },
+    "receptor": {
+     "exc": 414.97501251101494,
+     "inh": -0.0,
+     "edges": 31,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 23.100000768899918,
+     "inh": 8.250000238418579,
+     "edges": 50,
+     "exc_fraction": 0.7368421061137236
+    },
+    "all": {
+     "exc": 1095.8750300705433,
+     "inh": 235.6750058233738,
+     "edges": 410,
+     "exc_fraction": 0.8230070222895103
+    }
+   }
+  },
+  "l2LN21": {
+   "cells": 2,
+   "consensus_nt": {
+    "gaba": 2
+   },
+   "cell_predicted_nt": {
+    "gaba": 2
+   },
+   "celltype_predicted_nt": {
+    "gaba": 2
+   },
+   "celltype_confidence_mean": 0.8377241235203011,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "-1": 2
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 0.0,
+     "inh": 66.55000123381615,
+     "edges": 47,
+     "exc_fraction": 0.0
+    },
+    "ALPN": {
+     "exc": 0.0,
+     "inh": 257.1250090301037,
+     "edges": 51,
+     "exc_fraction": 0.0
+    },
+    "receptor": {
+     "exc": 0.0,
+     "inh": 2.200000047683716,
+     "edges": 5,
+     "exc_fraction": 0.0
+    },
+    "other": {
+     "exc": 0.0,
+     "inh": 7.70000022649765,
+     "edges": 12,
+     "exc_fraction": 0.0
+    },
+    "all": {
+     "exc": 0.0,
+     "inh": 333.5750105381012,
+     "edges": 115,
+     "exc_fraction": 0.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 294.80000829696655,
+     "inh": 62.425002217292786,
+     "edges": 120,
+     "exc_fraction": 0.8252501913921815
+    },
+    "ALPN": {
+     "exc": 160.05000361800194,
+     "inh": 0.8250000178813934,
+     "edges": 55,
+     "exc_fraction": 0.9948717948765449
+    },
+    "receptor": {
+     "exc": 533.5000017881393,
+     "inh": -0.0,
+     "edges": 20,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 6.0500001311302185,
+     "inh": 10.450000166893005,
+     "edges": 19,
+     "exc_fraction": 0.3666666679912143
+    },
+    "all": {
+     "exc": 994.400013834238,
+     "inh": 73.70000240206718,
+     "edges": 214,
+     "exc_fraction": 0.9309989689338588
+    }
+   }
+  },
+  "l2LN22": {
+   "cells": 3,
+   "consensus_nt": {
+    "unclear": 3
+   },
+   "cell_predicted_nt": {
+    "unclear": 3
+   },
+   "celltype_predicted_nt": {
+    "unclear": 3
+   },
+   "celltype_confidence_mean": 0.47925683266182406,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "1": 3
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 504.62501722574234,
+     "inh": -0.0,
+     "edges": 165,
+     "exc_fraction": 1.0
+    },
+    "ALPN": {
+     "exc": 337.42501071095467,
+     "inh": -0.0,
+     "edges": 107,
+     "exc_fraction": 1.0
+    },
+    "receptor": {
+     "exc": 430.9250135719776,
+     "inh": -0.0,
+     "edges": 35,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 106.42500188946724,
+     "inh": -0.0,
+     "edges": 58,
+     "exc_fraction": 1.0
+    },
+    "all": {
+     "exc": 1379.4000433981419,
+     "inh": 0.0,
+     "edges": 365,
+     "exc_fraction": 1.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 248.87500393390656,
+     "inh": 77.82500198483467,
+     "edges": 175,
+     "exc_fraction": 0.761784510024797
+    },
+    "ALPN": {
+     "exc": 105.05000284314156,
+     "inh": 2.4750000834465027,
+     "edges": 70,
+     "exc_fraction": 0.9769820970371301
+    },
+    "receptor": {
+     "exc": 691.3500090837479,
+     "inh": -0.0,
+     "edges": 40,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 64.35000225901604,
+     "inh": 40.70000120997429,
+     "edges": 62,
+     "exc_fraction": 0.6125654463020698
+    },
+    "all": {
+     "exc": 1109.625018119812,
+     "inh": 121.00000327825546,
+     "edges": 347,
+     "exc_fraction": 0.9016759766993915
+    }
+   }
+  },
+  "l2LN23": {
+   "cells": 4,
+   "consensus_nt": {
+    "gaba": 4
+   },
+   "cell_predicted_nt": {
+    "gaba": 4
+   },
+   "celltype_predicted_nt": {
+    "gaba": 4
+   },
+   "celltype_confidence_mean": 0.740523485956003,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "-1": 4
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 0.0,
+     "inh": 175.72500410676003,
+     "edges": 116,
+     "exc_fraction": 0.0
+    },
+    "ALPN": {
+     "exc": 0.0,
+     "inh": 410.57501021027565,
+     "edges": 112,
+     "exc_fraction": 0.0
+    },
+    "receptor": {
+     "exc": 0.0,
+     "inh": 6.600000232458115,
+     "edges": 14,
+     "exc_fraction": 0.0
+    },
+    "other": {
+     "exc": 0.0,
+     "inh": 14.575000375509262,
+     "edges": 38,
+     "exc_fraction": 0.0
+    },
+    "all": {
+     "exc": 0.0,
+     "inh": 607.475014925003,
+     "edges": 280,
+     "exc_fraction": 0.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 105.05000254511833,
+     "inh": 94.60000318288803,
+     "edges": 217,
+     "exc_fraction": 0.5261707965500059
+    },
+    "ALPN": {
+     "exc": 69.30000174045563,
+     "inh": 4.950000137090683,
+     "edges": 60,
+     "exc_fraction": 0.9333333331727821
+    },
+    "receptor": {
+     "exc": 873.950019389391,
+     "inh": -0.0,
+     "edges": 120,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 31.900001227855682,
+     "inh": 6.600000202655792,
+     "edges": 32,
+     "exc_fraction": 0.828571429677266
+    },
+    "all": {
+     "exc": 1080.2000249028206,
+     "inh": 106.1500035226345,
+     "edges": 429,
+     "exc_fraction": 0.910523874927943
+    }
+   }
+  },
+  "lLN10": {
+   "cells": 2,
+   "consensus_nt": {
+    "unclear": 2
+   },
+   "cell_predicted_nt": {
+    "acetylcholine": 1,
+    "unclear": 1
+   },
+   "celltype_predicted_nt": {
+    "unclear": 2
+   },
+   "celltype_confidence_mean": 0.4848814471225414,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "1": 2
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 948.2000256180763,
+     "inh": -0.0,
+     "edges": 301,
+     "exc_fraction": 1.0
+    },
+    "ALPN": {
+     "exc": 639.100015938282,
+     "inh": -0.0,
+     "edges": 219,
+     "exc_fraction": 1.0
+    },
+    "receptor": {
+     "exc": 11.825000286102295,
+     "inh": -0.0,
+     "edges": 34,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 70.95000314712524,
+     "inh": -0.0,
+     "edges": 26,
+     "exc_fraction": 1.0
+    },
+    "all": {
+     "exc": 1670.0750449895859,
+     "inh": 0.0,
+     "edges": 580,
+     "exc_fraction": 1.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 376.47501170635223,
+     "inh": 286.00000762939453,
+     "edges": 303,
+     "exc_fraction": 0.5682855967668604
+    },
+    "ALPN": {
+     "exc": 406.4500089287758,
+     "inh": 7.425000190734863,
+     "edges": 141,
+     "exc_fraction": 0.982059800598903
+    },
+    "receptor": {
+     "exc": 341.55001014471054,
+     "inh": -0.0,
+     "edges": 336,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 49.775002121925354,
+     "inh": 25.575000792741776,
+     "edges": 33,
+     "exc_fraction": 0.6605839442142408
+    },
+    "all": {
+     "exc": 1174.250032901764,
+     "inh": 319.00000861287117,
+     "edges": 813,
+     "exc_fraction": 0.7863720075377981
+    }
+   }
+  },
+  "lLN12A": {
+   "cells": 10,
+   "consensus_nt": {
+    "acetylcholine": 10
+   },
+   "cell_predicted_nt": {
+    "acetylcholine": 10
+   },
+   "celltype_predicted_nt": {
+    "acetylcholine": 10
+   },
+   "celltype_confidence_mean": 0.6221643075640859,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "1": 10
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 410.0250112712383,
+     "inh": -0.0,
+     "edges": 523,
+     "exc_fraction": 1.0
+    },
+    "ALPN": {
+     "exc": 1097.8000316917896,
+     "inh": -0.0,
+     "edges": 862,
+     "exc_fraction": 1.0
+    },
+    "receptor": {
+     "exc": 136.6750037074089,
+     "inh": -0.0,
+     "edges": 343,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 18.97500053048134,
+     "inh": -0.0,
+     "edges": 50,
+     "exc_fraction": 1.0
+    },
+    "all": {
+     "exc": 1663.4750472009182,
+     "inh": 0.0,
+     "edges": 1778,
+     "exc_fraction": 1.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 125.40000346302986,
+     "inh": 68.47500205039978,
+     "edges": 406,
+     "exc_fraction": 0.6468085101064946
+    },
+    "ALPN": {
+     "exc": 88.55000257492065,
+     "inh": 2.4750000536441803,
+     "edges": 193,
+     "exc_fraction": 0.9728096678695674
+    },
+    "receptor": {
+     "exc": 597.0250177681446,
+     "inh": -0.0,
+     "edges": 1097,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 25.575000882148743,
+     "inh": 3.8500001430511475,
+     "edges": 56,
+     "exc_fraction": 0.8691588782017725
+    },
+    "all": {
+     "exc": 836.5500246882439,
+     "inh": 74.80000224709511,
+     "edges": 1752,
+     "exc_fraction": 0.9179239589220946
+    }
+   }
+  },
+  "lLN13": {
+   "cells": 6,
+   "consensus_nt": {
+    "gaba": 6
+   },
+   "cell_predicted_nt": {
+    "gaba": 6
+   },
+   "celltype_predicted_nt": {
+    "gaba": 6
+   },
+   "celltype_confidence_mean": 0.7026559942373192,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "-1": 6
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 0.0,
+     "inh": 174.9000045657158,
+     "edges": 262,
+     "exc_fraction": 0.0
+    },
+    "ALPN": {
+     "exc": 0.0,
+     "inh": 685.025020211935,
+     "edges": 509,
+     "exc_fraction": 0.0
+    },
+    "receptor": {
+     "exc": 0.0,
+     "inh": 2.7500000596046448,
+     "edges": 10,
+     "exc_fraction": 0.0
+    },
+    "other": {
+     "exc": 0.0,
+     "inh": 114.40000292658806,
+     "edges": 34,
+     "exc_fraction": 0.0
+    },
+    "all": {
+     "exc": 0.0,
+     "inh": 977.0750277638435,
+     "edges": 815,
+     "exc_fraction": 0.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 147.95000475645065,
+     "inh": 149.32500445842743,
+     "edges": 364,
+     "exc_fraction": 0.4976873271224375
+    },
+    "ALPN": {
+     "exc": 279.6750085949898,
+     "inh": 1.9250000417232513,
+     "edges": 289,
+     "exc_fraction": 0.9931640625614943
+    },
+    "receptor": {
+     "exc": 123.75000360608101,
+     "inh": -0.0,
+     "edges": 219,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 20.625000536441803,
+     "inh": 1.9250000417232513,
+     "edges": 44,
+     "exc_fraction": 0.9146341466799247
+    },
+    "all": {
+     "exc": 572.0000174939632,
+     "inh": 153.17500454187393,
+     "edges": 916,
+     "exc_fraction": 0.7887751234014453
+    }
+   }
+  },
+  "lLN14": {
+   "cells": 2,
+   "consensus_nt": {
+    "gaba": 2
+   },
+   "cell_predicted_nt": {
+    "gaba": 2
+   },
+   "celltype_predicted_nt": {
+    "gaba": 2
+   },
+   "celltype_confidence_mean": 0.5488047413138426,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "-1": 2
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 0.0,
+     "inh": 27.500000655651093,
+     "edges": 59,
+     "exc_fraction": 0.0
+    },
+    "ALPN": {
+     "exc": 0.0,
+     "inh": 59.400001883506775,
+     "edges": 55,
+     "exc_fraction": 0.0
+    },
+    "receptor": {
+     "exc": 0.0,
+     "inh": 17.050000429153442,
+     "edges": 49,
+     "exc_fraction": 0.0
+    },
+    "other": {
+     "exc": 0.0,
+     "inh": 7.700000107288361,
+     "edges": 10,
+     "exc_fraction": 0.0
+    },
+    "all": {
+     "exc": 0.0,
+     "inh": 111.65000307559967,
+     "edges": 173,
+     "exc_fraction": 0.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 18.975000470876694,
+     "inh": 10.725000321865082,
+     "edges": 67,
+     "exc_fraction": 0.6388888876903294
+    },
+    "ALPN": {
+     "exc": 15.12500050663948,
+     "inh": -0.0,
+     "edges": 32,
+     "exc_fraction": 1.0
+    },
+    "receptor": {
+     "exc": 35.47500106692314,
+     "inh": -0.0,
+     "edges": 87,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 6.6000001430511475,
+     "inh": 15.400000721216202,
+     "edges": 23,
+     "exc_fraction": 0.29999999471686123
+    },
+    "all": {
+     "exc": 76.17500218749046,
+     "inh": 26.125001043081284,
+     "edges": 209,
+     "exc_fraction": 0.7446236537823101
+    }
+   }
+  },
+  "lLN15": {
+   "cells": 7,
+   "consensus_nt": {
+    "gaba": 7
+   },
+   "cell_predicted_nt": {
+    "gaba": 5,
+    "unclear": 2
+   },
+   "celltype_predicted_nt": {
+    "gaba": 7
+   },
+   "celltype_confidence_mean": 0.562629323002659,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "-1": 7
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 0.0,
+     "inh": 595.1000161468983,
+     "edges": 419,
+     "exc_fraction": 0.0
+    },
+    "ALPN": {
+     "exc": 0.0,
+     "inh": 940.7750261127949,
+     "edges": 597,
+     "exc_fraction": 0.0
+    },
+    "receptor": {
+     "exc": 0.0,
+     "inh": 32.45000076293945,
+     "edges": 96,
+     "exc_fraction": 0.0
+    },
+    "other": {
+     "exc": 0.0,
+     "inh": 76.72500294446945,
+     "edges": 50,
+     "exc_fraction": 0.0
+    },
+    "all": {
+     "exc": 0.0,
+     "inh": 1645.050045967102,
+     "edges": 1162,
+     "exc_fraction": 0.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 165.8250049650669,
+     "inh": 55.825001418590546,
+     "edges": 396,
+     "exc_fraction": 0.7481389586699936
+    },
+    "ALPN": {
+     "exc": 291.77500835061073,
+     "inh": 2.7500000596046448,
+     "edges": 334,
+     "exc_fraction": 0.9906629319036486
+    },
+    "receptor": {
+     "exc": 184.52500528097153,
+     "inh": -0.0,
+     "edges": 363,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 28.875000804662704,
+     "inh": 4.950000137090683,
+     "edges": 52,
+     "exc_fraction": 0.8536585366068554
+    },
+    "all": {
+     "exc": 671.0000194013119,
+     "inh": 63.52500161528587,
+     "edges": 1145,
+     "exc_fraction": 0.9135155375274133
+    }
+   }
+  },
+  "lLN1_a": {
+   "cells": 2,
+   "consensus_nt": {
+    "acetylcholine": 2
+   },
+   "cell_predicted_nt": {
+    "acetylcholine": 2
+   },
+   "celltype_predicted_nt": {
+    "acetylcholine": 2
+   },
+   "celltype_confidence_mean": 0.7046507253516078,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "1": 2
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 2157.9250479340553,
+     "inh": -0.0,
+     "edges": 379,
+     "exc_fraction": 1.0
+    },
+    "ALPN": {
+     "exc": 1392.8750382959843,
+     "inh": -0.0,
+     "edges": 511,
+     "exc_fraction": 1.0
+    },
+    "receptor": {
+     "exc": 148.77500411868095,
+     "inh": -0.0,
+     "edges": 276,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 87.72500222921371,
+     "inh": -0.0,
+     "edges": 99,
+     "exc_fraction": 1.0
+    },
+    "all": {
+     "exc": 3787.3000925779343,
+     "inh": 0.0,
+     "edges": 1265,
+     "exc_fraction": 1.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 1878.8000459969044,
+     "inh": 321.2000082731247,
+     "edges": 294,
+     "exc_fraction": 0.8539999998410452
+    },
+    "ALPN": {
+     "exc": 1507.000032454729,
+     "inh": 2.7500000596046448,
+     "edges": 295,
+     "exc_fraction": 0.998178506374976
+    },
+    "receptor": {
+     "exc": 336.60000878572464,
+     "inh": -0.0,
+     "edges": 558,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 54.72500145435333,
+     "inh": 15.400000363588333,
+     "edges": 51,
+     "exc_fraction": 0.7803921573710647
+    },
+    "all": {
+     "exc": 3777.1250886917114,
+     "inh": 339.3500086963177,
+     "edges": 1198,
+     "exc_fraction": 0.9175629632955533
+    }
+   }
+  },
+  "lLN1_bc": {
+   "cells": 30,
+   "consensus_nt": {
+    "acetylcholine": 30
+   },
+   "cell_predicted_nt": {
+    "acetylcholine": 30
+   },
+   "celltype_predicted_nt": {
+    "acetylcholine": 30
+   },
+   "celltype_confidence_mean": 0.7514190632278719,
+   "ground_truth": {
+    "acetylcholine": 30
+   },
+   "model_out_sign_cells": {
+    "1": 30
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 38807.72589236498,
+     "inh": -0.0,
+     "edges": 4503,
+     "exc_fraction": 1.0
+    },
+    "ALPN": {
+     "exc": 21764.050538390875,
+     "inh": -0.0,
+     "edges": 6658,
+     "exc_fraction": 1.0
+    },
+    "receptor": {
+     "exc": 1825.4500473737717,
+     "inh": -0.0,
+     "edges": 4144,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 587.9500167369843,
+     "inh": -0.0,
+     "edges": 675,
+     "exc_fraction": 1.0
+    },
+    "all": {
+     "exc": 62985.17649486661,
+     "inh": 0.0,
+     "edges": 15980,
+     "exc_fraction": 1.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 37660.97585695982,
+     "inh": 2682.0750719308853,
+     "edges": 3718,
+     "exc_fraction": 0.9335182885236332
+    },
+    "ALPN": {
+     "exc": 25017.025589704514,
+     "inh": 77.5500019788742,
+     "edges": 4577,
+     "exc_fraction": 0.9969096906343148
+    },
+    "receptor": {
+     "exc": 2902.900079905987,
+     "inh": -0.0,
+     "edges": 5688,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 953.4250250458717,
+     "inh": 814.0000205039978,
+     "edges": 610,
+     "exc_fraction": 0.5394429752177968
+    },
+    "all": {
+     "exc": 66534.32655161619,
+     "inh": 3573.6250944137573,
+     "edges": 14593,
+     "exc_fraction": 0.9490268220578354
+    }
+   }
+  },
+  "lLN2F_a": {
+   "cells": 4,
+   "consensus_nt": {
+    "unclear": 4
+   },
+   "cell_predicted_nt": {
+    "unclear": 2,
+    "gaba": 2
+   },
+   "celltype_predicted_nt": {
+    "unclear": 4
+   },
+   "celltype_confidence_mean": 0.4719159600022386,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "1": 4
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 9895.600237816572,
+     "inh": -0.0,
+     "edges": 764,
+     "exc_fraction": 1.0
+    },
+    "ALPN": {
+     "exc": 3025.825081139803,
+     "inh": -0.0,
+     "edges": 1058,
+     "exc_fraction": 1.0
+    },
+    "receptor": {
+     "exc": 7746.750232607126,
+     "inh": -0.0,
+     "edges": 7418,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 184.52500516176224,
+     "inh": -0.0,
+     "edges": 137,
+     "exc_fraction": 1.0
+    },
+    "all": {
+     "exc": 20852.700556725264,
+     "inh": 0.0,
+     "edges": 9377,
+     "exc_fraction": 1.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 6975.375163704157,
+     "inh": 3557.9500678777695,
+     "edges": 677,
+     "exc_fraction": 0.6622196704598073
+    },
+    "ALPN": {
+     "exc": 2357.300056964159,
+     "inh": 31.900000602006912,
+     "edges": 719,
+     "exc_fraction": 0.9866482505301365
+    },
+    "receptor": {
+     "exc": 15178.900423169136,
+     "inh": -0.0,
+     "edges": 7458,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 191.6750065088272,
+     "inh": 237.0500029027462,
+     "edges": 120,
+     "exc_fraction": 0.4470814678432262
+    },
+    "all": {
+     "exc": 24703.25065034628,
+     "inh": 3826.9000713825226,
+     "edges": 8974,
+     "exc_fraction": 0.8658647089281613
+    }
+   }
+  },
+  "lLN2F_b": {
+   "cells": 4,
+   "consensus_nt": {
+    "gaba": 4
+   },
+   "cell_predicted_nt": {
+    "gaba": 4
+   },
+   "celltype_predicted_nt": {
+    "gaba": 4
+   },
+   "celltype_confidence_mean": 0.5808572603835543,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "-1": 4
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 0.0,
+     "inh": 11987.25024357438,
+     "edges": 689,
+     "exc_fraction": 0.0
+    },
+    "ALPN": {
+     "exc": 0.0,
+     "inh": 3677.300088584423,
+     "edges": 1035,
+     "exc_fraction": 0.0
+    },
+    "receptor": {
+     "exc": 0.0,
+     "inh": 18388.97551342845,
+     "edges": 7825,
+     "exc_fraction": 0.0
+    },
+    "other": {
+     "exc": 0.0,
+     "inh": 394.35000872612,
+     "edges": 122,
+     "exc_fraction": 0.0
+    },
+    "all": {
+     "exc": 0.0,
+     "inh": 34447.87585431337,
+     "edges": 9671,
+     "exc_fraction": 0.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 8463.40018492937,
+     "inh": 3225.4750706255436,
+     "edges": 814,
+     "exc_fraction": 0.7240559934034116
+    },
+    "ALPN": {
+     "exc": 2691.42507147789,
+     "inh": 69.30000203847885,
+     "edges": 869,
+     "exc_fraction": 0.9748978981270994
+    },
+    "receptor": {
+     "exc": 23932.425619661808,
+     "inh": -0.0,
+     "edges": 7599,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 1841.4000352025032,
+     "inh": 545.6000116765499,
+     "edges": 152,
+     "exc_fraction": 0.7714285710258325
+    },
+    "all": {
+     "exc": 36928.65091127157,
+     "inh": 3840.3750843405724,
+     "edges": 9434,
+     "exc_fraction": 0.9058016474380844
+    }
+   }
+  },
+  "lLN2P_a": {
+   "cells": 7,
+   "consensus_nt": {
+    "gaba": 7
+   },
+   "cell_predicted_nt": {
+    "gaba": 7
+   },
+   "celltype_predicted_nt": {
+    "gaba": 7
+   },
+   "celltype_confidence_mean": 0.6255081908810186,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "-1": 7
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 0.0,
+     "inh": 2684.000072389841,
+     "edges": 872,
+     "exc_fraction": 0.0
+    },
+    "ALPN": {
+     "exc": 0.0,
+     "inh": 4455.550107628107,
+     "edges": 1052,
+     "exc_fraction": 0.0
+    },
+    "receptor": {
+     "exc": 0.0,
+     "inh": 246.12500658631325,
+     "edges": 514,
+     "exc_fraction": 0.0
+    },
+    "other": {
+     "exc": 0.0,
+     "inh": 432.5750134587288,
+     "edges": 111,
+     "exc_fraction": 0.0
+    },
+    "all": {
+     "exc": 0.0,
+     "inh": 7818.25020006299,
+     "edges": 2549,
+     "exc_fraction": 0.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 4940.92509996891,
+     "inh": 2213.4750523865223,
+     "edges": 793,
+     "exc_fraction": 0.6906134679008997
+    },
+    "ALPN": {
+     "exc": 7351.575180828571,
+     "inh": 41.250001043081284,
+     "edges": 792,
+     "exc_fraction": 0.9944202655915315
+    },
+    "receptor": {
+     "exc": 7194.275214999914,
+     "inh": -0.0,
+     "edges": 5090,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 1149.5000410079956,
+     "inh": 38.50000134110451,
+     "edges": 130,
+     "exc_fraction": 0.9675925926189562
+    },
+    "all": {
+     "exc": 20636.27553680539,
+     "inh": 2293.225054770708,
+     "edges": 6805,
+     "exc_fraction": 0.8999880069078696
+    }
+   }
+  },
+  "lLN2P_b": {
+   "cells": 12,
+   "consensus_nt": {
+    "gaba": 12
+   },
+   "cell_predicted_nt": {
+    "gaba": 12
+   },
+   "celltype_predicted_nt": {
+    "gaba": 12
+   },
+   "celltype_confidence_mean": 0.7470241929147424,
+   "ground_truth": {
+    "gaba": 12
+   },
+   "model_out_sign_cells": {
+    "-1": 12
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 0.0,
+     "inh": 3544.200095385313,
+     "edges": 1479,
+     "exc_fraction": 0.0
+    },
+    "ALPN": {
+     "exc": 0.0,
+     "inh": 6156.700157493353,
+     "edges": 1996,
+     "exc_fraction": 0.0
+    },
+    "receptor": {
+     "exc": 0.0,
+     "inh": 6572.500197172165,
+     "edges": 8267,
+     "exc_fraction": 0.0
+    },
+    "other": {
+     "exc": 0.0,
+     "inh": 351.72500824928284,
+     "edges": 232,
+     "exc_fraction": 0.0
+    },
+    "all": {
+     "exc": 0.0,
+     "inh": 16625.125458300114,
+     "edges": 11974,
+     "exc_fraction": 0.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 4638.700103402138,
+     "inh": 913.5500253736973,
+     "edges": 1317,
+     "exc_fraction": 0.835463099791018
+    },
+    "ALPN": {
+     "exc": 8023.400175601244,
+     "inh": 39.325001031160355,
+     "edges": 1356,
+     "exc_fraction": 0.9951226167121344
+    },
+    "receptor": {
+     "exc": 8884.425271689892,
+     "inh": -0.0,
+     "edges": 8893,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 1267.7500255703926,
+     "inh": 32.450001031160355,
+     "edges": 197,
+     "exc_fraction": 0.9750423009019791
+    },
+    "all": {
+     "exc": 22814.275576263666,
+     "inh": 985.325027436018,
+     "edges": 11763,
+     "exc_fraction": 0.9585990939998024
+    }
+   }
+  },
+  "lLN2P_c": {
+   "cells": 9,
+   "consensus_nt": {
+    "gaba": 9
+   },
+   "cell_predicted_nt": {
+    "gaba": 9
+   },
+   "celltype_predicted_nt": {
+    "gaba": 9
+   },
+   "celltype_confidence_mean": 0.5991140213538934,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "-1": 9
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 0.0,
+     "inh": 4762.725112229586,
+     "edges": 981,
+     "exc_fraction": 0.0
+    },
+    "ALPN": {
+     "exc": 0.0,
+     "inh": 6601.650171995163,
+     "edges": 1876,
+     "exc_fraction": 0.0
+    },
+    "receptor": {
+     "exc": 0.0,
+     "inh": 632.2250173687935,
+     "edges": 1437,
+     "exc_fraction": 0.0
+    },
+    "other": {
+     "exc": 0.0,
+     "inh": 268.40000718832016,
+     "edges": 161,
+     "exc_fraction": 0.0
+    },
+    "all": {
+     "exc": 0.0,
+     "inh": 12265.000308781862,
+     "edges": 4455,
+     "exc_fraction": 0.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 6161.650155097246,
+     "inh": 1831.7750386595726,
+     "edges": 923,
+     "exc_fraction": 0.7708397846657449
+    },
+    "ALPN": {
+     "exc": 7819.075179874897,
+     "inh": 18.425000488758087,
+     "edges": 1142,
+     "exc_fraction": 0.9976491227987566
+    },
+    "receptor": {
+     "exc": 3441.9001043736935,
+     "inh": -0.0,
+     "edges": 4570,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 1194.875026166439,
+     "inh": 6.875000178813934,
+     "edges": 141,
+     "exc_fraction": 0.9942791761779927
+    },
+    "all": {
+     "exc": 18617.500465512276,
+     "inh": 1857.0750393271446,
+     "edges": 6776,
+     "exc_fraction": 0.9092984839227459
+    }
+   }
+  },
+  "lLN2R_a": {
+   "cells": 6,
+   "consensus_nt": {
+    "gaba": 6
+   },
+   "cell_predicted_nt": {
+    "gaba": 5,
+    "unclear": 1
+   },
+   "celltype_predicted_nt": {
+    "gaba": 6
+   },
+   "celltype_confidence_mean": 0.5518034330480056,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "-1": 6
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 0.0,
+     "inh": 2852.5750685036182,
+     "edges": 849,
+     "exc_fraction": 0.0
+    },
+    "ALPN": {
+     "exc": 0.0,
+     "inh": 1370.0500394403934,
+     "edges": 802,
+     "exc_fraction": 0.0
+    },
+    "receptor": {
+     "exc": 0.0,
+     "inh": 1322.475037842989,
+     "edges": 1377,
+     "exc_fraction": 0.0
+    },
+    "other": {
+     "exc": 0.0,
+     "inh": 76.72500222921371,
+     "edges": 97,
+     "exc_fraction": 0.0
+    },
+    "all": {
+     "exc": 0.0,
+     "inh": 5621.825148016214,
+     "edges": 3125,
+     "exc_fraction": 0.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 1797.4000370502472,
+     "inh": 390.500009983778,
+     "edges": 567,
+     "exc_fraction": 0.8215183502038176
+    },
+    "ALPN": {
+     "exc": 374.0000102519989,
+     "inh": 5.225000113248825,
+     "edges": 343,
+     "exc_fraction": 0.9862219000054443
+    },
+    "receptor": {
+     "exc": 2710.4000773727894,
+     "inh": -0.0,
+     "edges": 1849,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 97.07500290870667,
+     "inh": 20.900000602006912,
+     "edges": 74,
+     "exc_fraction": 0.8228438230128221
+    },
+    "all": {
+     "exc": 4978.875127583742,
+     "inh": 416.62501069903374,
+     "edges": 2833,
+     "exc_fraction": 0.9227828746138013
+    }
+   }
+  },
+  "lLN2T_a": {
+   "cells": 5,
+   "consensus_nt": {
+    "acetylcholine": 5
+   },
+   "cell_predicted_nt": {
+    "acetylcholine": 5
+   },
+   "celltype_predicted_nt": {
+    "acetylcholine": 5
+   },
+   "celltype_confidence_mean": 0.8014198722870092,
+   "ground_truth": {
+    "acetylcholine": 5
+   },
+   "model_out_sign_cells": {
+    "1": 5
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 7850.700174868107,
+     "inh": -0.0,
+     "edges": 761,
+     "exc_fraction": 1.0
+    },
+    "ALPN": {
+     "exc": 4867.500127196312,
+     "inh": -0.0,
+     "edges": 1194,
+     "exc_fraction": 1.0
+    },
+    "receptor": {
+     "exc": 542.5750130712986,
+     "inh": -0.0,
+     "edges": 1029,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 135.02500408887863,
+     "inh": -0.0,
+     "edges": 109,
+     "exc_fraction": 1.0
+    },
+    "all": {
+     "exc": 13395.800319224596,
+     "inh": 0.0,
+     "edges": 3093,
+     "exc_fraction": 1.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 7937.875112771988,
+     "inh": 1672.8250350356102,
+     "edges": 643,
+     "exc_fraction": 0.8259413976808738
+    },
+    "ALPN": {
+     "exc": 6527.400153815746,
+     "inh": 28.875000715255737,
+     "edges": 900,
+     "exc_fraction": 0.9955958223176005
+    },
+    "receptor": {
+     "exc": 3989.7001242637634,
+     "inh": -0.0,
+     "edges": 4496,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 262.9000071287155,
+     "inh": 29.70000097155571,
+     "edges": 119,
+     "exc_fraction": 0.8984962400910878
+    },
+    "all": {
+     "exc": 18717.875397980213,
+     "inh": 1731.4000367224216,
+     "edges": 6158,
+     "exc_fraction": 0.9153319616506208
+    }
+   }
+  },
+  "lLN2T_b": {
+   "cells": 4,
+   "consensus_nt": {
+    "acetylcholine": 4
+   },
+   "cell_predicted_nt": {
+    "acetylcholine": 2,
+    "gaba": 2
+   },
+   "celltype_predicted_nt": {
+    "acetylcholine": 4
+   },
+   "celltype_confidence_mean": 0.5224018625078615,
+   "ground_truth": {
+    "acetylcholine": 4
+   },
+   "model_out_sign_cells": {
+    "1": 4
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 4776.200097441673,
+     "inh": -0.0,
+     "edges": 607,
+     "exc_fraction": 1.0
+    },
+    "ALPN": {
+     "exc": 3226.850081831217,
+     "inh": -0.0,
+     "edges": 882,
+     "exc_fraction": 1.0
+    },
+    "receptor": {
+     "exc": 5392.200166404247,
+     "inh": -0.0,
+     "edges": 6217,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 236.5000069141388,
+     "inh": -0.0,
+     "edges": 99,
+     "exc_fraction": 1.0
+    },
+    "all": {
+     "exc": 13631.750352591276,
+     "inh": 0.0,
+     "edges": 7805,
+     "exc_fraction": 1.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 3123.7250679135323,
+     "inh": 2841.3000550866127,
+     "edges": 720,
+     "exc_fraction": 0.5236734135232671
+    },
+    "ALPN": {
+     "exc": 1585.6500440239906,
+     "inh": 20.90000057220459,
+     "edges": 689,
+     "exc_fraction": 0.9869907565951624
+    },
+    "receptor": {
+     "exc": 17916.525488585234,
+     "inh": -0.0,
+     "edges": 7020,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 464.2000129520893,
+     "inh": 191.9500033557415,
+     "edges": 139,
+     "exc_fraction": 0.707460186565493
+    },
+    "all": {
+     "exc": 23090.100613474846,
+     "inh": 3054.150059014559,
+     "edges": 8568,
+     "exc_fraction": 0.8831808148845389
+    }
+   }
+  },
+  "lLN2T_c": {
+   "cells": 4,
+   "consensus_nt": {
+    "acetylcholine": 4
+   },
+   "cell_predicted_nt": {
+    "acetylcholine": 4
+   },
+   "celltype_predicted_nt": {
+    "acetylcholine": 4
+   },
+   "celltype_confidence_mean": 0.7404220808697154,
+   "ground_truth": {
+    "acetylcholine": 4
+   },
+   "model_out_sign_cells": {
+    "1": 4
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 8794.225204467773,
+     "inh": -0.0,
+     "edges": 577,
+     "exc_fraction": 1.0
+    },
+    "ALPN": {
+     "exc": 2660.3500697016716,
+     "inh": -0.0,
+     "edges": 851,
+     "exc_fraction": 1.0
+    },
+    "receptor": {
+     "exc": 1126.1250313818455,
+     "inh": -0.0,
+     "edges": 2288,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 418.55001080036163,
+     "inh": -0.0,
+     "edges": 102,
+     "exc_fraction": 1.0
+    },
+    "all": {
+     "exc": 12999.250316351652,
+     "inh": 0.0,
+     "edges": 3818,
+     "exc_fraction": 1.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 3481.500091969967,
+     "inh": 3237.575077921152,
+     "edges": 564,
+     "exc_fraction": 0.5181516806912556
+    },
+    "ALPN": {
+     "exc": 7492.100157499313,
+     "inh": 25.300000727176666,
+     "edges": 678,
+     "exc_fraction": 0.9966344746595017
+    },
+    "receptor": {
+     "exc": 6572.775195300579,
+     "inh": -0.0,
+     "edges": 5354,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 428.1750110387802,
+     "inh": 202.4000044465065,
+     "edges": 89,
+     "exc_fraction": 0.6790231146555328
+    },
+    "all": {
+     "exc": 17974.55045580864,
+     "inh": 3465.2750830948353,
+     "edges": 6685,
+     "exc_fraction": 0.8383720484662085
+    }
+   }
+  },
+  "lLN2T_d": {
+   "cells": 4,
+   "consensus_nt": {
+    "unclear": 4
+   },
+   "cell_predicted_nt": {
+    "unclear": 3,
+    "gaba": 1
+   },
+   "celltype_predicted_nt": {
+    "unclear": 4
+   },
+   "celltype_confidence_mean": 0.4843939748594949,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "1": 4
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 2001.1750464737415,
+     "inh": -0.0,
+     "edges": 549,
+     "exc_fraction": 1.0
+    },
+    "ALPN": {
+     "exc": 1918.1250522732735,
+     "inh": -0.0,
+     "edges": 657,
+     "exc_fraction": 1.0
+    },
+    "receptor": {
+     "exc": 5518.7001613378525,
+     "inh": -0.0,
+     "edges": 4569,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 166.65000435709953,
+     "inh": -0.0,
+     "edges": 91,
+     "exc_fraction": 1.0
+    },
+    "all": {
+     "exc": 9604.650264441967,
+     "inh": 0.0,
+     "edges": 5866,
+     "exc_fraction": 1.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 1942.8750519752502,
+     "inh": 826.3750176131725,
+     "edges": 523,
+     "exc_fraction": 0.7015888789935133
+    },
+    "ALPN": {
+     "exc": 2427.4250551462173,
+     "inh": 9.900000303983688,
+     "edges": 555,
+     "exc_fraction": 0.9959381698875799
+    },
+    "receptor": {
+     "exc": 5932.850166082382,
+     "inh": -0.0,
+     "edges": 4075,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 418.0000079572201,
+     "inh": 34.65000081062317,
+     "edges": 78,
+     "exc_fraction": 0.9234507894853602
+    },
+    "all": {
+     "exc": 10721.15028116107,
+     "inh": 870.9250187277794,
+     "edges": 5231,
+     "exc_fraction": 0.9248689301788671
+    }
+   }
+  },
+  "lLN2T_e": {
+   "cells": 4,
+   "consensus_nt": {
+    "acetylcholine": 4
+   },
+   "cell_predicted_nt": {
+    "acetylcholine": 4
+   },
+   "celltype_predicted_nt": {
+    "acetylcholine": 4
+   },
+   "celltype_confidence_mean": 0.6540566689534216,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "1": 4
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 2703.800063699484,
+     "inh": -0.0,
+     "edges": 646,
+     "exc_fraction": 1.0
+    },
+    "ALPN": {
+     "exc": 3172.6750768721104,
+     "inh": -0.0,
+     "edges": 854,
+     "exc_fraction": 1.0
+    },
+    "receptor": {
+     "exc": 4772.075147867203,
+     "inh": -0.0,
+     "edges": 6035,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 120.7250027358532,
+     "inh": -0.0,
+     "edges": 89,
+     "exc_fraction": 1.0
+    },
+    "all": {
+     "exc": 10769.27529117465,
+     "inh": 0.0,
+     "edges": 7624,
+     "exc_fraction": 1.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 2620.750054001808,
+     "inh": 621.2250155806541,
+     "edges": 618,
+     "exc_fraction": 0.8083806931739723
+    },
+    "ALPN": {
+     "exc": 6022.500149130821,
+     "inh": 18.97500053048134,
+     "edges": 757,
+     "exc_fraction": 0.9968592106959928
+    },
+    "receptor": {
+     "exc": 3112.725093394518,
+     "inh": -0.0,
+     "edges": 4627,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 345.1250106692314,
+     "inh": 8.800000250339508,
+     "edges": 103,
+     "exc_fraction": 0.9751359751957759
+    },
+    "all": {
+     "exc": 12101.100307196379,
+     "inh": 649.000016361475,
+     "edges": 6105,
+     "exc_fraction": 0.9490984384521004
+    }
+   }
+  },
+  "lLN2X02": {
+   "cells": 6,
+   "consensus_nt": {
+    "gaba": 6
+   },
+   "cell_predicted_nt": {
+    "gaba": 6
+   },
+   "celltype_predicted_nt": {
+    "gaba": 6
+   },
+   "celltype_confidence_mean": 0.5719610722437665,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "-1": 6
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 0.0,
+     "inh": 1061.2250277996063,
+     "edges": 548,
+     "exc_fraction": 0.0
+    },
+    "ALPN": {
+     "exc": 0.0,
+     "inh": 2679.6000741124153,
+     "edges": 907,
+     "exc_fraction": 0.0
+    },
+    "receptor": {
+     "exc": 0.0,
+     "inh": 848.6500223875046,
+     "edges": 1768,
+     "exc_fraction": 0.0
+    },
+    "other": {
+     "exc": 0.0,
+     "inh": 36.57500100135803,
+     "edges": 63,
+     "exc_fraction": 0.0
+    },
+    "all": {
+     "exc": 0.0,
+     "inh": 4626.050125300884,
+     "edges": 3286,
+     "exc_fraction": 0.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 705.1000142991543,
+     "inh": 353.10001185536385,
+     "edges": 654,
+     "exc_fraction": 0.666320163364082
+    },
+    "ALPN": {
+     "exc": 374.55001068115234,
+     "inh": 5.775000125169754,
+     "edges": 455,
+     "exc_fraction": 0.9848156183235852
+    },
+    "receptor": {
+     "exc": 5432.350161015987,
+     "inh": -0.0,
+     "edges": 4017,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 62.97500169277191,
+     "inh": 100.10000282526016,
+     "edges": 72,
+     "exc_fraction": 0.38617200642670185
+    },
+    "all": {
+     "exc": 6574.975187689066,
+     "inh": 458.97501480579376,
+     "edges": 5198,
+     "exc_fraction": 0.9347486118620799
+    }
+   }
+  },
+  "lLN2X04": {
+   "cells": 4,
+   "consensus_nt": {
+    "acetylcholine": 4
+   },
+   "cell_predicted_nt": {
+    "acetylcholine": 3,
+    "unclear": 1
+   },
+   "celltype_predicted_nt": {
+    "acetylcholine": 4
+   },
+   "celltype_confidence_mean": 0.584397472757039,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "1": 4
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 5132.325116932392,
+     "inh": -0.0,
+     "edges": 698,
+     "exc_fraction": 1.0
+    },
+    "ALPN": {
+     "exc": 3762.000083386898,
+     "inh": -0.0,
+     "edges": 1013,
+     "exc_fraction": 1.0
+    },
+    "receptor": {
+     "exc": 1519.3750422298908,
+     "inh": -0.0,
+     "edges": 2686,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 133.10000425577164,
+     "inh": -0.0,
+     "edges": 95,
+     "exc_fraction": 1.0
+    },
+    "all": {
+     "exc": 10546.800246804953,
+     "inh": 0.0,
+     "edges": 4492,
+     "exc_fraction": 1.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 4237.750075727701,
+     "inh": 870.1000198423862,
+     "edges": 572,
+     "exc_fraction": 0.8296543548533262
+    },
+    "ALPN": {
+     "exc": 5306.400128930807,
+     "inh": 9.625000178813934,
+     "edges": 725,
+     "exc_fraction": 0.9981894366664843
+    },
+    "receptor": {
+     "exc": 5048.725150197744,
+     "inh": -0.0,
+     "edges": 4270,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 226.32500806450844,
+     "inh": 68.4750015437603,
+     "edges": 95,
+     "exc_fraction": 0.767723882930838
+    },
+    "all": {
+     "exc": 14819.200362920761,
+     "inh": 948.2000215649605,
+     "edges": 5662,
+     "exc_fraction": 0.939863262272585
+    }
+   }
+  },
+  "lLN2X05": {
+   "cells": 4,
+   "consensus_nt": {
+    "acetylcholine": 4
+   },
+   "cell_predicted_nt": {
+    "acetylcholine": 4
+   },
+   "celltype_predicted_nt": {
+    "acetylcholine": 4
+   },
+   "celltype_confidence_mean": 0.7149055274074845,
+   "ground_truth": {
+    "acetylcholine": 4
+   },
+   "model_out_sign_cells": {
+    "1": 4
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 5516.775116741657,
+     "inh": -0.0,
+     "edges": 593,
+     "exc_fraction": 1.0
+    },
+    "ALPN": {
+     "exc": 2269.025055885315,
+     "inh": -0.0,
+     "edges": 869,
+     "exc_fraction": 1.0
+    },
+    "receptor": {
+     "exc": 944.0750261843204,
+     "inh": -0.0,
+     "edges": 1971,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 157.300002515316,
+     "inh": -0.0,
+     "edges": 100,
+     "exc_fraction": 1.0
+    },
+    "all": {
+     "exc": 8887.175201326609,
+     "inh": 0.0,
+     "edges": 3533,
+     "exc_fraction": 1.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 3762.550076663494,
+     "inh": 1228.9750262796879,
+     "edges": 717,
+     "exc_fraction": 0.7537876699137424
+    },
+    "ALPN": {
+     "exc": 3989.150092303753,
+     "inh": 10.45000034570694,
+     "edges": 653,
+     "exc_fraction": 0.9973872386979608
+    },
+    "receptor": {
+     "exc": 2567.6750756800175,
+     "inh": -0.0,
+     "edges": 2864,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 112.2000036239624,
+     "inh": 158.95000091195107,
+     "edges": 90,
+     "exc_fraction": 0.41379310989132456
+    },
+    "all": {
+     "exc": 10431.575248271227,
+     "inh": 1398.3750275373459,
+     "edges": 4324,
+     "exc_fraction": 0.8817936681951296
+    }
+   }
+  },
+  "lLN2X11": {
+   "cells": 4,
+   "consensus_nt": {
+    "acetylcholine": 4
+   },
+   "cell_predicted_nt": {
+    "acetylcholine": 3,
+    "unclear": 1
+   },
+   "celltype_predicted_nt": {
+    "acetylcholine": 4
+   },
+   "celltype_confidence_mean": 0.553467573766178,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "1": 4
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 6046.150135606527,
+     "inh": -0.0,
+     "edges": 771,
+     "exc_fraction": 1.0
+    },
+    "ALPN": {
+     "exc": 2841.025070041418,
+     "inh": -0.0,
+     "edges": 991,
+     "exc_fraction": 1.0
+    },
+    "receptor": {
+     "exc": 1878.5250538885593,
+     "inh": -0.0,
+     "edges": 2998,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 122.6500036418438,
+     "inh": -0.0,
+     "edges": 106,
+     "exc_fraction": 1.0
+    },
+    "all": {
+     "exc": 10888.350263178349,
+     "inh": 0.0,
+     "edges": 4866,
+     "exc_fraction": 1.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 3036.0000710487366,
+     "inh": 1174.250027924776,
+     "edges": 582,
+     "exc_fraction": 0.7210973219355624
+    },
+    "ALPN": {
+     "exc": 1725.9000465869904,
+     "inh": 9.075000256299973,
+     "edges": 568,
+     "exc_fraction": 0.9947693770738596
+    },
+    "receptor": {
+     "exc": 4265.525128424168,
+     "inh": -0.0,
+     "edges": 3535,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 103.95000249147415,
+     "inh": 29.975001096725464,
+     "edges": 65,
+     "exc_fraction": 0.7761806959595511
+    },
+    "all": {
+     "exc": 9131.375248551369,
+     "inh": 1213.3000292778015,
+     "edges": 4750,
+     "exc_fraction": 0.8827126036640164
+    }
+   }
+  },
+  "lLN2X12": {
+   "cells": 11,
+   "consensus_nt": {
+    "acetylcholine": 11
+   },
+   "cell_predicted_nt": {
+    "acetylcholine": 7,
+    "unclear": 4
+   },
+   "celltype_predicted_nt": {
+    "acetylcholine": 11
+   },
+   "celltype_confidence_mean": 0.5395076289672279,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "1": 11
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 11615.45025035739,
+     "inh": -0.0,
+     "edges": 1820,
+     "exc_fraction": 1.0
+    },
+    "ALPN": {
+     "exc": 4888.675140589476,
+     "inh": -0.0,
+     "edges": 2456,
+     "exc_fraction": 1.0
+    },
+    "receptor": {
+     "exc": 2136.475056350231,
+     "inh": -0.0,
+     "edges": 4516,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 249.15000680088997,
+     "inh": -0.0,
+     "edges": 232,
+     "exc_fraction": 1.0
+    },
+    "all": {
+     "exc": 18889.750454097986,
+     "inh": 0.0,
+     "edges": 9024,
+     "exc_fraction": 1.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 6960.5251480937,
+     "inh": 1755.875039666891,
+     "edges": 1311,
+     "exc_fraction": 0.7985550225043064
+    },
+    "ALPN": {
+     "exc": 3693.2500974833965,
+     "inh": 17.875000476837158,
+     "edges": 1481,
+     "exc_fraction": 0.995183401258378
+    },
+    "receptor": {
+     "exc": 7163.750218003988,
+     "inh": -0.0,
+     "edges": 7725,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 248.050005286932,
+     "inh": 80.30000215768814,
+     "edges": 156,
+     "exc_fraction": 0.7554438850706235
+    },
+    "all": {
+     "exc": 18065.575468868017,
+     "inh": 1854.0500423014164,
+     "edges": 10673,
+     "exc_fraction": 0.9069234488739859
+    }
+   }
+  },
+  "lLN8": {
+   "cells": 4,
+   "consensus_nt": {
+    "gaba": 4
+   },
+   "cell_predicted_nt": {
+    "gaba": 4
+   },
+   "celltype_predicted_nt": {
+    "gaba": 4
+   },
+   "celltype_confidence_mean": 0.611455060584111,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "-1": 4
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 0.0,
+     "inh": 519.4750132262707,
+     "edges": 391,
+     "exc_fraction": 0.0
+    },
+    "ALPN": {
+     "exc": 0.0,
+     "inh": 969.6500264704227,
+     "edges": 361,
+     "exc_fraction": 0.0
+    },
+    "receptor": {
+     "exc": 0.0,
+     "inh": 530.4750158786774,
+     "edges": 651,
+     "exc_fraction": 0.0
+    },
+    "other": {
+     "exc": 0.0,
+     "inh": 10.175000309944153,
+     "edges": 25,
+     "exc_fraction": 0.0
+    },
+    "all": {
+     "exc": 0.0,
+     "inh": 2029.775055885315,
+     "edges": 1428,
+     "exc_fraction": 0.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 135.5750040113926,
+     "inh": 175.17500373721123,
+     "edges": 363,
+     "exc_fraction": 0.4362831878706581
+    },
+    "ALPN": {
+     "exc": 77.55000242590904,
+     "inh": 3.575000077486038,
+     "edges": 156,
+     "exc_fraction": 0.9559322037945525
+    },
+    "receptor": {
+     "exc": 1147.8500284850597,
+     "inh": -0.0,
+     "edges": 705,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 7.70000022649765,
+     "inh": 1.100000023841858,
+     "edges": 21,
+     "exc_fraction": 0.8750000008466569
+    },
+    "all": {
+     "exc": 1368.675035148859,
+     "inh": 179.85000383853912,
+     "edges": 1245,
+     "exc_fraction": 0.8838572194117407
+    }
+   }
+  },
+  "lLN9": {
+   "cells": 6,
+   "consensus_nt": {
+    "gaba": 6
+   },
+   "cell_predicted_nt": {
+    "gaba": 6
+   },
+   "celltype_predicted_nt": {
+    "gaba": 6
+   },
+   "celltype_confidence_mean": 0.5756075434560505,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "-1": 6
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 0.0,
+     "inh": 223.3000072836876,
+     "edges": 224,
+     "exc_fraction": 0.0
+    },
+    "ALPN": {
+     "exc": 0.0,
+     "inh": 440.5500130355358,
+     "edges": 344,
+     "exc_fraction": 0.0
+    },
+    "receptor": {
+     "exc": 0.0,
+     "inh": 355.02501007914543,
+     "edges": 716,
+     "exc_fraction": 0.0
+    },
+    "other": {
+     "exc": 0.0,
+     "inh": 30.25000098347664,
+     "edges": 40,
+     "exc_fraction": 0.0
+    },
+    "all": {
+     "exc": 0.0,
+     "inh": 1049.1250313818455,
+     "edges": 1324,
+     "exc_fraction": 0.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 70.40000200271606,
+     "inh": 31.90000057220459,
+     "edges": 220,
+     "exc_fraction": 0.6881720452661549
+    },
+    "ALPN": {
+     "exc": 61.600001484155655,
+     "inh": 1.9250000417232513,
+     "edges": 156,
+     "exc_fraction": 0.969696969768052
+    },
+    "receptor": {
+     "exc": 297.2750081717968,
+     "inh": -0.0,
+     "edges": 575,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 18.425000429153442,
+     "inh": 18.150000512599945,
+     "edges": 45,
+     "exc_fraction": 0.5037593972586828
+    },
+    "all": {
+     "exc": 447.70001208782196,
+     "inh": 51.975001126527786,
+     "edges": 996,
+     "exc_fraction": 0.8959823890488764
+    }
+   }
+  },
+  "v2LN30": {
+   "cells": 2,
+   "consensus_nt": {
+    "unclear": 2
+   },
+   "cell_predicted_nt": {
+    "unclear": 2
+   },
+   "celltype_predicted_nt": {
+    "unclear": 2
+   },
+   "celltype_confidence_mean": 0.4439346080272555,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "1": 2
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 5382.575079858303,
+     "inh": -0.0,
+     "edges": 353,
+     "exc_fraction": 1.0
+    },
+    "ALPN": {
+     "exc": 7841.900182634592,
+     "inh": -0.0,
+     "edges": 496,
+     "exc_fraction": 1.0
+    },
+    "receptor": {
+     "exc": 136.67500326037407,
+     "inh": -0.0,
+     "edges": 362,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 748.550018042326,
+     "inh": -0.0,
+     "edges": 56,
+     "exc_fraction": 1.0
+    },
+    "all": {
+     "exc": 14109.700283795595,
+     "inh": 0.0,
+     "edges": 1267,
+     "exc_fraction": 1.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 3465.275089621544,
+     "inh": 679.525019556284,
+     "edges": 266,
+     "exc_fraction": 0.8360536089420544
+    },
+    "ALPN": {
+     "exc": 3837.9000808000565,
+     "inh": 100.10000190138817,
+     "edges": 312,
+     "exc_fraction": 0.9745810056375823
+    },
+    "receptor": {
+     "exc": 2995.3000818789005,
+     "inh": -0.0,
+     "edges": 1969,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 68.20000156760216,
+     "inh": 349.2500017285347,
+     "edges": 50,
+     "exc_fraction": 0.16337286149024519
+    },
+    "all": {
+     "exc": 10366.675253868103,
+     "inh": 1128.8750231862068,
+     "edges": 2597,
+     "exc_fraction": 0.9017989573374754
+    }
+   }
+  },
+  "v2LN31": {
+   "cells": 2,
+   "consensus_nt": {
+    "unclear": 2
+   },
+   "cell_predicted_nt": {
+    "unclear": 2
+   },
+   "celltype_predicted_nt": {
+    "unclear": 2
+   },
+   "celltype_confidence_mean": 0.40669922470024134,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "1": 2
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 136.400004029274,
+     "inh": -0.0,
+     "edges": 181,
+     "exc_fraction": 1.0
+    },
+    "ALPN": {
+     "exc": 414.1500086784363,
+     "inh": -0.0,
+     "edges": 134,
+     "exc_fraction": 1.0
+    },
+    "receptor": {
+     "exc": 7.975000232458115,
+     "inh": -0.0,
+     "edges": 22,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 9.07500022649765,
+     "inh": -0.0,
+     "edges": 22,
+     "exc_fraction": 1.0
+    },
+    "all": {
+     "exc": 567.600013166666,
+     "inh": 0.0,
+     "edges": 359,
+     "exc_fraction": 1.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 213.12500503659248,
+     "inh": 88.00000196695328,
+     "edges": 151,
+     "exc_fraction": 0.7077625573424492
+    },
+    "ALPN": {
+     "exc": 24.475000739097595,
+     "inh": 1.3750000298023224,
+     "edges": 48,
+     "exc_fraction": 0.946808511067567
+    },
+    "receptor": {
+     "exc": 1226.7750312387943,
+     "inh": -0.0,
+     "edges": 202,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 4.400000125169754,
+     "inh": 0.8250000178813934,
+     "edges": 13,
+     "exc_fraction": 0.8421052640584937
+    },
+    "all": {
+     "exc": 1468.7750371396542,
+     "inh": 90.200002014637,
+     "edges": 414,
+     "exc_fraction": 0.942141471319792
+    }
+   }
+  },
+  "v2LN32": {
+   "cells": 2,
+   "consensus_nt": {
+    "glutamate": 2
+   },
+   "cell_predicted_nt": {
+    "glutamate": 2
+   },
+   "celltype_predicted_nt": {
+    "glutamate": 2
+   },
+   "celltype_confidence_mean": 0.6026181530572092,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "-1": 2
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 0.0,
+     "inh": 318.7250066399574,
+     "edges": 117,
+     "exc_fraction": 0.0
+    },
+    "ALPN": {
+     "exc": 0.0,
+     "inh": 181.7750051021576,
+     "edges": 131,
+     "exc_fraction": 0.0
+    },
+    "receptor": {
+     "exc": 0.0,
+     "inh": 2.475000023841858,
+     "edges": 4,
+     "exc_fraction": 0.0
+    },
+    "other": {
+     "exc": 0.0,
+     "inh": 38.50000074505806,
+     "edges": 52,
+     "exc_fraction": 0.0
+    },
+    "all": {
+     "exc": 0.0,
+     "inh": 541.4750125110149,
+     "edges": 304,
+     "exc_fraction": 0.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 53.90000185370445,
+     "inh": 24.200000673532486,
+     "edges": 98,
+     "exc_fraction": 0.6901408464731755
+    },
+    "ALPN": {
+     "exc": 127.60000345110893,
+     "inh": 0.2750000059604645,
+     "edges": 63,
+     "exc_fraction": 0.997849462377119
+    },
+    "receptor": {
+     "exc": 16.50000062584877,
+     "inh": -0.0,
+     "edges": 22,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 25.575000882148743,
+     "inh": 2.4750000834465027,
+     "edges": 32,
+     "exc_fraction": 0.9117647059448513
+    },
+    "all": {
+     "exc": 223.5750068128109,
+     "inh": 26.950000762939453,
+     "edges": 215,
+     "exc_fraction": 0.8924259058058678
+    }
+   }
+  },
+  "v2LN33": {
+   "cells": 4,
+   "consensus_nt": {
+    "acetylcholine": 4
+   },
+   "cell_predicted_nt": {
+    "acetylcholine": 4
+   },
+   "celltype_predicted_nt": {
+    "acetylcholine": 4
+   },
+   "celltype_confidence_mean": 0.5682852546290251,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "1": 4
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 326.4250087738037,
+     "inh": -0.0,
+     "edges": 266,
+     "exc_fraction": 1.0
+    },
+    "ALPN": {
+     "exc": 293.15000846982,
+     "inh": -0.0,
+     "edges": 204,
+     "exc_fraction": 1.0
+    },
+    "receptor": {
+     "exc": 3.850000113248825,
+     "inh": -0.0,
+     "edges": 11,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 63.25000151991844,
+     "inh": -0.0,
+     "edges": 41,
+     "exc_fraction": 1.0
+    },
+    "all": {
+     "exc": 686.675018876791,
+     "inh": 0.0,
+     "edges": 522,
+     "exc_fraction": 1.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 568.425014436245,
+     "inh": 403.97500962018967,
+     "edges": 375,
+     "exc_fraction": 0.5845588239138666
+    },
+    "ALPN": {
+     "exc": 442.47500944137573,
+     "inh": 29.425000816583633,
+     "edges": 204,
+     "exc_fraction": 0.9376456872707022
+    },
+    "receptor": {
+     "exc": 623.4250165522099,
+     "inh": -0.0,
+     "edges": 327,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 21.725000619888306,
+     "inh": 34.650001138448715,
+     "edges": 54,
+     "exc_fraction": 0.3853658526347718
+    },
+    "all": {
+     "exc": 1656.0500410497189,
+     "inh": 468.050011575222,
+     "edges": 960,
+     "exc_fraction": 0.7796478508642705
+    }
+   }
+  },
+  "v2LN34A": {
+   "cells": 7,
+   "consensus_nt": {
+    "glutamate": 7
+   },
+   "cell_predicted_nt": {
+    "glutamate": 4,
+    "unclear": 3
+   },
+   "celltype_predicted_nt": {
+    "glutamate": 7
+   },
+   "celltype_confidence_mean": 0.5193077485718268,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "-1": 7
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 0.0,
+     "inh": 644.0500172674656,
+     "edges": 528,
+     "exc_fraction": 0.0
+    },
+    "ALPN": {
+     "exc": 0.0,
+     "inh": 419.1000121831894,
+     "edges": 294,
+     "exc_fraction": 0.0
+    },
+    "receptor": {
+     "exc": 0.0,
+     "inh": 6.050000160932541,
+     "edges": 18,
+     "exc_fraction": 0.0
+    },
+    "other": {
+     "exc": 0.0,
+     "inh": 105.32500302791595,
+     "edges": 71,
+     "exc_fraction": 0.0
+    },
+    "all": {
+     "exc": 0.0,
+     "inh": 1174.5250326395035,
+     "edges": 911,
+     "exc_fraction": 0.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 421.8500120639801,
+     "inh": 169.4000049829483,
+     "edges": 717,
+     "exc_fraction": 0.7134883719259111
+    },
+    "ALPN": {
+     "exc": 379.77501037716866,
+     "inh": 10.45000022649765,
+     "edges": 403,
+     "exc_fraction": 0.9732205780189952
+    },
+    "receptor": {
+     "exc": 103.40000283718109,
+     "inh": -0.0,
+     "edges": 225,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 74.25000196695328,
+     "inh": 27.50000086426735,
+     "edges": 111,
+     "exc_fraction": 0.7297297287560434
+    },
+    "all": {
+     "exc": 979.2750272452831,
+     "inh": 207.3500060737133,
+     "edges": 1456,
+     "exc_fraction": 0.8252607182120925
+    }
+   }
+  },
+  "v2LN34B": {
+   "cells": 3,
+   "consensus_nt": {
+    "glutamate": 3
+   },
+   "cell_predicted_nt": {
+    "glutamate": 2,
+    "unclear": 1
+   },
+   "celltype_predicted_nt": {
+    "glutamate": 3
+   },
+   "celltype_confidence_mean": 0.5234867947610214,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "-1": 3
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 0.0,
+     "inh": 160.05000352859497,
+     "edges": 158,
+     "exc_fraction": 0.0
+    },
+    "ALPN": {
+     "exc": 0.0,
+     "inh": 108.62500348687172,
+     "edges": 144,
+     "exc_fraction": 0.0
+    },
+    "receptor": {
+     "exc": 0.0,
+     "inh": 0.550000011920929,
+     "edges": 2,
+     "exc_fraction": 0.0
+    },
+    "other": {
+     "exc": 0.0,
+     "inh": 4.125000089406967,
+     "edges": 10,
+     "exc_fraction": 0.0
+    },
+    "all": {
+     "exc": 0.0,
+     "inh": 273.3500071167946,
+     "edges": 314,
+     "exc_fraction": 0.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 101.47500297427177,
+     "inh": 30.525000900030136,
+     "edges": 185,
+     "exc_fraction": 0.7687499999689559
+    },
+    "ALPN": {
+     "exc": 66.55000218749046,
+     "inh": 1.3750000298023224,
+     "edges": 74,
+     "exc_fraction": 0.9797570852422841
+    },
+    "receptor": {
+     "exc": 34.65000119805336,
+     "inh": -0.0,
+     "edges": 31,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 8.80000028014183,
+     "inh": -0.0,
+     "edges": 15,
+     "exc_fraction": 1.0
+    },
+    "all": {
+     "exc": 211.47500663995743,
+     "inh": 31.90000092983246,
+     "edges": 305,
+     "exc_fraction": 0.8689265539285711
+    }
+   }
+  },
+  "v2LN34C": {
+   "cells": 2,
+   "consensus_nt": {
+    "acetylcholine": 2
+   },
+   "cell_predicted_nt": {
+    "acetylcholine": 2
+   },
+   "celltype_predicted_nt": {
+    "acetylcholine": 2
+   },
+   "celltype_confidence_mean": 0.6362297140833152,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "1": 2
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 785.1250169277191,
+     "inh": -0.0,
+     "edges": 223,
+     "exc_fraction": 1.0
+    },
+    "ALPN": {
+     "exc": 76.17500242590904,
+     "inh": -0.0,
+     "edges": 124,
+     "exc_fraction": 1.0
+    },
+    "receptor": {
+     "exc": 10.175000220537186,
+     "inh": -0.0,
+     "edges": 34,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 12.65000033378601,
+     "inh": -0.0,
+     "edges": 16,
+     "exc_fraction": 1.0
+    },
+    "all": {
+     "exc": 884.1250199079514,
+     "inh": 0.0,
+     "edges": 397,
+     "exc_fraction": 1.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 191.40000519156456,
+     "inh": 94.87500327825546,
+     "edges": 246,
+     "exc_fraction": 0.6685878946074418
+    },
+    "ALPN": {
+     "exc": 87.45000246167183,
+     "inh": 1.6500000357627869,
+     "edges": 109,
+     "exc_fraction": 0.9814814815991695
+    },
+    "receptor": {
+     "exc": 133.65000370144844,
+     "inh": -0.0,
+     "edges": 186,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 95.97500169277191,
+     "inh": 0.8250000178813934,
+     "edges": 28,
+     "exc_fraction": 0.9914772726931615
+    },
+    "all": {
+     "exc": 508.47501304745674,
+     "inh": 97.35000333189964,
+     "edges": 569,
+     "exc_fraction": 0.8393100306195661
+    }
+   }
+  },
+  "v2LN34D": {
+   "cells": 8,
+   "consensus_nt": {
+    "glutamate": 8
+   },
+   "cell_predicted_nt": {
+    "glutamate": 5,
+    "unclear": 3
+   },
+   "celltype_predicted_nt": {
+    "glutamate": 8
+   },
+   "celltype_confidence_mean": 0.5149867443118996,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "-1": 8
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 0.0,
+     "inh": 561.8250155448914,
+     "edges": 487,
+     "exc_fraction": 0.0
+    },
+    "ALPN": {
+     "exc": 0.0,
+     "inh": 275.825008392334,
+     "edges": 236,
+     "exc_fraction": 0.0
+    },
+    "receptor": {
+     "exc": 0.0,
+     "inh": 4.1250001192092896,
+     "edges": 12,
+     "exc_fraction": 0.0
+    },
+    "other": {
+     "exc": 0.0,
+     "inh": 21.725000768899918,
+     "edges": 27,
+     "exc_fraction": 0.0
+    },
+    "all": {
+     "exc": 0.0,
+     "inh": 863.5000248253345,
+     "edges": 762,
+     "exc_fraction": 0.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 386.10001116991043,
+     "inh": 112.47500303387642,
+     "edges": 648,
+     "exc_fraction": 0.7744070604631151
+    },
+    "ALPN": {
+     "exc": 108.07500290870667,
+     "inh": 9.35000017285347,
+     "edges": 189,
+     "exc_fraction": 0.9203747078775104
+    },
+    "receptor": {
+     "exc": 406.7250120937824,
+     "inh": -0.0,
+     "edges": 605,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 49.500001311302185,
+     "inh": 7.150000184774399,
+     "edges": 67,
+     "exc_fraction": 0.873786407838496
+    },
+    "all": {
+     "exc": 950.4000274837017,
+     "inh": 128.9750033915043,
+     "edges": 1509,
+     "exc_fraction": 0.8805095544160165
+    }
+   }
+  },
+  "v2LN34E": {
+   "cells": 7,
+   "consensus_nt": {
+    "glutamate": 7
+   },
+   "cell_predicted_nt": {
+    "glutamate": 6,
+    "unclear": 1
+   },
+   "celltype_predicted_nt": {
+    "glutamate": 7
+   },
+   "celltype_confidence_mean": 0.6267787227907194,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "-1": 7
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 0.0,
+     "inh": 592.6250155866146,
+     "edges": 369,
+     "exc_fraction": 0.0
+    },
+    "ALPN": {
+     "exc": 0.0,
+     "inh": 265.6500077545643,
+     "edges": 247,
+     "exc_fraction": 0.0
+    },
+    "receptor": {
+     "exc": 0.0,
+     "inh": 4.950000107288361,
+     "edges": 14,
+     "exc_fraction": 0.0
+    },
+    "other": {
+     "exc": 0.0,
+     "inh": 22.00000062584877,
+     "edges": 33,
+     "exc_fraction": 0.0
+    },
+    "all": {
+     "exc": 0.0,
+     "inh": 885.225024074316,
+     "edges": 663,
+     "exc_fraction": 0.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 120.45000290870667,
+     "inh": 137.7750033736229,
+     "edges": 391,
+     "exc_fraction": 0.4664536740373355
+    },
+    "ALPN": {
+     "exc": 228.8000063598156,
+     "inh": 7.425000220537186,
+     "edges": 304,
+     "exc_fraction": 0.9685681023866898
+    },
+    "receptor": {
+     "exc": 30.800000935792923,
+     "inh": -0.0,
+     "edges": 72,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 56.92500126361847,
+     "inh": 15.675000250339508,
+     "edges": 76,
+     "exc_fraction": 0.7840909101451485
+    },
+    "all": {
+     "exc": 436.97501146793365,
+     "inh": 160.8750038444996,
+     "edges": 843,
+     "exc_fraction": 0.7309107640309632
+    }
+   }
+  },
+  "v2LN34F": {
+   "cells": 4,
+   "consensus_nt": {
+    "acetylcholine": 4
+   },
+   "cell_predicted_nt": {
+    "acetylcholine": 2,
+    "unclear": 2
+   },
+   "celltype_predicted_nt": {
+    "acetylcholine": 4
+   },
+   "celltype_confidence_mean": 0.5088278709903947,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "1": 4
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 918.5000267326832,
+     "inh": -0.0,
+     "edges": 377,
+     "exc_fraction": 1.0
+    },
+    "ALPN": {
+     "exc": 157.02500370144844,
+     "inh": -0.0,
+     "edges": 239,
+     "exc_fraction": 1.0
+    },
+    "receptor": {
+     "exc": 12.925000429153442,
+     "inh": -0.0,
+     "edges": 28,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 27.225000619888306,
+     "inh": -0.0,
+     "edges": 31,
+     "exc_fraction": 1.0
+    },
+    "all": {
+     "exc": 1115.6750314831734,
+     "inh": 0.0,
+     "edges": 675,
+     "exc_fraction": 1.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 268.4000077545643,
+     "inh": 135.02500373125076,
+     "edges": 437,
+     "exc_fraction": 0.6653033404301002
+    },
+    "ALPN": {
+     "exc": 195.525004863739,
+     "inh": 2.7500000596046448,
+     "edges": 194,
+     "exc_fraction": 0.986130374523668
+    },
+    "receptor": {
+     "exc": 68.2000018954277,
+     "inh": -0.0,
+     "edges": 119,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 74.80000245571136,
+     "inh": 3.8500000834465027,
+     "edges": 51,
+     "exc_fraction": 0.9510489515683145
+    },
+    "all": {
+     "exc": 606.9250169694424,
+     "inh": 141.6250038743019,
+     "edges": 801,
+     "exc_fraction": 0.8108008817972295
+    }
+   }
+  },
+  "v2LN36": {
+   "cells": 2,
+   "consensus_nt": {
+    "glutamate": 2
+   },
+   "cell_predicted_nt": {
+    "unclear": 2
+   },
+   "celltype_predicted_nt": {
+    "unclear": 2
+   },
+   "celltype_confidence_mean": 0.3299946504817813,
+   "ground_truth": {
+    "glutamate": 2
+   },
+   "model_out_sign_cells": {
+    "-1": 2
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 0.0,
+     "inh": 341.550007134676,
+     "edges": 158,
+     "exc_fraction": 0.0
+    },
+    "ALPN": {
+     "exc": 0.0,
+     "inh": 2338.600055873394,
+     "edges": 157,
+     "exc_fraction": 0.0
+    },
+    "receptor": {
+     "exc": 0.0,
+     "inh": 318.1750099658966,
+     "edges": 464,
+     "exc_fraction": 0.0
+    },
+    "other": {
+     "exc": 0.0,
+     "inh": 269.50000762939453,
+     "edges": 35,
+     "exc_fraction": 0.0
+    },
+    "all": {
+     "exc": 0.0,
+     "inh": 3267.825080603361,
+     "edges": 814,
+     "exc_fraction": 0.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 394.07500997185707,
+     "inh": 293.15000811219215,
+     "edges": 143,
+     "exc_fraction": 0.5734293711694599
+    },
+    "ALPN": {
+     "exc": 101.75000301003456,
+     "inh": 3.300000101327896,
+     "edges": 67,
+     "exc_fraction": 0.9685863874003926
+    },
+    "receptor": {
+     "exc": 2917.4750758707523,
+     "inh": -0.0,
+     "edges": 948,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 13.475000381469727,
+     "inh": 40.975001126527786,
+     "edges": 24,
+     "exc_fraction": 0.24747474762678462
+    },
+    "all": {
+     "exc": 3426.7750892341137,
+     "inh": 337.42500934004784,
+     "edges": 1182,
+     "exc_fraction": 0.9103594387907644
+    }
+   }
+  },
+  "v2LN38": {
+   "cells": 4,
+   "consensus_nt": {
+    "acetylcholine": 4
+   },
+   "cell_predicted_nt": {
+    "acetylcholine": 3,
+    "unclear": 1
+   },
+   "celltype_predicted_nt": {
+    "acetylcholine": 4
+   },
+   "celltype_confidence_mean": 0.537574940506221,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "1": 4
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 253.00000622868538,
+     "inh": -0.0,
+     "edges": 228,
+     "exc_fraction": 1.0
+    },
+    "ALPN": {
+     "exc": 612.4250143170357,
+     "inh": -0.0,
+     "edges": 247,
+     "exc_fraction": 1.0
+    },
+    "receptor": {
+     "exc": 10.17500028014183,
+     "inh": -0.0,
+     "edges": 26,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 14.850000351667404,
+     "inh": -0.0,
+     "edges": 45,
+     "exc_fraction": 1.0
+    },
+    "all": {
+     "exc": 890.4500211775303,
+     "inh": 0.0,
+     "edges": 546,
+     "exc_fraction": 1.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 352.0000103712082,
+     "inh": 67.37500220537186,
+     "edges": 300,
+     "exc_fraction": 0.8393442618542543
+    },
+    "ALPN": {
+     "exc": 79.47500267624855,
+     "inh": 6.050000101327896,
+     "edges": 127,
+     "exc_fraction": 0.9292604512733892
+    },
+    "receptor": {
+     "exc": 647.9000136554241,
+     "inh": -0.0,
+     "edges": 109,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 13.200000375509262,
+     "inh": 1.100000023841858,
+     "edges": 35,
+     "exc_fraction": 0.9230769235578643
+    },
+    "all": {
+     "exc": 1092.5750270783901,
+     "inh": 74.52500233054161,
+     "edges": 571,
+     "exc_fraction": 0.9361451457007638
+    }
+   }
+  },
+  "v2LN39a": {
+   "cells": 4,
+   "consensus_nt": {
+    "glutamate": 4
+   },
+   "cell_predicted_nt": {
+    "glutamate": 4
+   },
+   "celltype_predicted_nt": {
+    "glutamate": 4
+   },
+   "celltype_confidence_mean": 0.5679357487380986,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "-1": 4
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 0.0,
+     "inh": 144.65000465512276,
+     "edges": 182,
+     "exc_fraction": 0.0
+    },
+    "ALPN": {
+     "exc": 0.0,
+     "inh": 321.20000901818275,
+     "edges": 212,
+     "exc_fraction": 0.0
+    },
+    "receptor": {
+     "exc": 0.0,
+     "inh": 1.9250000417232513,
+     "edges": 7,
+     "exc_fraction": 0.0
+    },
+    "other": {
+     "exc": 0.0,
+     "inh": 25.300000876188278,
+     "edges": 47,
+     "exc_fraction": 0.0
+    },
+    "all": {
+     "exc": 0.0,
+     "inh": 493.07501459121704,
+     "edges": 448,
+     "exc_fraction": 0.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 64.90000176429749,
+     "inh": 32.17500102519989,
+     "edges": 143,
+     "exc_fraction": 0.6685552397565223
+    },
+    "ALPN": {
+     "exc": 8.800000220537186,
+     "inh": 1.9250000417232513,
+     "edges": 33,
+     "exc_fraction": 0.8205128210115743
+    },
+    "receptor": {
+     "exc": 84.15000307559967,
+     "inh": -0.0,
+     "edges": 65,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 6.325000166893005,
+     "inh": 15.125000536441803,
+     "edges": 23,
+     "exc_fraction": 0.29487179298365546
+    },
+    "all": {
+     "exc": 164.17500522732735,
+     "inh": 49.225001603364944,
+     "edges": 264,
+     "exc_fraction": 0.76932989677728
+    }
+   }
+  },
+  "v2LN3A": {
+   "cells": 4,
+   "consensus_nt": {
+    "unclear": 4
+   },
+   "cell_predicted_nt": {
+    "acetylcholine": 2,
+    "unclear": 2
+   },
+   "celltype_predicted_nt": {
+    "unclear": 4
+   },
+   "celltype_confidence_mean": 0.4875479519729151,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "1": 4
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 1792.7250309288502,
+     "inh": -0.0,
+     "edges": 442,
+     "exc_fraction": 1.0
+    },
+    "ALPN": {
+     "exc": 564.0250171720982,
+     "inh": -0.0,
+     "edges": 578,
+     "exc_fraction": 1.0
+    },
+    "receptor": {
+     "exc": 31.900000900030136,
+     "inh": -0.0,
+     "edges": 94,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 48.400001525878906,
+     "inh": -0.0,
+     "edges": 55,
+     "exc_fraction": 1.0
+    },
+    "all": {
+     "exc": 2437.0500505268574,
+     "inh": 0.0,
+     "edges": 1169,
+     "exc_fraction": 1.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 557.1500124335289,
+     "inh": 424.05001065135,
+     "edges": 436,
+     "exc_fraction": 0.5678251114200519
+    },
+    "ALPN": {
+     "exc": 311.8500095009804,
+     "inh": 4.400000154972076,
+     "edges": 340,
+     "exc_fraction": 0.986086956456511
+    },
+    "receptor": {
+     "exc": 746.3500225245953,
+     "inh": -0.0,
+     "edges": 1157,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 206.8000065088272,
+     "inh": 18.150000244379044,
+     "edges": 68,
+     "exc_fraction": 0.9193154047588383
+    },
+    "all": {
+     "exc": 1822.1500509679317,
+     "inh": 446.60001105070114,
+     "edges": 2001,
+     "exc_fraction": 0.80315151566174
+    }
+   }
+  },
+  "v2LN3A1_a": {
+   "cells": 2,
+   "consensus_nt": {
+    "acetylcholine": 2
+   },
+   "cell_predicted_nt": {
+    "acetylcholine": 2
+   },
+   "celltype_predicted_nt": {
+    "acetylcholine": 2
+   },
+   "celltype_confidence_mean": 0.6041594353753852,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "1": 2
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 689.4250156879425,
+     "inh": -0.0,
+     "edges": 217,
+     "exc_fraction": 1.0
+    },
+    "ALPN": {
+     "exc": 137.50000467896461,
+     "inh": -0.0,
+     "edges": 155,
+     "exc_fraction": 1.0
+    },
+    "receptor": {
+     "exc": 14.300000309944153,
+     "inh": -0.0,
+     "edges": 44,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 12.650000274181366,
+     "inh": -0.0,
+     "edges": 16,
+     "exc_fraction": 1.0
+    },
+    "all": {
+     "exc": 853.8750209510326,
+     "inh": 0.0,
+     "edges": 432,
+     "exc_fraction": 1.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 122.6500035226345,
+     "inh": 104.77500340342522,
+     "edges": 220,
+     "exc_fraction": 0.539298668956446
+    },
+    "ALPN": {
+     "exc": 45.37500128149986,
+     "inh": 0.8250000178813934,
+     "edges": 94,
+     "exc_fraction": 0.9821428572580485
+    },
+    "receptor": {
+     "exc": 163.07500472664833,
+     "inh": -0.0,
+     "edges": 259,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 105.8750025331974,
+     "inh": 0.550000011920929,
+     "edges": 27,
+     "exc_fraction": 0.9948320413552467
+    },
+    "all": {
+     "exc": 436.9750120639801,
+     "inh": 106.15000343322754,
+     "edges": 600,
+     "exc_fraction": 0.8045569612807251
+    }
+   }
+  },
+  "v2LN3A1_b": {
+   "cells": 9,
+   "consensus_nt": {
+    "acetylcholine": 9
+   },
+   "cell_predicted_nt": {
+    "acetylcholine": 6,
+    "unclear": 3
+   },
+   "celltype_predicted_nt": {
+    "acetylcholine": 9
+   },
+   "celltype_confidence_mean": 0.5275754818206179,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "1": 9
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 3575.2750771045685,
+     "inh": -0.0,
+     "edges": 898,
+     "exc_fraction": 1.0
+    },
+    "ALPN": {
+     "exc": 966.625027090311,
+     "inh": -0.0,
+     "edges": 884,
+     "exc_fraction": 1.0
+    },
+    "receptor": {
+     "exc": 66.00000163912773,
+     "inh": -0.0,
+     "edges": 192,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 111.100003272295,
+     "inh": -0.0,
+     "edges": 114,
+     "exc_fraction": 1.0
+    },
+    "all": {
+     "exc": 4719.000109106302,
+     "inh": 0.0,
+     "edges": 2088,
+     "exc_fraction": 1.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 508.7500156760216,
+     "inh": 638.2750153541565,
+     "edges": 733,
+     "exc_fraction": 0.4435387213992163
+    },
+    "ALPN": {
+     "exc": 374.00001180171967,
+     "inh": 4.950000137090683,
+     "edges": 526,
+     "exc_fraction": 0.9869375907609419
+    },
+    "receptor": {
+     "exc": 1749.5500516593456,
+     "inh": -0.0,
+     "edges": 2208,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 574.750011831522,
+     "inh": 28.05000114440918,
+     "edges": 111,
+     "exc_fraction": 0.9534671523878531
+    },
+    "all": {
+     "exc": 3207.050090968609,
+     "inh": 671.2750166356564,
+     "edges": 3578,
+     "exc_fraction": 0.8269162594648185
+    }
+   }
+  },
+  "v2LN4": {
+   "cells": 6,
+   "consensus_nt": {
+    "acetylcholine": 6
+   },
+   "cell_predicted_nt": {
+    "acetylcholine": 6
+   },
+   "celltype_predicted_nt": {
+    "acetylcholine": 6
+   },
+   "celltype_confidence_mean": 0.7598497113465844,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "1": 6
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 689.7000148892403,
+     "inh": -0.0,
+     "edges": 323,
+     "exc_fraction": 1.0
+    },
+    "ALPN": {
+     "exc": 713.9000180661678,
+     "inh": -0.0,
+     "edges": 343,
+     "exc_fraction": 1.0
+    },
+    "receptor": {
+     "exc": 223.0250042974949,
+     "inh": -0.0,
+     "edges": 33,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 282.7000089287758,
+     "inh": -0.0,
+     "edges": 127,
+     "exc_fraction": 1.0
+    },
+    "all": {
+     "exc": 1909.3250461816788,
+     "inh": 0.0,
+     "edges": 826,
+     "exc_fraction": 1.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 387.75001126527786,
+     "inh": 141.35000464320183,
+     "edges": 291,
+     "exc_fraction": 0.73284823210504
+    },
+    "ALPN": {
+     "exc": 182.0500047504902,
+     "inh": 6.875000178813934,
+     "edges": 217,
+     "exc_fraction": 0.9636098981106997
+    },
+    "receptor": {
+     "exc": 531.3000153303146,
+     "inh": -0.0,
+     "edges": 130,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 26.125000685453415,
+     "inh": 25.85000044107437,
+     "edges": 70,
+     "exc_fraction": 0.5026455049390917
+    },
+    "all": {
+     "exc": 1127.225032031536,
+     "inh": 174.07500526309013,
+     "edges": 708,
+     "exc_fraction": 0.8662299237115306
+    }
+   }
+  },
+  "v2LN40_2": {
+   "cells": 4,
+   "consensus_nt": {
+    "unclear": 4
+   },
+   "cell_predicted_nt": {
+    "unclear": 3,
+    "glutamate": 1
+   },
+   "celltype_predicted_nt": {
+    "unclear": 4
+   },
+   "celltype_confidence_mean": 0.445590647648225,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "1": 4
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 139.70000422000885,
+     "inh": -0.0,
+     "edges": 185,
+     "exc_fraction": 1.0
+    },
+    "ALPN": {
+     "exc": 329.1750059723854,
+     "inh": -0.0,
+     "edges": 84,
+     "exc_fraction": 1.0
+    },
+    "receptor": {
+     "exc": 1.9250000417232513,
+     "inh": -0.0,
+     "edges": 7,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 9.90000033378601,
+     "inh": -0.0,
+     "edges": 15,
+     "exc_fraction": 1.0
+    },
+    "all": {
+     "exc": 480.7000105679035,
+     "inh": 0.0,
+     "edges": 291,
+     "exc_fraction": 1.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 198.55000600218773,
+     "inh": 103.95000326633453,
+     "edges": 258,
+     "exc_fraction": 0.6563636360947661
+    },
+    "ALPN": {
+     "exc": 181.2250033915043,
+     "inh": 13.750000298023224,
+     "edges": 72,
+     "exc_fraction": 0.9294781380288197
+    },
+    "receptor": {
+     "exc": 1156.375030696392,
+     "inh": -0.0,
+     "edges": 375,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 4.950000166893005,
+     "inh": 10.175000339746475,
+     "edges": 20,
+     "exc_fraction": 0.32727272734437823
+    },
+    "all": {
+     "exc": 1541.100040256977,
+     "inh": 127.87500390410423,
+     "edges": 725,
+     "exc_fraction": 0.9233811168408566
+    }
+   }
+  },
+  "v2LN41": {
+   "cells": 4,
+   "consensus_nt": {
+    "unclear": 4
+   },
+   "cell_predicted_nt": {
+    "unclear": 3,
+    "acetylcholine": 1
+   },
+   "celltype_predicted_nt": {
+    "unclear": 4
+   },
+   "celltype_confidence_mean": 0.45880987127605644,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "1": 4
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 264.000007212162,
+     "inh": -0.0,
+     "edges": 341,
+     "exc_fraction": 1.0
+    },
+    "ALPN": {
+     "exc": 578.3250170052052,
+     "inh": -0.0,
+     "edges": 381,
+     "exc_fraction": 1.0
+    },
+    "receptor": {
+     "exc": 11.275000363588333,
+     "inh": -0.0,
+     "edges": 23,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 7.975000232458115,
+     "inh": -0.0,
+     "edges": 23,
+     "exc_fraction": 1.0
+    },
+    "all": {
+     "exc": 861.5750248134136,
+     "inh": 0.0,
+     "edges": 768,
+     "exc_fraction": 1.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 167.20000541210175,
+     "inh": 43.175001442432404,
+     "edges": 245,
+     "exc_fraction": 0.7947712416604403
+    },
+    "ALPN": {
+     "exc": 23.92500078678131,
+     "inh": 1.6500000357627869,
+     "edges": 60,
+     "exc_fraction": 0.9354838716443626
+    },
+    "receptor": {
+     "exc": 293.975005954504,
+     "inh": -0.0,
+     "edges": 79,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 15.400000482797623,
+     "inh": 0.8250000178813934,
+     "edges": 29,
+     "exc_fraction": 0.9491525428398682
+    },
+    "all": {
+     "exc": 500.5000126361847,
+     "inh": 45.650001496076584,
+     "edges": 413,
+     "exc_fraction": 0.9164149037538585
+    }
+   }
+  },
+  "v2LN42": {
+   "cells": 7,
+   "consensus_nt": {
+    "glutamate": 7
+   },
+   "cell_predicted_nt": {
+    "glutamate": 5,
+    "unclear": 2
+   },
+   "celltype_predicted_nt": {
+    "glutamate": 7
+   },
+   "celltype_confidence_mean": 0.518610504175172,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "-1": 7
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 0.0,
+     "inh": 427.07501113414764,
+     "edges": 440,
+     "exc_fraction": 0.0
+    },
+    "ALPN": {
+     "exc": 0.0,
+     "inh": 434.7750114798546,
+     "edges": 301,
+     "exc_fraction": 0.0
+    },
+    "receptor": {
+     "exc": 0.0,
+     "inh": 2.7500000596046448,
+     "edges": 10,
+     "exc_fraction": 0.0
+    },
+    "other": {
+     "exc": 0.0,
+     "inh": 58.025001764297485,
+     "edges": 72,
+     "exc_fraction": 0.0
+    },
+    "all": {
+     "exc": 0.0,
+     "inh": 922.6250244379044,
+     "edges": 823,
+     "exc_fraction": 0.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 534.6000165343285,
+     "inh": 240.07500609755516,
+     "edges": 628,
+     "exc_fraction": 0.6900958478280047
+    },
+    "ALPN": {
+     "exc": 320.37500926852226,
+     "inh": 16.500000447034836,
+     "edges": 186,
+     "exc_fraction": 0.9510204082488436
+    },
+    "receptor": {
+     "exc": 402.60001307725906,
+     "inh": -0.0,
+     "edges": 366,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 23.375000685453415,
+     "inh": 7.425000250339508,
+     "edges": 56,
+     "exc_fraction": 0.7589285706251113
+    },
+    "all": {
+     "exc": 1280.9500395655632,
+     "inh": 264.0000067949295,
+     "edges": 1236,
+     "exc_fraction": 0.829120684246817
+    }
+   }
+  },
+  "v2LN46": {
+   "cells": 10,
+   "consensus_nt": {
+    "glutamate": 10
+   },
+   "cell_predicted_nt": {
+    "glutamate": 10
+   },
+   "celltype_predicted_nt": {
+    "glutamate": 10
+   },
+   "celltype_confidence_mean": 0.6467691950808738,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "-1": 10
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 0.0,
+     "inh": 271.1500065624714,
+     "edges": 365,
+     "exc_fraction": 0.0
+    },
+    "ALPN": {
+     "exc": 0.0,
+     "inh": 346.5000092983246,
+     "edges": 216,
+     "exc_fraction": 0.0
+    },
+    "receptor": {
+     "exc": 0.0,
+     "inh": 5.2250001430511475,
+     "edges": 15,
+     "exc_fraction": 0.0
+    },
+    "other": {
+     "exc": 0.0,
+     "inh": 11.550000309944153,
+     "edges": 24,
+     "exc_fraction": 0.0
+    },
+    "all": {
+     "exc": 0.0,
+     "inh": 634.4250163137913,
+     "edges": 620,
+     "exc_fraction": 0.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 405.9000127315521,
+     "inh": 152.90000355243683,
+     "edges": 531,
+     "exc_fraction": 0.7263779543722647
+    },
+    "ALPN": {
+     "exc": 160.3250036239624,
+     "inh": 3.0250000655651093,
+     "edges": 120,
+     "exc_fraction": 0.9814814814983746
+    },
+    "receptor": {
+     "exc": 305.80000868439674,
+     "inh": -0.0,
+     "edges": 244,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 39.87500116229057,
+     "inh": 0.550000011920929,
+     "edges": 44,
+     "exc_fraction": 0.986394557923432
+    },
+    "all": {
+     "exc": 911.9000262022018,
+     "inh": 156.47500362992287,
+     "edges": 939,
+     "exc_fraction": 0.8535392542312507
+    }
+   }
+  },
+  "v2LN47": {
+   "cells": 5,
+   "consensus_nt": {
+    "glutamate": 5
+   },
+   "cell_predicted_nt": {
+    "glutamate": 4,
+    "unclear": 1
+   },
+   "celltype_predicted_nt": {
+    "glutamate": 5
+   },
+   "celltype_confidence_mean": 0.6179392032154652,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "-1": 5
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 0.0,
+     "inh": 110.0000031888485,
+     "edges": 174,
+     "exc_fraction": 0.0
+    },
+    "ALPN": {
+     "exc": 0.0,
+     "inh": 161.7000049352646,
+     "edges": 123,
+     "exc_fraction": 0.0
+    },
+    "receptor": {
+     "exc": 0.0,
+     "inh": 0.2750000059604645,
+     "edges": 1,
+     "exc_fraction": 0.0
+    },
+    "other": {
+     "exc": 0.0,
+     "inh": 8.250000208616257,
+     "edges": 18,
+     "exc_fraction": 0.0
+    },
+    "all": {
+     "exc": 0.0,
+     "inh": 280.2250083386898,
+     "edges": 316,
+     "exc_fraction": 0.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 168.02500474452972,
+     "inh": 158.12500327825546,
+     "edges": 289,
+     "exc_fraction": 0.5151770676418053
+    },
+    "ALPN": {
+     "exc": 63.80000200867653,
+     "inh": 10.72500029206276,
+     "edges": 60,
+     "exc_fraction": 0.8560885614094591
+    },
+    "receptor": {
+     "exc": 238.42500707507133,
+     "inh": -0.0,
+     "edges": 148,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 4.675000101327896,
+     "inh": 3.850000113248825,
+     "edges": 19,
+     "exc_fraction": 0.5483870948571016
+    },
+    "all": {
+     "exc": 474.9250139296055,
+     "inh": 172.70000368356705,
+     "edges": 516,
+     "exc_fraction": 0.7333333348979408
+    }
+   }
+  },
+  "v2LN49": {
+   "cells": 4,
+   "consensus_nt": {
+    "glutamate": 4
+   },
+   "cell_predicted_nt": {
+    "glutamate": 3,
+    "unclear": 1
+   },
+   "celltype_predicted_nt": {
+    "glutamate": 4
+   },
+   "celltype_confidence_mean": 0.5664785972921975,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "-1": 4
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 0.0,
+     "inh": 152.07500413060188,
+     "edges": 151,
+     "exc_fraction": 0.0
+    },
+    "ALPN": {
+     "exc": 0.0,
+     "inh": 361.07500672340393,
+     "edges": 141,
+     "exc_fraction": 0.0
+    },
+    "receptor": {
+     "exc": 0.0,
+     "inh": 5.225000113248825,
+     "edges": 15,
+     "exc_fraction": 0.0
+    },
+    "other": {
+     "exc": 0.0,
+     "inh": 10.450000286102295,
+     "edges": 24,
+     "exc_fraction": 0.0
+    },
+    "all": {
+     "exc": 0.0,
+     "inh": 528.8250112533569,
+     "edges": 331,
+     "exc_fraction": 0.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 104.77500316500664,
+     "inh": 77.82500267028809,
+     "edges": 157,
+     "exc_fraction": 0.5737951797192916
+    },
+    "ALPN": {
+     "exc": 83.60000279545784,
+     "inh": 1.6500000357627869,
+     "edges": 94,
+     "exc_fraction": 0.9806451615136074
+    },
+    "receptor": {
+     "exc": 221.65000614523888,
+     "inh": -0.0,
+     "edges": 69,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 20.350000590085983,
+     "inh": 2.200000077486038,
+     "edges": 30,
+     "exc_fraction": 0.9024390238422589
+    },
+    "all": {
+     "exc": 430.37501269578934,
+     "inh": 81.67500278353691,
+     "edges": 350,
+     "exc_fraction": 0.8404940917596077
+    }
+   }
+  },
+  "v2LN5": {
+   "cells": 3,
+   "consensus_nt": {
+    "acetylcholine": 3
+   },
+   "cell_predicted_nt": {
+    "acetylcholine": 2,
+    "unclear": 1
+   },
+   "celltype_predicted_nt": {
+    "acetylcholine": 3
+   },
+   "celltype_confidence_mean": 0.5012145063385611,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "1": 3
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 402.32500940561295,
+     "inh": -0.0,
+     "edges": 129,
+     "exc_fraction": 1.0
+    },
+    "ALPN": {
+     "exc": 621.5000137090683,
+     "inh": -0.0,
+     "edges": 97,
+     "exc_fraction": 1.0
+    },
+    "receptor": {
+     "exc": 15.675000429153442,
+     "inh": -0.0,
+     "edges": 41,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 15.400000423192978,
+     "inh": -0.0,
+     "edges": 8,
+     "exc_fraction": 1.0
+    },
+    "all": {
+     "exc": 1054.9000239670277,
+     "inh": 0.0,
+     "edges": 275,
+     "exc_fraction": 1.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 198.00000488758087,
+     "inh": 97.90000233054161,
+     "edges": 147,
+     "exc_fraction": 0.669144981607335
+    },
+    "ALPN": {
+     "exc": 29.70000123977661,
+     "inh": -0.0,
+     "edges": 30,
+     "exc_fraction": 1.0
+    },
+    "receptor": {
+     "exc": 1514.42503708601,
+     "inh": -0.0,
+     "edges": 158,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 5.225000202655792,
+     "inh": 15.675000041723251,
+     "edges": 16,
+     "exc_fraction": 0.250000006773255
+    },
+    "all": {
+     "exc": 1747.3500434160233,
+     "inh": 113.57500237226486,
+     "edges": 351,
+     "exc_fraction": 0.9389685239449531
+    }
+   }
+  },
+  "v2LN50": {
+   "cells": 7,
+   "consensus_nt": {
+    "glutamate": 7
+   },
+   "cell_predicted_nt": {
+    "glutamate": 7
+   },
+   "celltype_predicted_nt": {
+    "glutamate": 7
+   },
+   "celltype_confidence_mean": 0.5696645191390414,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "-1": 7
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 0.0,
+     "inh": 691.6250195205212,
+     "edges": 448,
+     "exc_fraction": 0.0
+    },
+    "ALPN": {
+     "exc": 0.0,
+     "inh": 176.27500507235527,
+     "edges": 205,
+     "exc_fraction": 0.0
+    },
+    "receptor": {
+     "exc": 0.0,
+     "inh": 3.025000125169754,
+     "edges": 7,
+     "exc_fraction": 0.0
+    },
+    "other": {
+     "exc": 0.0,
+     "inh": 75.35000211000443,
+     "edges": 51,
+     "exc_fraction": 0.0
+    },
+    "all": {
+     "exc": 0.0,
+     "inh": 946.2750268280506,
+     "edges": 711,
+     "exc_fraction": 0.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 198.8250054717064,
+     "inh": 155.9250038266182,
+     "edges": 486,
+     "exc_fraction": 0.5604651170128818
+    },
+    "ALPN": {
+     "exc": 163.35000455379486,
+     "inh": 10.725000202655792,
+     "edges": 236,
+     "exc_fraction": 0.9383886261117086
+    },
+    "receptor": {
+     "exc": 155.92500498890877,
+     "inh": -0.0,
+     "edges": 264,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 84.15000265836716,
+     "inh": 46.20000076293945,
+     "edges": 107,
+     "exc_fraction": 0.6455696237029194
+    },
+    "all": {
+     "exc": 602.2500176727772,
+     "inh": 212.85000479221344,
+     "edges": 1093,
+     "exc_fraction": 0.7388663980789479
+    }
+   }
+  },
+  "v2LNX01": {
+   "cells": 2,
+   "consensus_nt": {
+    "unclear": 2
+   },
+   "cell_predicted_nt": {
+    "unclear": 2
+   },
+   "celltype_predicted_nt": {
+    "unclear": 2
+   },
+   "celltype_confidence_mean": 0.41931407155264633,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "1": 2
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 203.22500571608543,
+     "inh": -0.0,
+     "edges": 147,
+     "exc_fraction": 1.0
+    },
+    "ALPN": {
+     "exc": 121.27500385046005,
+     "inh": -0.0,
+     "edges": 119,
+     "exc_fraction": 1.0
+    },
+    "receptor": {
+     "exc": 4.950000107288361,
+     "inh": -0.0,
+     "edges": 15,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 8.250000268220901,
+     "inh": -0.0,
+     "edges": 20,
+     "exc_fraction": 1.0
+    },
+    "all": {
+     "exc": 337.70000994205475,
+     "inh": 0.0,
+     "edges": 301,
+     "exc_fraction": 1.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 37.6750011742115,
+     "inh": 25.300000697374344,
+     "edges": 85,
+     "exc_fraction": 0.5982532759750558
+    },
+    "ALPN": {
+     "exc": 23.6500004529953,
+     "inh": 2.475000113248825,
+     "edges": 20,
+     "exc_fraction": 0.9052631556132194
+    },
+    "receptor": {
+     "exc": 71.50000220537186,
+     "inh": -0.0,
+     "edges": 62,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 7.425000190734863,
+     "inh": 0.2750000059604645,
+     "edges": 19,
+     "exc_fraction": 0.964285714423944
+    },
+    "all": {
+     "exc": 140.25000402331352,
+     "inh": 28.050000816583633,
+     "edges": 186,
+     "exc_fraction": 0.8333333332743071
+    }
+   }
+  },
+  "vLN24": {
+   "cells": 4,
+   "consensus_nt": {
+    "acetylcholine": 4
+   },
+   "cell_predicted_nt": {
+    "acetylcholine": 2,
+    "unclear": 1,
+    "glutamate": 1
+   },
+   "celltype_predicted_nt": {
+    "acetylcholine": 4
+   },
+   "celltype_confidence_mean": 0.5485149973339861,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "1": 4
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 2664.4750564694405,
+     "inh": -0.0,
+     "edges": 535,
+     "exc_fraction": 1.0
+    },
+    "ALPN": {
+     "exc": 793.3750187158585,
+     "inh": -0.0,
+     "edges": 471,
+     "exc_fraction": 1.0
+    },
+    "receptor": {
+     "exc": 24.750000536441803,
+     "inh": -0.0,
+     "edges": 65,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 21.725000768899918,
+     "inh": -0.0,
+     "edges": 53,
+     "exc_fraction": 1.0
+    },
+    "all": {
+     "exc": 3504.3250764906406,
+     "inh": 0.0,
+     "edges": 1124,
+     "exc_fraction": 1.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 691.075017273426,
+     "inh": 724.0750191807747,
+     "edges": 778,
+     "exc_fraction": 0.488340458235074
+    },
+    "ALPN": {
+     "exc": 419.65001052618027,
+     "inh": 20.07500046491623,
+     "edges": 346,
+     "exc_fraction": 0.9543464666254277
+    },
+    "receptor": {
+     "exc": 1498.7500436007977,
+     "inh": -0.0,
+     "edges": 1449,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 160.0500032901764,
+     "inh": 64.07500171661377,
+     "edges": 89,
+     "exc_fraction": 0.7141104281752385
+    },
+    "all": {
+     "exc": 2769.5250746905804,
+     "inh": 808.2250213623047,
+     "edges": 2662,
+     "exc_fraction": 0.774096848672027
+    }
+   }
+  },
+  "vLN25": {
+   "cells": 4,
+   "consensus_nt": {
+    "glutamate": 4
+   },
+   "cell_predicted_nt": {
+    "glutamate": 4
+   },
+   "celltype_predicted_nt": {
+    "glutamate": 4
+   },
+   "celltype_confidence_mean": 0.6091968275109825,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "-1": 4
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 0.0,
+     "inh": 198.2750068306923,
+     "edges": 232,
+     "exc_fraction": 0.0
+    },
+    "ALPN": {
+     "exc": 0.0,
+     "inh": 526.625013589859,
+     "edges": 236,
+     "exc_fraction": 0.0
+    },
+    "receptor": {
+     "exc": 0.0,
+     "inh": 2.4750000536441803,
+     "edges": 9,
+     "exc_fraction": 0.0
+    },
+    "other": {
+     "exc": 0.0,
+     "inh": 695.2000127136707,
+     "edges": 220,
+     "exc_fraction": 0.0
+    },
+    "all": {
+     "exc": 0.0,
+     "inh": 1422.5750331878662,
+     "edges": 697,
+     "exc_fraction": 0.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 1195.7000291347504,
+     "inh": 576.4000144004822,
+     "edges": 525,
+     "exc_fraction": 0.6747361885672104
+    },
+    "ALPN": {
+     "exc": 223.02500599622726,
+     "inh": 244.200004696846,
+     "edges": 269,
+     "exc_fraction": 0.47733961344534176
+    },
+    "receptor": {
+     "exc": 3156.7250768244267,
+     "inh": -0.0,
+     "edges": 1196,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 182.05000567436218,
+     "inh": 194.4250055551529,
+     "edges": 173,
+     "exc_fraction": 0.4835646463753654
+    },
+    "all": {
+     "exc": 4757.5001176297665,
+     "inh": 1015.0250246524811,
+     "edges": 2163,
+     "exc_fraction": 0.8241627364742534
+    }
+   }
+  },
+  "vLN26": {
+   "cells": 2,
+   "consensus_nt": {
+    "unclear": 2
+   },
+   "cell_predicted_nt": {
+    "glutamate": 1,
+    "unclear": 1
+   },
+   "celltype_predicted_nt": {
+    "unclear": 2
+   },
+   "celltype_confidence_mean": 0.4779304764862292,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "1": 2
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 599.7750152349472,
+     "inh": -0.0,
+     "edges": 184,
+     "exc_fraction": 1.0
+    },
+    "ALPN": {
+     "exc": 417.1750135421753,
+     "inh": -0.0,
+     "edges": 146,
+     "exc_fraction": 1.0
+    },
+    "receptor": {
+     "exc": 1.9250000417232513,
+     "inh": -0.0,
+     "edges": 7,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 372.9000101685524,
+     "inh": -0.0,
+     "edges": 156,
+     "exc_fraction": 1.0
+    },
+    "all": {
+     "exc": 1391.7750389873981,
+     "inh": 0.0,
+     "edges": 493,
+     "exc_fraction": 1.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 64.07500210404396,
+     "inh": 58.02500179409981,
+     "edges": 161,
+     "exc_fraction": 0.5247747752530421
+    },
+    "ALPN": {
+     "exc": 22.275000631809235,
+     "inh": 3.850000113248825,
+     "edges": 62,
+     "exc_fraction": 0.8526315788152806
+    },
+    "receptor": {
+     "exc": 238.15000343322754,
+     "inh": -0.0,
+     "edges": 58,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 19.525000482797623,
+     "inh": 4.675000101327896,
+     "edges": 70,
+     "exc_fraction": 0.8068181822939889
+    },
+    "all": {
+     "exc": 344.02500665187836,
+     "inh": 66.55000200867653,
+     "edges": 351,
+     "exc_fraction": 0.8379102463499012
+    }
+   }
+  },
+  "vLN27": {
+   "cells": 2,
+   "consensus_nt": {
+    "unclear": 2
+   },
+   "cell_predicted_nt": {
+    "unclear": 2
+   },
+   "celltype_predicted_nt": {
+    "unclear": 2
+   },
+   "celltype_confidence_mean": 0.4335498836904262,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "1": 2
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 221.37500473856926,
+     "inh": -0.0,
+     "edges": 111,
+     "exc_fraction": 1.0
+    },
+    "ALPN": {
+     "exc": 466.12501034140587,
+     "inh": -0.0,
+     "edges": 177,
+     "exc_fraction": 1.0
+    },
+    "receptor": {
+     "exc": 10.45000022649765,
+     "inh": -0.0,
+     "edges": 34,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 6.050000190734863,
+     "inh": -0.0,
+     "edges": 14,
+     "exc_fraction": 1.0
+    },
+    "all": {
+     "exc": 704.0000154972076,
+     "inh": 0.0,
+     "edges": 336,
+     "exc_fraction": 1.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 145.75000289082527,
+     "inh": 52.25000074505806,
+     "edges": 106,
+     "exc_fraction": 0.7361111121939957
+    },
+    "ALPN": {
+     "exc": 53.350001096725464,
+     "inh": 1.6500000357627869,
+     "edges": 50,
+     "exc_fraction": 0.9699999999674884
+    },
+    "receptor": {
+     "exc": 447.4250130057335,
+     "inh": -0.0,
+     "edges": 164,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 7.150000125169754,
+     "inh": 12.925000727176666,
+     "edges": 20,
+     "exc_fraction": 0.35616437467468615
+    },
+    "all": {
+     "exc": 653.675017118454,
+     "inh": 66.82500150799751,
+     "edges": 340,
+     "exc_fraction": 0.9072519087016937
+    }
+   }
+  },
+  "vLN28": {
+   "cells": 2,
+   "consensus_nt": {
+    "glutamate": 2
+   },
+   "cell_predicted_nt": {
+    "glutamate": 2
+   },
+   "celltype_predicted_nt": {
+    "glutamate": 2
+   },
+   "celltype_confidence_mean": 0.5879860554658651,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "-1": 2
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 0.0,
+     "inh": 120.17500251531601,
+     "edges": 74,
+     "exc_fraction": 0.0
+    },
+    "ALPN": {
+     "exc": 0.0,
+     "inh": 199.92500412464142,
+     "edges": 77,
+     "exc_fraction": 0.0
+    },
+    "receptor": {
+     "exc": 0.0,
+     "inh": 3.0250000655651093,
+     "edges": 8,
+     "exc_fraction": 0.0
+    },
+    "other": {
+     "exc": 0.0,
+     "inh": 61.32499980926514,
+     "edges": 26,
+     "exc_fraction": 0.0
+    },
+    "all": {
+     "exc": 0.0,
+     "inh": 384.4500065147877,
+     "edges": 185,
+     "exc_fraction": 0.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 276.6500073373318,
+     "inh": 93.50000321865082,
+     "edges": 135,
+     "exc_fraction": 0.7473997013313347
+    },
+    "ALPN": {
+     "exc": 83.60000160336494,
+     "inh": 11.82500034570694,
+     "edges": 59,
+     "exc_fraction": 0.8760806905509112
+    },
+    "receptor": {
+     "exc": 429.27501276135445,
+     "inh": -0.0,
+     "edges": 76,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 6.050000101327896,
+     "inh": 1.100000023841858,
+     "edges": 11,
+     "exc_fraction": 0.8461538455125912
+    },
+    "all": {
+     "exc": 795.5750218033791,
+     "inh": 106.42500358819962,
+     "edges": 281,
+     "exc_fraction": 0.882012194465296
+    }
+   }
+  },
+  "vLN29": {
+   "cells": 2,
+   "consensus_nt": {
+    "unclear": 2
+   },
+   "cell_predicted_nt": {
+    "glutamate": 1,
+    "unclear": 1
+   },
+   "celltype_predicted_nt": {
+    "unclear": 2
+   },
+   "celltype_confidence_mean": 0.4171979612386466,
+   "ground_truth": {},
+   "model_out_sign_cells": {
+    "1": 2
+   },
+   "output_by_target": {
+    "ALLN": {
+     "exc": 106.15000295639038,
+     "inh": -0.0,
+     "edges": 62,
+     "exc_fraction": 1.0
+    },
+    "ALPN": {
+     "exc": 183.70000341534615,
+     "inh": -0.0,
+     "edges": 62,
+     "exc_fraction": 1.0
+    },
+    "receptor": {
+     "exc": 3.300000101327896,
+     "inh": -0.0,
+     "edges": 9,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 66.27500176429749,
+     "inh": -0.0,
+     "edges": 30,
+     "exc_fraction": 1.0
+    },
+    "all": {
+     "exc": 359.4250082373619,
+     "inh": 0.0,
+     "edges": 163,
+     "exc_fraction": 1.0
+    }
+   },
+   "input_by_source": {
+    "ALLN": {
+     "exc": 226.60000377893448,
+     "inh": 88.0000011920929,
+     "edges": 122,
+     "exc_fraction": 0.720279720910376
+    },
+    "ALPN": {
+     "exc": 68.47500184178352,
+     "inh": 9.900000393390656,
+     "edges": 50,
+     "exc_fraction": 0.8736842091093734
+    },
+    "receptor": {
+     "exc": 390.5000075697899,
+     "inh": -0.0,
+     "edges": 53,
+     "exc_fraction": 1.0
+    },
+    "other": {
+     "exc": 9.075000256299973,
+     "inh": 1.100000023841858,
+     "edges": 16,
+     "exc_fraction": 0.8918918925251837
+    },
+    "all": {
+     "exc": 694.6500134468079,
+     "inh": 99.00000160932541,
+     "edges": 241,
+     "exc_fraction": 0.8752598755985366
+    }
+   }
+  }
+ },
+ "focus": [
+  "lLN1_bc",
+  "lLN2P_a",
+  "lLN2P_b",
+  "lLN2P_c",
+  "lLN2X12",
+  "v2LN30"
+ ],
+ "ALLN_input_balance_per_cell": {
+  "exc_fraction_quantiles": {
+   "min": 0.6014492750436444,
+   "q10": 0.7795398918631765,
+   "q50": 0.8847220947485257,
+   "q90": 0.9451487979446852,
+   "max": 0.9702064530918424
+  },
+  "exc_total_median": 237.46250669658184,
+  "inh_total_median": 40.15000116825104
+ },
+ "ALPN_input_balance_per_cell": {
+  "exc_fraction_quantiles": {
+   "min": 0.3704135135568006,
+   "q10": 0.6686926594382587,
+   "q50": 0.7941928731164747,
+   "q90": 0.8681461296952984,
+   "max": 0.9660194175864982
+  },
+  "exc_total_median": 221.92500498890877,
+  "inh_total_median": 60.36250181496143
+ },
+ "ALLN_output_by_consensus_nt": {
+  "acetylcholine": {
+   "ALLN": {
+    "exc": 108769.65246436,
+    "inh": -0.0,
+    "edges": 16465,
+    "exc_fraction": 1.0
+   },
+   "ALPN": {
+    "exc": 59540.25151464343,
+    "inh": -0.0,
+    "edges": 21985,
+    "exc_fraction": 1.0
+   },
+   "receptor": {
+    "exc": 21753.050625950098,
+    "inh": -0.0,
+    "edges": 35164,
+    "exc_fraction": 1.0
+   },
+   "other": {
+    "exc": 3056.3500839471817,
+    "inh": -0.0,
+    "edges": 2383,
+    "exc_fraction": 1.0
+   },
+   "all": {
+    "exc": 193119.3046889007,
+    "inh": 0.0,
+    "edges": 75997,
+    "exc_fraction": 1.0
+   }
+  },
+  "gaba": {
+   "ALLN": {
+    "exc": 0.0,
+    "inh": 36228.22584408522,
+    "edges": 9243,
+    "exc_fraction": 0.0
+   },
+   "ALPN": {
+    "exc": 0.0,
+    "inh": 37110.70095902681,
+    "edges": 12873,
+    "exc_fraction": 0.0
+   },
+   "receptor": {
+    "exc": 0.0,
+    "inh": 33991.92596566677,
+    "edges": 26686,
+    "exc_fraction": 0.0
+   },
+   "other": {
+    "exc": 0.0,
+    "inh": 2810.225070565939,
+    "edges": 1344,
+    "exc_fraction": 0.0
+   },
+   "all": {
+    "exc": 0.0,
+    "inh": 110141.07783934474,
+    "edges": 50146,
+    "exc_fraction": 0.0
+   }
+  },
+  "glutamate": {
+   "ALLN": {
+    "exc": 0.0,
+    "inh": 5564.075146764517,
+    "edges": 4773,
+    "exc_fraction": 0.0
+   },
+   "ALPN": {
+    "exc": 0.0,
+    "inh": 8006.350203812122,
+    "edges": 3608,
+    "exc_fraction": 0.0
+   },
+   "receptor": {
+    "exc": 0.0,
+    "inh": 375.37501135468483,
+    "edges": 617,
+    "exc_fraction": 0.0
+   },
+   "other": {
+    "exc": 0.0,
+    "inh": 1484.1750329732895,
+    "edges": 817,
+    "exc_fraction": 0.0
+   },
+   "all": {
+    "exc": 0.0,
+    "inh": 15429.975394904613,
+    "edges": 9815,
+    "exc_fraction": 0.0
+   }
+  },
+  "octopamine": {
+   "ALLN": {
+    "exc": 1090.925024241209,
+    "inh": -0.0,
+    "edges": 578,
+    "exc_fraction": 1.0
+   },
+   "ALPN": {
+    "exc": 593.4500183165073,
+    "inh": -0.0,
+    "edges": 680,
+    "exc_fraction": 1.0
+   },
+   "receptor": {
+    "exc": 105.87500289082527,
+    "inh": -0.0,
+    "edges": 261,
+    "exc_fraction": 1.0
+   },
+   "other": {
+    "exc": 331.3750085234642,
+    "inh": -0.0,
+    "edges": 469,
+    "exc_fraction": 1.0
+   },
+   "all": {
+    "exc": 2121.625053972006,
+    "inh": 0.0,
+    "edges": 1988,
+    "exc_fraction": 1.0
+   }
+  },
+  "unclear": {
+   "ALLN": {
+    "exc": 26530.900587379932,
+    "inh": -0.0,
+    "edges": 5800,
+    "exc_fraction": 1.0
+   },
+   "ALPN": {
+    "exc": 20140.725513845682,
+    "inh": -0.0,
+    "edges": 6600,
+    "exc_fraction": 1.0
+   },
+   "receptor": {
+    "exc": 14496.350428462029,
+    "inh": -0.0,
+    "edges": 13688,
+    "exc_fraction": 1.0
+   },
+   "other": {
+    "exc": 2345.7500666975975,
+    "inh": -0.0,
+    "edges": 1027,
+    "exc_fraction": 1.0
+   },
+   "all": {
+    "exc": 63513.72659638524,
+    "inh": 0.0,
+    "edges": 27115,
+    "exc_fraction": 1.0
+   }
+  }
+ },
+ "ALLN_cells_with_ground_truth": 65
+}

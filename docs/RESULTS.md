@@ -2,6 +2,106 @@
 
 Newest first. Every run is kept, including failures.
 
+## 2026-12-14 — Antennal-lobe local neurons: signs and strengths (wiring only, no simulation)
+
+This is step 1 of the 12-13 plan. Base: doomfly bc0084f, v6 calibrated brain. Efficacy is
+synapse count × sign × 0.275; v6 edge corrections touch photoreceptors only, and no local or
+projection neuron has tonic current. Sign rule (`doom/transmitters.py`): ACh +; GABA, glutamate
+and histamine −; missing, conflicting or modulator-only transmitters default to +1. Files are in
+`outputs/diagnostics/2026-12-13-alln-wiring/`: `alln_wiring.py`, `alln_wiring.json` and
+`alln_wiring.log`. Efficacies below are summed |efficacy| in model units.
+
+### Verdict
+
+**The signs follow the transmitter predictions exactly, so the sign rule has no bug. Even so,
+two thirds of the local neurons' output is excitatory, and most of it goes to other local
+neurons.** That gives a recurrent excitatory pool, the likely amplifier behind the plateau. It
+comes mainly from cells predicted cholinergic, not from the +1 default for unclear
+transmitters.
+
+- **Transmitters (420 cells):** ACh 137, GABA 115, glutamate 99, unclear 67, octopamine 2.
+  The model makes 206 cells excitatory and 214 inhibitory. Every cell's sign matches its
+  consensus prediction, with unclear and octopamine cells set to +1. 65 cells have ground
+  truth, and it agrees with the predictions in every case.
+- **Output, excitatory share by target:**
+
+| Target | Excitatory | Inhibitory | Excitatory share |
+|---|---|---|---|
+| Other local neurons | 136,391 | 41,792 | **0.77** |
+| Projection neurons | 80,274 | 45,117 | 0.64 |
+| Receptor neurons (ORN/HRN/TRN axons) | 36,355 | 34,367 | 0.51 |
+| Everything else | 5,733 | 4,294 | 0.57 |
+| All | 258,755 | 125,571 | 0.67 |
+
+- **Who carries the excitatory LN→LN output:** cells predicted cholinergic carry 108,770
+  (80%), unclear cells (+1 by default) 26,531 (19%), octopamine 1,091. lLN1_bc alone gives
+  38,808 (28%). It is cholinergic by ground truth, 30 of 30 cells.
+- **Input:** onto local neurons it is 90% excitatory. Receptors give 188,772 with no
+  inhibition, projection neurons give 110,551 against 1,234, and other local neurons 77%. The
+  median local neuron is 88% excitatory, and the most inhibited cell is 60%. Input onto
+  projection neurons is 78% excitatory (median cell 79%); their inhibition comes mostly from
+  local neurons (45,117) and from outside the antennal lobe (31,246).
+- **Focus types** (output by target; share of excitatory input):
+
+| Type | Cells | Transmitter (model sign) | → LN | → PN | → receptor | Input exc. share |
+|---|---|---|---|---|---|---|
+| lLN1_bc | 30 | ACh, ground truth (+) | 38,808 | 21,764 | 1,825 | 0.95 |
+| lLN2X12 | 11 | ACh, predicted (+) | 11,615 | 4,889 | 2,136 | 0.91 |
+| v2LN30 | 2 | unclear (+ by default) | 5,383 | 7,842 | 137 | 0.90 |
+| lLN2P_a | 7 | GABA (−) | 2,684 | 4,456 | 246 | 0.90 |
+| lLN2P_b | 12 | GABA, ground truth (−) | 3,544 | 6,157 | 6,573 | 0.96 |
+| lLN2P_c | 9 | GABA (−) | 4,763 | 6,602 | 632 | 0.91 |
+
+  Among the six focus types, the first two to ignite in the trace are cholinergic (lLN1_bc
+  and lLN2X12), and v2LN30 is excitatory only by default. The lLN2P types are GABAergic; they
+  ignite with the others but are fed 90–96% excitatory input. The largest unclear type,
+  lLN2F_a (4 cells, 20,853 output, +1 by default), mostly targets other local neurons
+  (9,896) and receptor neurons (7,747).
+
+### Interpretation
+
+- **A sign error isn't the main candidate.** The excitatory loop between local neurons is
+  80% cholinergic cells. lLN1_bc, the biggest single source of extra spikes in the 12-13
+  trace, is cholinergic by ground truth. Flipping the unclear cells could remove at most
+  19% of the excitatory LN→LN drive.
+- **A missing mechanism is the stronger candidate.** Cholinergic (excitatory) local neurons
+  do exist in the fly antennal lobe. My understanding from the literature (Shang et al. 2007;
+  Huang et al. 2010; Yaksi & Wilson 2010) is that they excite projection neurons mostly
+  through gap junctions. The model has no gap junctions and treats every chemical synapse
+  from these cells as fast excitation of the same strength, so their effect may be
+  overestimated. I haven't checked these sources in this session, so this is a lead to
+  verify, not a finding.
+- **The receptor-axon edges** are about half excitatory and half inhibitory. In the fly,
+  local-neuron input onto receptor terminals acts mainly presynaptically, through GABA_B, on
+  transmitter release (Olsen & Wilson 2008, also not checked here). The model treats it as
+  ordinary somatic input. This fits the 12-13 inference about axo-axonic edges, but the
+  receptor-input cut showed these edges aren't needed for the plateau.
+- **Inhibition is weak relative to excitation everywhere in the antennal lobe.** 90%
+  excitatory input onto local neurons leaves little to stop a recurrent pool once it starts.
+  The ×0.275 scale applies uniformly, so the model has no separate inhibitory gain.
+- All of this comes from the wiring alone. It shows what could amplify; it doesn't show what
+  does. Cause needs the cuts below.
+
+### Next time: continue from here
+
+Nothing is running and no brain is loaded. The analysis runs in about 45 s, so it's cheap to
+redo. Next steps:
+
+1. **Cut tests by transmitter**, in memory and with criteria fixed beforehand, using the same
+   protocol and plateau criterion as `runaway_cuts.py` (APL ×3, right_blue, blue, horizontal):
+   - Cut ALLN→ALLN edges from cholinergic cells only.
+   - Cut all output from cholinergic local neurons.
+   - Flip the unclear local neurons to −1. Doomfly already has this check for ambiguous
+     signs (`ambiguous_sign_reversed`).
+   - Cut lLN1_bc output only.
+   If cutting the cholinergic LN→LN edges alone removes the plateau, the loop is located.
+2. **Check the literature** on how excitatory local neurons act on projection neurons and on
+   other local neurons (electrical against chemical), and on presynaptic inhibition of
+   receptor terminals. Any model change has to come from this physiology, not from the gate,
+   and becomes a new doomfly version branched off `main`, with v6 untouched.
+3. **Still open:** what holds the 1.3× precursor state (the VNC loop plus the central
+   complex); visual drive for LOW into the calyx; the cross-platform rerun of the vision gate.
+
 ## 2026-12-13 — Cuts that test what causes the runaway (diagnostic only, no model change)
 
 This follows up the trace below. Base: doomfly bc0084f (v6 calibrated brain), APL→KC ×3,
