@@ -2,6 +2,65 @@
 
 Newest first. Every run is kept, including failures.
 
+## 2026-12-14 — Graded scale on cholinergic LN → LN edges (diagnostic only, no model change)
+
+This is step 3 of the transmitter-cut plan below. It's a probe to see where the plateau goes
+away, not a value to adopt. Same base and protocol as the transmitter cuts (doomfly bc0084f, v6
+calibrated brain, APL→KC ×3, weights frozen). The 16,465 ALLN → ALLN edges from cholinergic
+cells were scaled in memory. Files are in `outputs/diagnostics/2026-12-14-alln-ach-scale/`:
+`alln_ach_scale.py` (the criterion is in its docstring), `alln_ach_scale.jsonl` and
+`alln_ach_scale.log`. Criterion as before: a plateau forms if the last recovery second is above
+1.5 × the dark baseline second. ×1 and ×0 come from earlier runs and weren't rerun.
+
+| Scale | right_blue | blue | horizontal | Cues with plateau |
+|---|---|---|---|---|
+| ×1 (no change, 12-13) | 2.9 | 2.9 | 2.9 | 3 / 3 |
+| ×0.75 | 2.93 | 2.84 | 2.91 | 3 / 3 |
+| ×0.5 | **2.91** | 1.28 | 1.29 | 1 / 3 |
+| ×0.25 | 1.29 | 1.28 | 1.28 | 0 / 3 |
+| ×0 (cut, 12-14) | 1.30 | 1.28 | 1.27 | 0 / 3 |
+
+### Verdict
+
+**The plateau is all or nothing, and the switch lies near half strength.** At ×0.75 every cue
+still reaches the full plateau (2.84–2.93×, the same as no change). At ×0.5 one cue of three
+does, again at full height (right_blue, 2.91×). At ×0.25 none does. No run ended between 1.4×
+and 2.8×: the network either stays at the 1.3× precursor level or reaches the full plateau.
+
+- When the antennal lobe doesn't ignite, the scaled edges carry nothing. The no-plateau runs at
+  ×0.5 and ×0.25 match the full cut almost exactly: blue gave 341,455 spikes in the last second
+  at ×0.5, ×0.25 and ×0. Local neurons fire 100–210 spikes in the last second, projection neurons 2–7.
+- Weakening these edges changes **whether** the plateau starts, not **how high** it goes. That
+  fits a bistable recurrent pool with a threshold, not a gain that scales the output.
+- This differs from the partial cuts on 12-14 (lLN1_bc out, ambiguous cells flipped), which
+  gave lower plateaus of 2.0–2.45×. Those removed or inverted whole cells' output, including
+  their edges onto projection neurons, so the plateau's makeup changed. Here only the LN → LN
+  edges change, and the plateau, once reached, is the same.
+
+### Interpretation
+
+- The margin is small. A 25% reduction of these edges changes nothing, and a 50% reduction
+  still lets one cue ignite. A plausible model change would have to weaken excitatory LN → LN
+  coupling by more than half before it reliably stopped the runaway at this APL value. Whether
+  any such change is justified depends on the physiology, not on this curve.
+- A threshold this close to cue identity at ×0.5 (one cue ignites, two don't) is the same
+  fragility seen across platforms on 12-07. A fix that sits near the threshold would not be
+  robust, so it would have to clear it by a wide margin, or come from a different mechanism.
+- One host, APL ×3, three cues, one seed. The exact threshold between ×0.25 and ×0.75 isn't
+  pinned down, and it shouldn't be tuned.
+
+### Next time: continue from here
+
+Nothing is running and no brain is loaded. Each run takes about 90–140 s on this host.
+
+1. **Check the physiology** of excitatory antennal-lobe local neurons (step 1 of the
+   transmitter-cut plan below). This decides whether any model change is justified; the scale
+   curve does not.
+2. **The same LN → LN cut at the default APL (×1)**, to see whether the antennal-lobe loop
+   is also what drives the runaway without the APL boost.
+3. **Still open:** the 1.3× precursor state (the VNC loop plus the central complex), visual
+   drive for LOW into the calyx, and the cross-platform rerun of the vision gate.
+
 ## 2026-12-14 — Cuts of antennal-lobe local neuron edges by transmitter (diagnostic only, no model change)
 
 This is step 1 of the wiring plan below. Base: doomfly bc0084f (v6 calibrated brain), APL→KC

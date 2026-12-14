@@ -1,0 +1,13 @@
+cells: ach ALLN 137 ambiguous ALLN 69
+ach_ln_ln_x0.75 0.75 edges 16465
+ach_ln_ln_x0.75 right_blue base 267357 last 783228 ratio 2.93 plateau True wall 112s {'kc': 120, 'DNg33': 408, 'ALLN': 70567, 'ALLN_ach': 30593, 'ALLN_gaba': 20050, 'ALPN': 85947, 'receptor': 26655, 'CX': 26794, 'vnc': 48063, 'PLP231': 251}
+ach_ln_ln_x0.75 blue base 267357 last 760336 ratio 2.84 plateau True wall 111s {'kc': 129, 'DNg33': 411, 'ALLN': 67474, 'ALLN_ach': 29282, 'ALLN_gaba': 19197, 'ALPN': 82244, 'receptor': 24814, 'CX': 27029, 'vnc': 44348, 'PLP231': 241}
+ach_ln_ln_x0.75 horizontal base 267357 last 779332 ratio 2.91 plateau True wall 138s {'kc': 105, 'DNg33': 407, 'ALLN': 70360, 'ALLN_ach': 30537, 'ALLN_gaba': 19960, 'ALPN': 85915, 'receptor': 25672, 'CX': 27188, 'vnc': 45861, 'PLP231': 247}
+ach_ln_ln_x0.5 0.5 edges 16465
+ach_ln_ln_x0.5 right_blue base 267357 last 778941 ratio 2.91 plateau True wall 137s {'kc': 111, 'DNg33': 410, 'ALLN': 66375, 'ALLN_ach': 29269, 'ALLN_gaba': 18991, 'ALPN': 86171, 'receptor': 25993, 'CX': 27348, 'vnc': 46920, 'PLP231': 246}
+ach_ln_ln_x0.5 blue base 267357 last 341455 ratio 1.28 plateau False wall 92s {'kc': 0, 'DNg33': 401, 'ALLN': 104, 'ALLN_ach': 1, 'ALLN_gaba': 103, 'ALPN': 6, 'receptor': 0, 'CX': 24007, 'vnc': 18243, 'PLP231': 0}
+ach_ln_ln_x0.5 horizontal base 267357 last 344352 ratio 1.29 plateau False wall 93s {'kc': 0, 'DNg33': 399, 'ALLN': 209, 'ALLN_ach': 0, 'ALLN_gaba': 209, 'ALPN': 4, 'receptor': 0, 'CX': 24339, 'vnc': 19691, 'PLP231': 0}
+ach_ln_ln_x0.25 0.25 edges 16465
+ach_ln_ln_x0.25 right_blue base 267357 last 345597 ratio 1.29 plateau False wall 93s {'kc': 0, 'DNg33': 399, 'ALLN': 177, 'ALLN_ach': 0, 'ALLN_gaba': 177, 'ALPN': 7, 'receptor': 0, 'CX': 23833, 'vnc': 19308, 'PLP231': 0}
+ach_ln_ln_x0.25 blue base 267357 last 341455 ratio 1.28 plateau False wall 97s {'kc': 0, 'DNg33': 401, 'ALLN': 104, 'ALLN_ach': 1, 'ALLN_gaba': 103, 'ALPN': 6, 'receptor': 0, 'CX': 24007, 'vnc': 18243, 'PLP231': 0}
+ach_ln_ln_x0.25 horizontal base 267357 last 343059 ratio 1.28 plateau False wall 93s {'kc': 0, 'DNg33': 400, 'ALLN': 137, 'ALLN_ach': 1, 'ALLN_gaba': 136, 'ALPN': 2, 'receptor': 0, 'CX': 24371, 'vnc': 18138, 'PLP231': 0}
