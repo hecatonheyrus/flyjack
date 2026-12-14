@@ -2,6 +2,65 @@
 
 Newest first. Every run is kept, including failures.
 
+## 2026-12-14 — Cholinergic LN → LN cut at the default APL strength (diagnostic only, no model change)
+
+This is step 2 of the graded-scale plan below. Base: doomfly bc0084f, v6 calibrated brain with
+APL→KC unchanged (×1), so this is the model exactly as the 12-07 vision gate ran it. Gate
+protocol, weights frozen, learning off. Cues: right_blue, blue and horizontal. Each cue was run
+twice: once with no change (matched control) and once with the 16,465 cholinergic ALLN → ALLN
+edges cut in memory. Files are in `outputs/diagnostics/2026-12-14-alln-cut-apl1/`:
+`alln_cut_apl1.py` (the criterion is in its docstring), `alln_cut_apl1.jsonl` and
+`alln_cut_apl1.log`. Criterion as before; the cut counts as necessary at ×1 if the control
+forms a plateau and the cut forms none, for every cue.
+
+| Cue | Control: ratio | Control: KC spikes, cue / last second | Cut: ratio | Cut: KC spikes, cue / last second |
+|---|---|---|---|---|
+| right_blue | 3.04, plateau | 4,829 / 9,287 | 1.30 | **6** / 0 |
+| blue | 2.96, plateau | 26 / 9,108 | 1.28 | 26 / 0 |
+| horizontal | 2.95, plateau | 2 / 8,902 | 1.27 | 2 / 0 |
+
+### Verdict
+
+**The cut is necessary at the default APL as well. It removes both the network plateau and
+the KC runaway after every cue.** The control reproduces the 12-07 gate exactly (right_blue:
+4,829 KC spikes during the cue and 9,287 in the last second, the same values).
+
+- **With the cut, APL strength makes no difference.** All three cut runs at ×1 are
+  bit-identical to the cut runs at ×3 (`net_per_100ms` equal in every bin). With the loop gone,
+  KCs barely fire, so APL→KC inhibition has nothing to act on.
+- **The large KC response to right_blue was the loop, not vision.** With the cut, right_blue
+  drives 6 KC spikes during the cue, not 4,829. In the control, the antennal lobe ignites
+  partway through the cue (about 560 ms after onset, 12-13 trace), and KC firing follows,
+  presumably through the projection neurons into the calyx.
+
+### Interpretation
+
+- The KC runaway that failed gates V2 and V4 on 12-07, and that APL couldn't contain on 12-13,
+  isn't a mushroom-body problem. It's driven from the antennal lobe through the cholinergic
+  LN → LN loop. That explains why no APL strength in the 12-13 sweep contained it.
+- **Removing the loop would not pass the vision gate.** Without it, all three cues drive almost
+  nothing in the KCs (2–26 spikes in the 1 s cue). Combined with 12-07 (left_blue 4 spikes,
+  white 28), the visual input to the calyx is close to silent for every task cue. Gate V1 (each
+  cue recruits a sparse KC set) would still fail, now for every cue, not only LOW. The open
+  item "visual drive for LOW into the calyx" is really visual drive for all cues.
+- So two independent problems block the experiment: the antennal-lobe loop (runaway) and
+  weak visual drive into the KCs (no cue code). Fixing the first exposes the second; neither
+  has a justified model change yet.
+- One host, three cues, one seed. Necessity by lesion only.
+
+### Next time: continue from here
+
+Nothing is running and no brain is loaded. Each run takes about 70–190 s on this host.
+
+1. **Check the physiology** of excitatory antennal-lobe local neurons (unchanged from the plan
+   below). This decides whether the LN → LN coupling in the model can be changed.
+2. **Trace visual drive into the calyx with the loop cut**, so the runaway doesn't mask it:
+   which visual projection neurons reach KCs, how much input each KC gets during each cue,
+   and how far below threshold the KCs sit. Start from the wiring (no simulation), as with the
+   local-neuron analysis.
+3. **Still open:** the 1.3× precursor state (the VNC loop plus the central complex), and the
+   cross-platform rerun of the vision gate.
+
 ## 2026-12-14 — Graded scale on cholinergic LN → LN edges (diagnostic only, no model change)
 
 This is step 3 of the transmitter-cut plan below. It's a probe to see where the plateau goes

@@ -1,0 +1,9 @@
+cells: ach ALLN 137 ambiguous ALLN 69
+none_apl1 1.0 edges 16465
+none_apl1 right_blue base 267357 last 813636 ratio 3.04 plateau True wall 190s {'kc': 9287, 'DNg33': 409, 'ALLN': 73891, 'ALLN_ach': 31505, 'ALLN_gaba': 20837, 'ALPN': 85085, 'receptor': 26261, 'CX': 27638, 'vnc': 50595, 'PLP231': 254}
+none_apl1 blue base 267357 last 792506 ratio 2.96 plateau True wall 129s {'kc': 9108, 'DNg33': 408, 'ALLN': 74267, 'ALLN_ach': 31746, 'ALLN_gaba': 20923, 'ALPN': 85407, 'receptor': 26881, 'CX': 27052, 'vnc': 46015, 'PLP231': 250}
+none_apl1 horizontal base 267357 last 788143 ratio 2.95 plateau True wall 170s {'kc': 8902, 'DNg33': 409, 'ALLN': 73922, 'ALLN_ach': 31559, 'ALLN_gaba': 20863, 'ALPN': 84892, 'receptor': 26465, 'CX': 27619, 'vnc': 45542, 'PLP231': 257}
+ach_ln_ln_apl1 0.0 edges 16465
+ach_ln_ln_apl1 right_blue base 267357 last 346429 ratio 1.30 plateau False wall 78s {'kc': 0, 'DNg33': 400, 'ALLN': 128, 'ALLN_ach': 0, 'ALLN_gaba': 128, 'ALPN': 3, 'receptor': 0, 'CX': 24022, 'vnc': 18006, 'PLP231': 19}
+ach_ln_ln_apl1 blue base 267357 last 341455 ratio 1.28 plateau False wall 69s {'kc': 0, 'DNg33': 401, 'ALLN': 104, 'ALLN_ach': 1, 'ALLN_gaba': 103, 'ALPN': 6, 'receptor': 0, 'CX': 24007, 'vnc': 18243, 'PLP231': 0}
+ach_ln_ln_apl1 horizontal base 267357 last 340479 ratio 1.27 plateau False wall 70s {'kc': 0, 'DNg33': 402, 'ALLN': 87, 'ALLN_ach': 1, 'ALLN_gaba': 86, 'ALPN': 5, 'receptor': 0, 'CX': 24095, 'vnc': 18081, 'PLP231': 0}
