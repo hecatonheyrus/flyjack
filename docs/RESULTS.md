@@ -2,6 +2,83 @@
 
 Newest first. Every run is kept, including failures.
 
+## 2026-12-14 — Cuts of antennal-lobe local neuron edges by transmitter (diagnostic only, no model change)
+
+This is step 1 of the wiring plan below. Base: doomfly bc0084f (v6 calibrated brain), APL→KC
+×3, gate protocol, weights frozen, learning off. Cues: right_blue, blue and horizontal. Cell
+sets use the MaleCNS consensus transmitter, as the graph's sign rule does. Every change was
+made in memory only. Files are in `outputs/diagnostics/2026-12-14-alln-transmitter-cuts/`:
+`alln_cuts.py` (the cut definitions and criterion are in its docstring), `alln_cuts.jsonl` and
+`alln_cuts.log`.
+
+Criterion, fixed before the data and the same as in `runaway_cuts.py`: a plateau forms if the
+whole network fires more than 1.5 × its dark baseline second in the last recovery second. A
+cut counts as necessary if no plateau forms for any cue. With no cut the ratio is 2.9 for all
+three cues. The dark baseline was 267,357 spikes in every run, so no change affected the dark
+state.
+
+| Change (edges) | right_blue | blue | horizontal | Necessary? |
+|---|---|---|---|---|
+| Cholinergic LN → LN edges cut (16,465) | 1.30 | 1.28 | 1.27 | **Yes** |
+| All cholinergic LN output cut (75,997) | 1.31 | 1.30 | 1.39 | **Yes** |
+| Ambiguous-sign LNs (69 cells) flipped + → − (29,103) | **2.03, plateau** | 1.28 | **2.03, plateau** | No |
+| lLN1_bc output cut (15,980) | **2.45, plateau** | **2.45, plateau** | **2.03, plateau** | No |
+
+### Verdict
+
+**The loop is the excitation that cholinergic local neurons send to other local neurons.
+Cutting those 16,465 edges, 0.06% of the graph, removes the plateau after every cue.** The
+network stops at 1.27–1.30× dark, the same precursor level as cutting all local-neuron output
+on 12-13. The antennal lobe stays nearly silent: 87–128 local-neuron spikes and 3–6
+projection-neuron spikes in the last second, against about 47k and 36k at the plateau. The
+VNC loop (18k) and the central complex (24k) stay on.
+
+- **Cutting all cholinergic output** gives the same result (1.30–1.39). The extra edges onto
+  projection neurons and receptors add nothing beyond the LN → LN cut.
+- **Flipping the ambiguous-sign cells** lowers the plateau (2.03× against 2.9×). After blue
+  the network didn't ignite at all. After the other two cues it did, and the cholinergic
+  local neurons fired 22k spikes per second. The +1 default for unclear cells feeds the loop,
+  but the loop doesn't depend on it.
+- **Cutting lLN1_bc alone** lowers the plateau to 2.03–2.45× but doesn't prevent it. Other
+  cholinergic types carry the loop without it (lLN2X12, lLN2T_a–e and others; 137 cells in
+  all).
+
+### Interpretation
+
+- The 12-13 cut showed that local-neuron output is needed. This cut narrows it to one edge
+  class: chemical excitation from cholinergic local neurons onto other local neurons. It
+  matches the wiring analysis: 80% of the excitatory LN → LN drive comes from these cells,
+  and inhibition onto local neurons is weak (90% of their input is excitatory).
+- The plateau level depends on how much excitatory LN drive is left. The no-cut plateau is
+  2.9×; removing lLN1_bc or flipping the ambiguous cells gives 2.0–2.5×; removing all
+  cholinergic LN → LN edges leaves no plateau. That fits a recurrent pool with a threshold.
+- **Not yet a model error.** The cells are cholinergic, and the main type's transmitter is
+  ground truth. The candidate is how the model treats their output: fast chemical excitation
+  at the same scale as every other synapse, with no gap junctions, against literature that
+  (as I recall it, unchecked) places much of the excitatory local neurons' effect on
+  electrical coupling. This must be checked against the physiology before any change.
+- Necessity by lesion on one host and one APL value (×3). It hasn't been checked for
+  sufficiency, at the default APL, or across platforms. The 1.3× precursor state (the VNC
+  loop plus the central complex) remains and is a separate open problem.
+
+### Next time: continue from here
+
+Nothing is running and no brain is loaded. Each cut takes about 80–140 s per cue on this host.
+
+1. **Check the physiology before any change.** Find what is known about excitatory
+   (cholinergic) antennal-lobe local neurons: their chemical synapses onto other local
+   neurons, the receptors involved, electrical against chemical coupling, and measured
+   strengths. Shang et al. 2007, Huang et al. 2010 and Yaksi & Wilson 2010 are the starting
+   points. Record the sources in `docs/`.
+2. **If the physiology supports a weaker or different eLN → LN coupling,** draft a doomfly model
+   version (new branch off `main`, v6 untouched) that changes it on those grounds only. Then
+   rerun the vision gate, not just the cut protocol.
+3. **Cheap checks still worth doing first:** the same LN → LN cut at the default APL (×1);
+   a graded scale on the cholinergic LN → LN edges (for example ×0.5, ×0.25) to see where the
+   plateau disappears (a probe, not a fit to be adopted).
+4. **Still open:** the 1.3× precursor state (the VNC loop plus the central complex), visual
+   drive for LOW into the calyx, and the cross-platform rerun of the vision gate.
+
 ## 2026-12-14 — Antennal-lobe local neurons: signs and strengths (wiring only, no simulation)
 
 This is step 1 of the 12-13 plan. Base: doomfly bc0084f, v6 calibrated brain. Efficacy is

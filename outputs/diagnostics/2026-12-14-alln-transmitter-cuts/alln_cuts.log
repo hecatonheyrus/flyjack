@@ -1,0 +1,17 @@
+cells: ach ALLN 137 ambiguous ALLN 69
+ach_ln_ln zero edges 16465
+ach_ln_ln right_blue base 267357 last 346429 ratio 1.30 plateau False wall 87s {'kc': 0, 'DNg33': 400, 'ALLN': 128, 'ALLN_ach': 0, 'ALLN_gaba': 128, 'ALPN': 3, 'receptor': 0, 'CX': 24022, 'vnc': 18006, 'PLP231': 19}
+ach_ln_ln blue base 267357 last 341455 ratio 1.28 plateau False wall 86s {'kc': 0, 'DNg33': 401, 'ALLN': 104, 'ALLN_ach': 1, 'ALLN_gaba': 103, 'ALPN': 6, 'receptor': 0, 'CX': 24007, 'vnc': 18243, 'PLP231': 0}
+ach_ln_ln horizontal base 267357 last 340479 ratio 1.27 plateau False wall 80s {'kc': 0, 'DNg33': 402, 'ALLN': 87, 'ALLN_ach': 1, 'ALLN_gaba': 86, 'ALPN': 5, 'receptor': 0, 'CX': 24095, 'vnc': 18081, 'PLP231': 0}
+ach_out zero edges 75997
+ach_out right_blue base 267357 last 351228 ratio 1.31 plateau False wall 77s {'kc': 0, 'DNg33': 404, 'ALLN': 195, 'ALLN_ach': 0, 'ALLN_gaba': 195, 'ALPN': 5, 'receptor': 0, 'CX': 24074, 'vnc': 22030, 'PLP231': 0}
+ach_out blue base 267357 last 346974 ratio 1.30 plateau False wall 83s {'kc': 0, 'DNg33': 400, 'ALLN': 174, 'ALLN_ach': 0, 'ALLN_gaba': 174, 'ALPN': 9, 'receptor': 0, 'CX': 24065, 'vnc': 22236, 'PLP231': 0}
+ach_out horizontal base 267357 last 370800 ratio 1.39 plateau False wall 84s {'kc': 0, 'DNg33': 399, 'ALLN': 603, 'ALLN_ach': 2, 'ALLN_gaba': 599, 'ALPN': 43, 'receptor': 0, 'CX': 22914, 'vnc': 24794, 'PLP231': 0}
+ambig_flip flip edges 29103
+ambig_flip right_blue base 267357 last 543203 ratio 2.03 plateau True wall 122s {'kc': 18, 'DNg33': 406, 'ALLN': 47054, 'ALLN_ach': 22460, 'ALLN_gaba': 13794, 'ALPN': 36167, 'receptor': 2135, 'CX': 25187, 'vnc': 32917, 'PLP231': 157}
+ambig_flip blue base 267357 last 343366 ratio 1.28 plateau False wall 76s {'kc': 0, 'DNg33': 402, 'ALLN': 104, 'ALLN_ach': 0, 'ALLN_gaba': 104, 'ALPN': 4, 'receptor': 0, 'CX': 23728, 'vnc': 18951, 'PLP231': 0}
+ambig_flip horizontal base 267357 last 543150 ratio 2.03 plateau True wall 113s {'kc': 18, 'DNg33': 405, 'ALLN': 47006, 'ALLN_ach': 22413, 'ALLN_gaba': 13809, 'ALPN': 36159, 'receptor': 2112, 'CX': 25413, 'vnc': 31397, 'PLP231': 162}
+lln1bc_out zero edges 15980
+lln1bc_out right_blue base 267357 last 654581 ratio 2.45 plateau True wall 126s {'kc': 15, 'DNg33': 407, 'ALLN': 63051, 'ALLN_ach': 27444, 'ALLN_gaba': 17820, 'ALPN': 57986, 'receptor': 14285, 'CX': 26415, 'vnc': 43003, 'PLP231': 205}
+lln1bc_out blue base 267357 last 654704 ratio 2.45 plateau True wall 123s {'kc': 17, 'DNg33': 407, 'ALLN': 63149, 'ALLN_ach': 27506, 'ALLN_gaba': 17857, 'ALPN': 58135, 'receptor': 14530, 'CX': 26624, 'vnc': 41849, 'PLP231': 197}
+lln1bc_out horizontal base 267357 last 542317 ratio 2.03 plateau True wall 143s {'kc': 48, 'DNg33': 404, 'ALLN': 35568, 'ALLN_ach': 15404, 'ALLN_gaba': 10229, 'ALPN': 32414, 'receptor': 7965, 'CX': 24304, 'vnc': 38619, 'PLP231': 109}
