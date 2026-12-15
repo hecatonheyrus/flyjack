@@ -23,7 +23,7 @@ potential is reported (held at −50 to −60 mV, "the likely range of physiolog
   from which both directions change output.
 - Two ways satisfy that: graded output (rate as a smooth function of voltage, no threshold), or a tonic
   baseline rate set by a constant current. Neither source picks one. The tonic-baseline option fits the
-  existing engine (doomfly already uses tonic current for the MB and DANs in v6); graded output needs new
+  existing engine (v6 already gives 4 cells, MBON11 and PPL101, a tonic current); graded output needs new
   engine code.
 - The benchmark to pass before any gate: for a 1 s full-field light step from dark, Mi1 and Tm3 rise above
   and then fall below baseline; Tm1 and Tm2 fall then rise. The same with signs reversed for a dark step on grey.
