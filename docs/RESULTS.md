@@ -2,6 +2,64 @@
 
 Newest first. Every run is kept, including failures.
 
+## 2026-12-15 — v7 candidate (medulla working point): light-step benchmark fails (model change, not adopted)
+
+First model change from this line of work. doomfly branch `v7-medulla-baseline` (commit 7982a9f, off `main`
+bc0084f; v6 untouched): `doom_learning_v7` = v6 calibrated brain plus a constant current on Mi1, Tm3, Tm1 and Tm2
+(7,106 cells). The value, 12, is the existing lamina bias, chosen before any run and not fitted.
+Benchmark: `doom_learning_v7/benchmark.py`. Protocol: 2 s dark, 1 s full-field white, 1 s dark; no antennal-lobe
+cut, weights frozen. Criterion fixed in its docstring, from Behnia et al. 2014 Fig. 2:
+ON cells (Mi1, Tm3) above baseline in the first 200 ms of light and below it in the first 200 ms after;
+OFF cells (Tm1, Tm2) the reverse. Outputs: `outputs/diagnostics/2026-12-15-v7-benchmark/`
+(`benchmark.jsonl`, `benchmark.log`). Currents 0, 8 and 10 were run as sensitivity checks only.
+
+| Current | Mi1 base / onset / offset (Hz) | Tm3 | Tm1 | Tm2 | Pass |
+|---|---|---|---|---|---|
+| 0 (= v6) | 0 / 0 / 0 | 0 / 0 / 0 | 0.1 / 0.2 / 0.1 | 0 / 0 / 0 | no |
+| 8 | 0 / 1.3 / 1.1 | 0 / 5.8 / 2.8 | 10.8 / 7.7 / 9.8 | 3.9 / 2.4 / 4.3 | Tm2 only |
+| 10 | 0.8 / 4.7 / 2.5 | 2.8 / 14.4 / 6.3 | 15.1 / 9.7 / 13.1 | 8.7 / 5.2 / 7.8 | no |
+| **12 (preregistered)** | 2.8 / 8.0 / 4.9 | 10.7 / 23.1 / 14.3 | 18.2 / 11.7 / 15.2 | 12.7 / 7.6 / 10.7 | **no** |
+
+### Verdict
+
+**v7 fails the benchmark it was built against, so it isn't adopted.** It gets half of it right: at light
+onset all four types now move in the right direction (Mi1 ×2.9, Tm3 ×2.2; Tm1 −36%, Tm2 −40%), where v6 had
+all four silent. The offset half fails for all four: after light off each cell relaxes back toward
+baseline but never overshoots it.
+
+- The missing overshoot isn't specific to the medulla. The lamina doesn't rebound either (L1: 54 Hz
+  baseline, 30 in light, 48 after). Nothing in the visual path adapts, so a light step can only give
+  a sustained response that decays, never the transient-plus-rebound shape that Behnia et al. recorded.
+- Downstream is still silent at every current: Mi4, Mi9, Tm9, T4a and T5a fire 0 spikes. T4 gets
+  Mi1 and Tm3 excitation at 8–23 Hz and still doesn't reach threshold.
+
+### Interpretation
+
+- The working point does what it was meant to do: light changes the output of the ON and OFF cells, in the
+  right sign. That's the first visual signal past the lamina in the model, apart from the hand-set
+  R8 → aMe12 route.
+- The failure points to a second missing mechanism: adaptation in the visual path (photoreceptors or lamina).
+  That's a different change from a working point, and needs its own source, such as photoreceptor or LMC
+  recordings of transient responses.
+- Whether v7's onset signal is enough to reach the KCs, or to make the cues distinguishable, hasn't been
+  tested, and shouldn't be until the benchmark passes or the criterion is revised **on physiological
+  grounds** (for example, if onset alone were judged the relevant part for 1 s cues). Changing it now, after
+  seeing the data, would be fitting.
+- Papers: neither PDF could be saved. PMC returns a reCAPTCHA page to scripted downloads, and Strother et al.
+  has no free copy found. Only citations, notes and quotes are in `docs/PHYSIOLOGY.md`.
+- One host, one seed, one stimulus.
+
+### Next time: continue from here
+
+Nothing is running and no brain is loaded. A benchmark run takes about 1–3 minutes.
+
+1. **Decide the next step for v7.** Options: (a) find a source for adaptation in photoreceptors or lamina
+   monopolar cells and add it as a separate, tested change; (b) revise the criterion to onset-only, which
+   needs a physiological argument written down first; (c) graded output (option 2 from before).
+2. **Still open:** T4/T5, Mi4, Mi9 and Tm9 silent; full texts on excitatory antennal-lobe local neurons and
+   Strother et al. 2017; dopamine, DPM and KC → KC edges onto KCs as fast excitation; the source of the Mi18
+   bilateral response; the 1.3× precursor state; the cross-platform rerun.
+
 ## 2026-12-15 — Medulla physiology from the full text of Behnia et al. 2014 (reading only)
 
 Step 1 of the plan below. Behnia et al. 2014 was read in full (main text and Methods). Strother et al. 2017

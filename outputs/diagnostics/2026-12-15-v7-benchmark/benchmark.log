@@ -1,0 +1,52 @@
+current 12.0 pass False {'Mi1': False, 'Tm3': False, 'Tm1': False, 'Tm2': False} wall 159s
+  Mi1  {'baseline': 2.8, 'onset': 8.0, 'offset': 4.9, 'light_sustained': 8.4}
+  Tm3  {'baseline': 10.7, 'onset': 23.1, 'offset': 14.3, 'light_sustained': 23.5}
+  Tm1  {'baseline': 18.2, 'onset': 11.7, 'offset': 15.2, 'light_sustained': 11.5}
+  Tm2  {'baseline': 12.7, 'onset': 7.6, 'offset': 10.7, 'light_sustained': 7.6}
+  L1   {'baseline': 53.9, 'onset': 30.5, 'offset': 48.1, 'light_sustained': 29.7}
+  L2   {'baseline': 24.1, 'onset': 15.2, 'offset': 20.9, 'light_sustained': 14.8}
+  L3   {'baseline': 37.4, 'onset': 29.6, 'offset': 37.3, 'light_sustained': 29.7}
+  Mi4  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0}
+  Mi9  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0}
+  Tm9  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0}
+  T4a  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0}
+  T5a  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0}
+current 0.0 pass False {'Mi1': False, 'Tm3': False, 'Tm1': False, 'Tm2': False} wall 54s
+  Mi1  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0}
+  Tm3  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0}
+  Tm1  {'baseline': 0.1, 'onset': 0.2, 'offset': 0.1, 'light_sustained': 0.3}
+  Tm2  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0}
+  L1   {'baseline': 52.6, 'onset': 29.3, 'offset': 46.5, 'light_sustained': 28.5}
+  L2   {'baseline': 23.7, 'onset': 14.9, 'offset': 21.3, 'light_sustained': 14.8}
+  L3   {'baseline': 34.9, 'onset': 24.8, 'offset': 32.5, 'light_sustained': 24.4}
+  Mi4  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0}
+  Mi9  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0}
+  Tm9  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0}
+  T4a  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0}
+  T5a  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0}
+current 8.0 pass False {'Mi1': False, 'Tm3': False, 'Tm1': False, 'Tm2': True} wall 96s
+  Mi1  {'baseline': 0.0, 'onset': 1.3, 'offset': 1.1, 'light_sustained': 2.0}
+  Tm3  {'baseline': 0.0, 'onset': 5.8, 'offset': 2.8, 'light_sustained': 7.3}
+  Tm1  {'baseline': 10.8, 'onset': 7.7, 'offset': 9.8, 'light_sustained': 7.4}
+  Tm2  {'baseline': 3.9, 'onset': 2.4, 'offset': 4.3, 'light_sustained': 2.4}
+  L1   {'baseline': 52.7, 'onset': 29.4, 'offset': 47.1, 'light_sustained': 28.6}
+  L2   {'baseline': 23.5, 'onset': 14.2, 'offset': 21.9, 'light_sustained': 14.4}
+  L3   {'baseline': 34.7, 'onset': 25.4, 'offset': 33.7, 'light_sustained': 25.4}
+  Mi4  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0}
+  Mi9  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0}
+  Tm9  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0}
+  T4a  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0}
+  T5a  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0}
+current 10.0 pass False {'Mi1': False, 'Tm3': False, 'Tm1': False, 'Tm2': False} wall 166s
+  Mi1  {'baseline': 0.8, 'onset': 4.7, 'offset': 2.5, 'light_sustained': 5.2}
+  Tm3  {'baseline': 2.8, 'onset': 14.4, 'offset': 6.3, 'light_sustained': 14.9}
+  Tm1  {'baseline': 15.1, 'onset': 9.7, 'offset': 13.1, 'light_sustained': 9.6}
+  Tm2  {'baseline': 8.7, 'onset': 5.2, 'offset': 7.8, 'light_sustained': 5.1}
+  L1   {'baseline': 53.1, 'onset': 29.9, 'offset': 47.4, 'light_sustained': 29.1}
+  L2   {'baseline': 24.5, 'onset': 15.3, 'offset': 21.5, 'light_sustained': 15.2}
+  L3   {'baseline': 35.6, 'onset': 28.3, 'offset': 35.0, 'light_sustained': 28.7}
+  Mi4  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0}
+  Mi9  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0}
+  Tm9  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0}
+  T4a  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0}
+  T5a  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0}
