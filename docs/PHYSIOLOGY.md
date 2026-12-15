@@ -38,3 +38,30 @@ details (blockers used, coupling coefficients, connection rates) are unconfirmed
 2. Huang et al. 2010 full text: eLN → eLN and eLN → iLN pairs, and the chemical vs electrical split.
 3. Schlegel, Bates et al. 2021, *eLife* 66018: hemibrain olfactory connectome, antennal-lobe local neuron types
    (cross-check lLN1_bc / lLN2X12 identity with the krasavietz eLNs).
+
+## Medulla columnar neurons of the ON and OFF pathways — checked 2026-12-15
+
+Question (RESULTS 2026-12-15): the model's Mi1, Tm3, Mi4, Mi9, Tm2 and Tm9 are silent in the dark and during
+every cue. What do the real cells do, and are they graded or spiking?
+
+**Depth of check:** abstracts and search summaries only, as for the antennal lobe.
+
+| Source | What it says (abstract level) |
+|---|---|
+| Behnia, Clark, Carter, Clandinin & Desplan 2014, *Nature* 512:427–430 ([PMC4243710](https://pmc.ncbi.nlm.nih.gov/articles/PMC4243710/)) | In vivo whole-cell current-clamp recordings. Mi1 and Tm3 respond selectively to brightness **increments** (Mi1 delayed relative to Tm3). Tm1 and Tm2 respond to **decrements** (Tm1 delayed relative to Tm2). Mi1/Tm3 contact T4; Tm1/Tm2 contact T5. |
+| Strother et al. 2017, *Neuron* 94:168–182 ([ORDB record](https://ordb.biotech.ttu.edu/ORModelDB/Data/239445)) | T4 is direction selective and its major inputs (Mi1, Tm3, Mi4, Mi9) are not. Mi1/Tm3 excite T4; Mi4 and Mi9 inhibit it (as later summarised by [Gruntman et al., PMC7343402](https://pmc.ncbi.nlm.nih.gov/articles/PMC7343402)). |
+| Molina-Obando et al. 2019, *eLife* 49373 ([PMC6845231](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6845231/)) | ON selectivity is multisynaptic: L1 calcium signals are of the opposite sign to those of its main targets Mi1 and Tm3. Glutamatergic (and GABAergic) inhibition is involved. |
+
+### What this supports
+
+- **A functional benchmark the model fails, whatever the mechanism:** light increments must drive Mi1 and Tm3,
+  and decrements must drive Tm1 and Tm2. In the model, Mi1 and Tm3 never fire and Tm1 barely does.
+- **Sign inversion at L1 → Mi1/Tm3 is real** (opposite-sign calcium). The model has the right sign. What's missing
+  is a way for less inhibition to become more output: Mi1/Tm3 sit at a silent rest.
+- **Graded vs spiking is not confirmed** by these abstracts. A general review says many fly neurons use graded
+  potentials. Behnia et al.'s traces would settle it for these four types.
+
+### Still to read
+
+1. Behnia et al. 2014 full text: resting potentials, spikes or none, response amplitudes.
+2. Strother et al. 2017 full text: Mi4 and Mi9 baseline activity.

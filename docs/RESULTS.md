@@ -2,6 +2,71 @@
 
 Newest first. Every run is kept, including failures.
 
+## 2026-12-15 — Medulla physiology, and why left_blue fails past the lamina (diagnostic only, no model change)
+
+Steps 1 and 2 of the plan below. Base and protocol as the optic-lobe trace: doomfly bc0084f, v6 calibrated,
+APL ×1, cholinergic ALLN → ALLN cut in memory, 2 s dark + 1 s cue, weights frozen. Files are in
+`outputs/diagnostics/2026-12-15-left-right/`: `left_right.py`, `left_right.jsonl` and `left_right.log`.
+Cues: left_blue, right_blue and blue. The physiology notes are in `docs/PHYSIOLOGY.md`. Side is the soma side.
+
+| Cells (side) | Dark | left_blue | right_blue | blue |
+|---|---|---|---|---|
+| R1–R6 (L / R) | 0 / 0 | 109,397 / 14,580 | 10,154 / 226,042 | 119,550 / 240,621 |
+| R8p (L / R) | 0 / 0 | 22,292 / 262 | 264 / 20,438 | 22,554 / 20,703 |
+| L1 (L / R) | 46,510 / 46,933 | 33,418 / 44,852 | 44,979 / 24,305 | 31,902 / 22,239 |
+| Dm8a (L / R) | 0 / 0 | 0 / 0 | 567 / 655 | 969 / 1,101 |
+| Cm11b (L / R) | 0 / 0 | 0 / 0 | 285 / 265 | 463 / 435 |
+| MeVPMe13 (L / R) | 0 / 0 | 0 / 0 | 59 / 59 | 92 / 93 |
+
+### Verdict
+
+**The responses beyond the lamina that right_blue and white evoke are a bilateral all-or-nothing
+recruitment, not visual coding, and left_blue simply doesn't reach its threshold.**
+
+- **Dm8a, Dm8b, Cm11 and Mi18 fire equally on both sides** for right_blue, although only the right eye is lit.
+  The two MeVPMe13 cells (one per side) link the medullas. Each excites Dm8a (about 1,050 units), Dm8b and
+  Cm11 in the opposite medulla. Cm11a feeds back onto MeVPMe13, and the two MeVPMe13 cells excite each
+  other. All of it is silent in the dark and switches on together.
+- **The left eye drives the lamina less.** The graph has 1,107 left R1–R6 against 2,228 right (R8 is
+  symmetric: 402 and 409). Left-lamina L1 drops 28% for left_blue; right-lamina L1 drops 48% for right_blue.
+  The weaker left-eye input is the likely reason left_blue stays below the recruitment threshold. That's an
+  inference from the counts, not tested by a cut.
+- So even the cue that "works" (right_blue) gives a bilateral, non-columnar burst. Its Dm8a response carries
+  no left/right information.
+
+### Physiology (abstracts only)
+
+Behnia et al. 2014 (in vivo current clamp): Mi1 and Tm3 respond to light increments, Tm1 and Tm2 to
+decrements. Molina-Obando et al. 2019: L1 and its targets Mi1/Tm3 have opposite-sign calcium responses, so the
+model's inhibitory L1 → Mi1 sign is right. What the model lacks is any way for less inhibition to become more
+output: Mi1 and Tm3 rest silently 7 mV below threshold. Whether the real cells are graded or spiking isn't
+confirmed at abstract level.
+
+### Interpretation
+
+- The light-response benchmark (ON cells up for increments, OFF cells up for decrements) is a clear,
+  sourced target for an optic-lobe model change. The model fails it on both sides, independent of the
+  eye asymmetry.
+- The eye asymmetry comes from the reconstruction (half as many left R1–R6). A model change shouldn't
+  compensate for it by tuning. Cues should be chosen or interpreted knowing that the left eye is weaker in the graph.
+- The MeVPMe13 loop is a third self-exciting recruitment, after the antennal lobe and the VNC loop. Each
+  starts from a silent pool with recurrent excitation and no baseline. This pattern looks systemic in the
+  spiking model, and may share a cause: graded or tonically active cells modelled as silent spiking units.
+- One host, one seed, three cues. Inferences on threshold crossing are untested.
+
+### Next time: continue from here
+
+Nothing is running and no brain is loaded. A 3 s run takes about 35–45 s with the loop cut.
+
+1. **Read Behnia et al. 2014 in full** (resting potential, spikes or none, response amplitudes) and
+   Strother et al. 2017 (Mi4/Mi9 baseline). Decide on that basis between a depolarized or graded medulla
+   and a measured baseline rate. Then draft a doomfly version on a new branch off `main`, v6 untouched, with the
+   benchmark from `docs/PHYSIOLOGY.md` as its test, before any gate.
+2. **Test the left/right inference cheaply:** cut MeVPMe13 output (2 cells) for right_blue and blue. If
+   Dm8a/Cm11 activity vanishes, the bilateral burst is MeVPMe13-driven.
+3. **Still open:** full texts on excitatory antennal-lobe local neurons; dopamine, DPM and KC → KC edges onto
+   KCs as fast excitation; the 1.3× precursor state; the cross-platform rerun.
+
 ## 2026-12-15 — Where optic-lobe activity stops (diagnostic only, no model change)
 
 This is step 1 of the 12-14 plan. Base: doomfly bc0084f, v6 calibrated brain, APL→KC ×1, cholinergic
