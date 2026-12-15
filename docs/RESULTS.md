@@ -6,7 +6,7 @@ Newest first. Every run is kept, including failures.
 
 First model change from this line of work. doomfly branch `v7-medulla-baseline` (commit 7982a9f, off `main`
 bc0084f; v6 untouched): `doom_learning_v7` = v6 calibrated brain plus a constant current on Mi1, Tm3, Tm1 and Tm2
-(7,106 cells). The value, 12, is the existing lamina bias, chosen before any run and not fitted.
+(7,370 cells). The value, 12, is the existing lamina bias, chosen before any run and not fitted.
 Benchmark: `doom_learning_v7/benchmark.py`. Protocol: 2 s dark, 1 s full-field white, 1 s dark; no antennal-lobe
 cut, weights frozen. Criterion fixed in its docstring, from Behnia et al. 2014 Fig. 2:
 ON cells (Mi1, Tm3) above baseline in the first 200 ms of light and below it in the first 200 ms after;
