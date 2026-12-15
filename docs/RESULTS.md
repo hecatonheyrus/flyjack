@@ -2,6 +2,76 @@
 
 Newest first. Every run is kept, including failures.
 
+## 2026-12-15 — Where optic-lobe activity stops (diagnostic only, no model change)
+
+This is step 1 of the 12-14 plan. Base: doomfly bc0084f, v6 calibrated brain, APL→KC ×1, cholinergic
+ALLN → ALLN edges cut in memory (as on 12-14). Protocol: 2 s dark, 1 s cue, weights frozen. Cues:
+white, left_blue and right_blue. Files are in `outputs/diagnostics/2026-12-15-optic-lobe-trace/`:
+`optic_lobe_trace.py`, `optic_lobe_trace.jsonl`, `optic_lobe_trace.log` and `photoreceptor_signs.json`. It's a
+measurement with no criterion. A display quirk in the log: in the "drive" column for an inhibitory
+input, the value is shown with the sign flipped (positive). The jsonl stores inhibitory drive as a negative value.
+
+| Cell type | Dark second | white | left_blue | right_blue |
+|---|---|---|---|---|
+| R1–R6 | 0 | 436,888 | 123,977 | 236,196 |
+| L1 | 93,443 | 50,863 | 78,270 | 69,284 |
+| L2 | 42,201 | 26,433 | 36,753 | 32,819 |
+| L3 | 61,865 | 43,390 | 55,455 | 52,383 |
+| Mi1, Tm3, Mi4, Mi9, Tm9, T4a, T5a | 0 | 0 | 0 | 0 |
+| Tm1 (1,777 cells) | 97 | 490 | 119 | 381 |
+| Dm8a | 0 | 2,017 | 0 | 1,222 |
+| VPNs that feed KCs (MeVP41, LoVP42, MeVP36, aMe26, aMe20, LoVP71) | 0 | 0 | 0 | 0 |
+| Optic-lobe types active in the cue | — | 129 | 29 | 122 |
+
+### Verdict
+
+**Activity stops between the lamina and the medulla columnar neurons.** The lamina monopolar cells L1–L3
+fire tonically in the dark (about 24–53 Hz per cell), and light lowers their rate, the right direction
+for cells that photoreceptors hyperpolarize. The columnar medulla neurons that carry the ON and OFF
+pathways (Mi1, Tm3, Mi4, Mi9, Tm2, Tm9) are silent in the dark and stay silent for every cue, as do T4 and
+T5. Tm1 barely fires. The main excitatory inputs of the silent VPNs (MeTu1 onto aMe26, MeTu4c onto LoVP42,
+Tm5a onto MeVP36, MeVP1 onto aMe20) don't fire either.
+
+- **Every photoreceptor output edge is inhibitory.** R1–R6 and R8 are histaminergic and the rule makes
+  histamine −1. That's right for the lamina (histamine-gated chloride channels). It also makes R8 → Dm9, Mi15,
+  Mi4, Tm20 and the rest inhibitory, and the only exception is the hand-corrected R8 → aMe12.
+- **No baseline in the medulla for disinhibition to act on.** In the fly, ON responses come from releasing
+  inhibition (light lowers L1, and L1's glutamate inhibits Mi1). In the model, Mi1 and Tm3 sit at rest with
+  no tonic current, so less inhibition from L1 can't make them fire. Their excitatory inputs (L5 11.9, L3 5.5
+  units per cell for Mi1) are far too small at the lamina's rates.
+- **The OFF side is also subthreshold.** Tm1 gets 31.8 units per cell from L2, which fires at about 24 Hz in
+  the dark. That's about 760 units·Hz against about 1,400 needed (12-14 estimate), and light only lowers L2.
+- **The left_blue cue drives almost nothing beyond the lamina** (29 active types against 122–129). Dm8a,
+  Cm11 and Mi18 respond to white and right_blue but not left_blue. This fits the KC result (left_blue drove one
+  KCg-s1 cell), but the cause of the asymmetry hasn't been traced.
+
+### Interpretation
+
+- The visual stall is a property of the neuron model, not of a wrong sign. Real medulla neurons are mostly
+  graded, non-spiking and sit at a depolarized resting potential, so both disinhibition and small excitatory
+  changes move their output. In the model each is a spiking LIF cell that rests 7 mV below threshold with
+  silent inputs. So signals that work by lowering activity (all of the photoreceptor output) can't propagate.
+  doomfly's engine docstring already declares the retina and lamina a "coarse spiking approximation to graded
+  cells". This shows the approximation fails at the next layer.
+- Possible model directions, none justified yet: graded (non-spiking) or tonically depolarized medulla
+  columnar cells; a baseline rate in the medulla matched to recordings (Mi1, Tm3, Mi9, Tm1 and so on have
+  measured resting activity); or an explicit sign-inverting light encoder for the ON pathway, like the
+  R8 → aMe12 fix but systematic. Each is a new doomfly version with physiological grounds, not a gate fit.
+- One host, one seed, three cues, loop cut.
+
+### Next time: continue from here
+
+Nothing is running and no brain is loaded. A 3 s run takes about 60–110 s on this host.
+
+1. **Decide the optic-lobe model question.** Find measured resting membrane potentials or baseline rates
+   for Mi1, Tm3, Mi4, Mi9, Tm1, Tm2 and Tm9 (Behnia et al. 2014 and Strother et al. 2017, to be checked), and
+   whether they're graded or spiking. Record them in `docs/PHYSIOLOGY.md`. This decides which of the
+   directions above has grounds.
+2. **Trace the left/right asymmetry:** why left_blue doesn't reach Dm8a, Cm11 or Mi18. Check the eye-side
+   mapping of `uv` and `r8_uv` (`doom_learning_v2/visual.py`).
+3. **Still open from 12-14:** full texts on excitatory antennal-lobe local neurons (`docs/PHYSIOLOGY.md`); the
+   dopamine, DPM and KC → KC edges onto KCs as fast excitation; the 1.3× precursor state; the cross-platform rerun.
+
 ## 2026-12-14 — Visual drive into the calyx, with the antennal-lobe loop cut (diagnostic only, no model change)
 
 This is step 2 of the plan below, plus the physiology check from step 1. Base: doomfly bc0084f, v6

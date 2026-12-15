@@ -1,0 +1,28 @@
+R1-R6 [('L2', {'exc': 0.0, 'inh': 29560.6}), ('L1', {'exc': 0.0, 'inh': 28396.0}), ('L3', {'exc': 0.0, 'inh': 6447.4}), ('Lai', {'exc': 0.0, 'inh': 1403.1}), ('T1', {'exc': 0.0, 'inh': 1059.3}), ('L4', {'exc': 0.0, 'inh': 533.8}), ('R1-R6', {'exc': 0.0, 'inh': 303.6}), ('', {'exc': 0.0, 'inh': 196.6})]
+R1-R6_transmitter [('histamine', 3335)]
+R8 [('Dm9', {'exc': 0.0, 'inh': 8027.8}), ('Mi15', {'exc': 0.0, 'inh': 3973.5}), ('R7y', {'exc': 0.0, 'inh': 3638.5}), ('Mi4', {'exc': 0.0, 'inh': 3577.2}), ('Tm20', {'exc': 0.0, 'inh': 2701.1}), ('R7p', {'exc': 0.0, 'inh': 2615.5}), ('L1', {'exc': 0.0, 'inh': 2355.9}), ('Tm5c', {'exc': 0.0, 'inh': 2274.8})]
+R8_transmitter [('histamine', 811)]
+
+white wall 113s; by hop: [types, types active, cue spikes] {-1: [36, 8, 510547], 0: [2, 2, 106285], 1: [1, 1, 737], 2: [208, 44, 111671], 3: [480, 73, 16480], 4: [9, 0, 0]}
+  MeVP41 spikes 0 | top inputs (efficacy, pre spikes, drive): [('Dm8b', -119.63, 94, 58.6), ('Cm26', -83.05, 0, 0.0), ('MeVP2', 64.9, 0, 0.0), ('Cm11d', 50.33, 336, 1298.3), ('Tm5a', 47.58, 0, 0.0), ('Tm5Y', 44.83, 0, 0.0)]
+  LoVP42 spikes 0 | top inputs (efficacy, pre spikes, drive): [('MeTu4c', 168.58, 0, 0.0), ('Li39', -104.78, 28, 1468.2), ('Tm35', -84.15, 0, 0.0), ('MeTu4f', 69.03, 0, 0.0), ('TmY10', 53.9, 0, 0.0), ('LoVC20', -45.65, 0, 0.0)]
+  MeVP36 spikes 0 | top inputs (efficacy, pre spikes, drive): [('Tm5a', 362.45, 0, 0.0), ('Tm29', -331.38, 0, 0.0), ('Tm5c', -81.4, 5, 2.8), ('Cm29', -70.13, 0, 0.0), ('Tm38', 61.33, 0, 0.0), ('Dm8a', -59.95, 258, 132.3)]
+  aMe26 spikes 0 | top inputs (efficacy, pre spikes, drive): [('MeTu1', 597.3, 0, 0.0), ('Dm2', 251.9, 0, 0.0), ('CL317', -163.08, 2, 173.3), ('Cm3', -152.63, 0, 0.0), ('Cm9', -149.6, 0, 0.0), ('CL357', 80.03, 0, 0.0)]
+  aMe20 spikes 0 | top inputs (efficacy, pre spikes, drive): [('MeVP1', 244.75, 0, 0.0), ('MeLo1', 140.8, 0, 0.0), ('MeVP11', 116.05, 0, 0.0), ('aMe22', -93.5, 257, 12007.6), ('Li18b', -77.28, 0, 0.0), ('Tm16', 59.13, 0, 0.0)]
+  LoVP71 spikes 0 | top inputs (efficacy, pre spikes, drive): [('MeLo5', 131.45, 0, 0.0), ('Li39', -83.88, 28, 1143.2), ('TmY10', 48.4, 0, 0.0), ('MeTu4c', 36.85, 0, 0.0), ('MeTu4a', 34.38, 0, 0.0), ('LT55', -33.55, 0, 0.0)]
+
+left_blue wall 83s; by hop: [types, types active, cue spikes] {-1: [36, 5, 221452], 0: [2, 1, 22554], 1: [1, 1, 408], 2: [208, 10, 130588], 3: [480, 12, 13869], 4: [9, 0, 0]}
+  MeVP41 spikes 0 | top inputs (efficacy, pre spikes, drive): [('Dm8b', -119.63, 0, 0.0), ('Cm26', -83.05, 0, 0.0), ('MeVP2', 64.9, 0, 0.0), ('Cm11d', 50.33, 0, 0.0), ('Tm5a', 47.58, 0, 0.0), ('Tm5Y', 44.83, 0, 0.0)]
+  LoVP42 spikes 0 | top inputs (efficacy, pre spikes, drive): [('MeTu4c', 168.58, 0, 0.0), ('Li39', -104.78, 0, 0.0), ('Tm35', -84.15, 0, 0.0), ('MeTu4f', 69.03, 0, 0.0), ('TmY10', 53.9, 0, 0.0), ('LoVC20', -45.65, 0, 0.0)]
+  MeVP36 spikes 0 | top inputs (efficacy, pre spikes, drive): [('Tm5a', 362.45, 0, 0.0), ('Tm29', -331.38, 0, 0.0), ('Tm5c', -81.4, 10, 6.6), ('Cm29', -70.13, 0, 0.0), ('Tm38', 61.33, 0, 0.0), ('Dm8a', -59.95, 0, 0.0)]
+  aMe26 spikes 0 | top inputs (efficacy, pre spikes, drive): [('MeTu1', 597.3, 0, 0.0), ('Dm2', 251.9, 0, 0.0), ('CL317', -163.08, 0, 0.0), ('Cm3', -152.63, 0, 0.0), ('Cm9', -149.6, 0, 0.0), ('CL357', 80.03, 0, 0.0)]
+  aMe20 spikes 0 | top inputs (efficacy, pre spikes, drive): [('MeVP1', 244.75, 0, 0.0), ('MeLo1', 140.8, 25, 144.4), ('MeVP11', 116.05, 0, 0.0), ('aMe22', -93.5, 138, 6051.1), ('Li18b', -77.28, 0, 0.0), ('Tm16', 59.13, 0, 0.0)]
+  LoVP71 spikes 0 | top inputs (efficacy, pre spikes, drive): [('MeLo5', 131.45, 0, 0.0), ('Li39', -83.88, 0, 0.0), ('TmY10', 48.4, 0, 0.0), ('MeTu4c', 36.85, 0, 0.0), ('MeTu4a', 34.38, 0, 0.0), ('LT55', -33.55, 0, 0.0)]
+
+right_blue wall 59s; by hop: [types, types active, cue spikes] {-1: [36, 7, 326046], 0: [2, 1, 20702], 1: [1, 1, 278], 2: [208, 41, 126244], 3: [480, 72, 15286], 4: [9, 0, 0]}
+  MeVP41 spikes 0 | top inputs (efficacy, pre spikes, drive): [('Dm8b', -119.63, 57, 37.7), ('Cm26', -83.05, 0, 0.0), ('MeVP2', 64.9, 0, 0.0), ('Cm11d', 50.33, 212, 843.4), ('Tm5a', 47.58, 0, 0.0), ('Tm5Y', 44.83, 0, 0.0)]
+  LoVP42 spikes 0 | top inputs (efficacy, pre spikes, drive): [('MeTu4c', 168.58, 0, 0.0), ('Li39', -104.78, 21, 1096.7), ('Tm35', -84.15, 0, 0.0), ('MeTu4f', 69.03, 0, 0.0), ('TmY10', 53.9, 0, 0.0), ('LoVC20', -45.65, 0, 0.0)]
+  MeVP36 spikes 0 | top inputs (efficacy, pre spikes, drive): [('Tm5a', 362.45, 0, 0.0), ('Tm29', -331.38, 0, 0.0), ('Tm5c', -81.4, 12, 10.5), ('Cm29', -70.13, 0, 0.0), ('Tm38', 61.33, 0, 0.0), ('Dm8a', -59.95, 151, 77.3)]
+  aMe26 spikes 0 | top inputs (efficacy, pre spikes, drive): [('MeTu1', 597.3, 0, 0.0), ('Dm2', 251.9, 0, 0.0), ('CL317', -163.08, 1, 86.6), ('Cm3', -152.63, 0, 0.0), ('Cm9', -149.6, 0, 0.0), ('CL357', 80.03, 0, 0.0)]
+  aMe20 spikes 0 | top inputs (efficacy, pre spikes, drive): [('MeVP1', 244.75, 0, 0.0), ('MeLo1', 140.8, 16, 84.2), ('MeVP11', 116.05, 0, 0.0), ('aMe22', -93.5, 193, 9458.9), ('Li18b', -77.28, 0, 0.0), ('Tm16', 59.13, 0, 0.0)]
+  LoVP71 spikes 0 | top inputs (efficacy, pre spikes, drive): [('MeLo5', 131.45, 0, 0.0), ('Li39', -83.88, 21, 958.4), ('TmY10', 48.4, 0, 0.0), ('MeTu4c', 36.85, 0, 0.0), ('MeTu4a', 34.38, 0, 0.0), ('LT55', -33.55, 0, 0.0)]
