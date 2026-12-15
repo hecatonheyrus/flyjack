@@ -1,0 +1,39 @@
+current 0.0 jump 0.0 tau 100.0 pass False {'Mi1': False, 'Tm3': False, 'Tm1': False, 'Tm2': False} wall 60s
+  Mi1  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0}
+  Tm3  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0}
+  Tm1  {'baseline': 0.1, 'onset': 0.2, 'offset': 0.1, 'light_sustained': 0.3}
+  Tm2  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0}
+  L1   {'baseline': 52.6, 'onset': 29.3, 'offset': 46.5, 'light_sustained': 28.5}
+  L2   {'baseline': 23.7, 'onset': 14.9, 'offset': 21.3, 'light_sustained': 14.8}
+  L3   {'baseline': 34.9, 'onset': 24.8, 'offset': 32.5, 'light_sustained': 24.4}
+  Mi4  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0}
+  Mi9  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0}
+  Tm9  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0}
+  T4a  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0}
+  T5a  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0}
+current 12.0 jump 0.0 tau 100.0 pass False {'Mi1': False, 'Tm3': False, 'Tm1': False, 'Tm2': False} wall 176s
+  Mi1  {'baseline': 2.8, 'onset': 8.0, 'offset': 4.9, 'light_sustained': 8.4}
+  Tm3  {'baseline': 10.7, 'onset': 23.1, 'offset': 14.3, 'light_sustained': 23.5}
+  Tm1  {'baseline': 18.2, 'onset': 11.7, 'offset': 15.2, 'light_sustained': 11.5}
+  Tm2  {'baseline': 12.7, 'onset': 7.6, 'offset': 10.7, 'light_sustained': 7.6}
+  L1   {'baseline': 53.9, 'onset': 30.5, 'offset': 48.1, 'light_sustained': 29.7}
+  L2   {'baseline': 24.1, 'onset': 15.2, 'offset': 20.9, 'light_sustained': 14.8}
+  L3   {'baseline': 37.4, 'onset': 29.6, 'offset': 37.3, 'light_sustained': 29.7}
+  Mi4  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0}
+  Mi9  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0}
+  Tm9  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0}
+  T4a  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0}
+  T5a  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0}
+current 12.0 jump 0.25 tau 50.0 pass False {'Mi1': False, 'Tm3': False, 'Tm1': False, 'Tm2': True} wall 170s
+  Mi1  {'baseline': 2.3, 'onset': 7.3, 'offset': 5.7, 'light_sustained': 8.5}
+  Tm3  {'baseline': 9.8, 'onset': 22.0, 'offset': 16.0, 'light_sustained': 24.2}
+  Tm1  {'baseline': 17.5, 'onset': 11.3, 'offset': 15.2, 'light_sustained': 10.8}
+  Tm2  {'baseline': 10.4, 'onset': 6.0, 'offset': 10.7, 'light_sustained': 6.9}
+  L1   {'baseline': 50.3, 'onset': 28.1, 'offset': 45.5, 'light_sustained': 27.8}
+  L2   {'baseline': 21.8, 'onset': 13.2, 'offset': 20.3, 'light_sustained': 13.7}
+  L3   {'baseline': 33.4, 'onset': 25.7, 'offset': 36.8, 'light_sustained': 28.4}
+  Mi4  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0}
+  Mi9  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0}
+  Tm9  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0}
+  T4a  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0}
+  T5a  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0}

@@ -2,6 +2,53 @@
 
 Newest first. Every run is kept, including failures.
 
+## 2026-12-15 — v7 lamina adaptation: built, equivalence verified, grid stopped at 1 of 9 (model change, in progress)
+
+Option (a) from the entry below: add adaptation to the visual path so a light step can produce a rebound.
+doomfly branch `v7-medulla-baseline`, commit f0286ef. Outputs (copied from doomfly, where outputs are
+ignored): `outputs/diagnostics/2026-12-15-v7-lamina-adaptation/` (`adaptation.jsonl`, `adaptation.log`).
+Sources: `docs/PHYSIOLOGY.md`, "Lamina monopolar cells".
+
+### What was built
+
+- `doom_learning_v7/kernel.cpp`: a copy of the v6 kernel. Its one change: the existing spike-triggered adaptation
+  takes a per-neuron jump and a second time constant. KCs keep the v6 values (8 mV, 200 ms).
+- `doom_learning_v7/brain.py`: `V7Brain`, the v6 visual brain on that kernel, with optional adaptation on L1–L3.
+- `doom_learning_v7/calibration.py`: runs v6's own calibration function on `V7Brain` (reused, not copied), then
+  the medulla current.
+- `doom_learning_v7/benchmark.py`: specs `current:jump:tau`. The docstring states the rule, written before any
+  adaptation run: the parameters have no quantitative source, so the grid (jump 0.25 / 0.5 / 1.0 ×
+  tau 50 / 100 / 200 ms, medulla current 12) is an **existence test**. The mechanism "can pass" if any point
+  passes the light-step criterion; no point is adopted from it.
+- Tests: `tests/test_doom_learning_v7.py`, 4 tests. They check the medulla current placement, that v6
+  calibration is reused and the v6 class restored, that the kernel differs from v6 only in adaptation lines,
+  and that the v6 source is unchanged. With the v6 tests, all 8 pass.
+
+### Results so far
+
+- **Equivalence passed:** with adaptation off, the v7 kernel reproduces the v6 run (current 0) and the first v7
+  run (current 12) spike for spike (`per_100ms` identical).
+- **Grid point jump 0.25, tau 50 ms: fails** (only Tm2 passes). L1: 50.3 Hz dark, 28.1 at onset, 45.5 after
+  light. Adaptation lowers the dark rate slightly but gives no overshoot at offset. Mi1: 2.3 / 7.3 / 5.7 Hz;
+  Tm3: 9.8 / 22.0 / 16.0; Tm1: 17.5 / 11.3 / 15.2; Tm2: 10.4 / 6.0 / 10.7 (base / onset / offset).
+- The user stopped the run after this point. The other 8 grid points haven't been run.
+
+### Next time: continue from here
+
+Nothing is running and no brain is loaded. Each grid point takes about 3 minutes.
+
+1. **Resume the grid** with the remaining 8 points, appending to the same file. From `~/doomfly` on branch
+   `v7-medulla-baseline`:
+   `OPENBLAS_NUM_THREADS=1 .venv-neural/bin/python -m doom_learning_v7.benchmark outputs/doom-learning/physiology-v7/adaptation.jsonl 12:0.5:50 12:1:50 12:0.25:100 12:0.5:100 12:1:100 12:0.25:200 12:0.5:200 12:1:200`
+   Then copy `adaptation.jsonl` and `adaptation.log` (the log is overwritten; save the old one first or
+   redirect to `adaptation-2.log`) to `outputs/diagnostics/2026-12-15-v7-lamina-adaptation/`.
+2. **Read the result as an existence test only.** If no point passes, spike-triggered adaptation on L1–L3 can't
+   produce the rebound in this model; look at photoreceptor or synaptic adaptation instead. If some pass, find
+   a source that pins the parameters (Laughlin & Hardie 1978) before adopting any point.
+3. **Still open:** the light-step criterion vs onset-only (needs a physiological argument), T4/T5, Mi4, Mi9 and
+   Tm9 silent; full texts on excitatory antennal-lobe local neurons and Strother et al. 2017; dopamine, DPM and
+   KC → KC edges onto KCs; the Mi18 bilateral response; the 1.3× precursor state; the cross-platform rerun.
+
 ## 2026-12-15 — v7 candidate (medulla working point): light-step benchmark fails (model change, not adopted)
 
 First model change from this line of work. doomfly branch `v7-medulla-baseline` (commit 7982a9f, off `main`

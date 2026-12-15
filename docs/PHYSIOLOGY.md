@@ -99,3 +99,26 @@ abstract-level content stays as in the table above.
 
 1. Strother et al. 2017 full text, if a copy can be found: Mi4 and Mi9 response signs and baseline.
 2. A source on spiking in medulla columnar neurons, to choose graded or tonic spiking.
+
+## Lamina monopolar cells (L1-L3): transient light response — checked 2026-12-15
+
+Question: v7 (medulla working point) has no light-off rebound because nothing in the visual path adapts. Is a
+transient (high-pass) lamina response supported, and are there numbers to set it?
+
+**Depth of check:** Zheng et al. read to the end of its model section (figures not readable); Rusanen & Weckström
+read for about 40% verbatim, the rest only as a summary.
+
+| Source | What it says |
+|---|---|
+| Zheng et al. 2006, "Feedback network controls photoreceptor output at the layer of first visual synapses in *Drosophila*", *J Gen Physiol* 127:495–510 ([PMC2151524](https://pmc.ncbi.nlm.nih.gov/articles/PMC2151524)) | Drosophila, in vivo intracellular. "LMCs of WT Drosophila responded to photoreceptor depolarizations with a graded and phasic hyperpolarization (Fig. 2 E)"; output "increasingly transient". Mostly via histamine-gated chloride channels. 10 ms pulses only. LMC resting potentials −40 to −70 mV. L1 and L2 not distinguished. No plateau, offset or time-constant numbers in the text. |
+| Rusanen & Weckström 2016, "Frequency-selective transmission of graded signals in large monopolar neurons of blowfly *Calliphora vicina* compound eye", *J Neurophysiol* 115:2052–2064 ([PMC4869513](https://pmc.ncbi.nlm.nih.gov/articles/PMC4869513/)) | Blowfly. 250 ms light step (Fig. 2): L1/2 have "faster decay of the response toward the resting level than in the L3 cell"; L3 has "maintained hyperpolarization ... with a pronounced light-off spike". Rest −38.4 ± 3.2 mV (L1/2), −49.3 ± 6.5 mV (L3). Intro (citing prior work): the photoreceptor synapse acts "like a band- or high-pass filter in bright light". Their model attributes high-pass filtering partly to Kd/Ka K⁺ channels. No step-response amplitudes in the text read. |
+| Laughlin & Hardie 1978, *J Comp Physiol* 128:319–340 (not read) | Step, impulse and sine stimuli; the classic source for fly LMC light adaptation. Dragonfly LMCs (Laughlin, other paper): on-transient, smaller plateau, positive off-transient. |
+
+**What this supports:** L1/L2 respond transiently (high-pass), with an off-transient, at least in the blowfly. The
+direction of the v7 lamina adaptation change is supported. **No source read gives numbers** for plateau-to-peak ratio,
+decay time or off-transient size, so the adaptation parameters are unconstrained.
+
+### Still to read
+
+1. Laughlin & Hardie 1978 (step responses, adaptation time course), or a review tabulating LMC step-response parameters.
+2. The rest of Rusanen & Weckström 2016 (verbatim), for any numbers in later figures.
