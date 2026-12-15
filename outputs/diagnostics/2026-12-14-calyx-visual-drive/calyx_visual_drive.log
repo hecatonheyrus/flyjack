@@ -1,0 +1,9 @@
+cut edges 16465 visual cells onto KCs 224
+left_blue R1-6 [0, 123977] R8 [0, 22554] KC cue 4 drive {'KCg-d': {'cells': 206, 'q50': 0.0, 'max': 1933.8000650405884}, 'KCab-p': {'cells': 129, 'q50': 0.0, 'max': 0.0}, 'KCg-s1': {'cells': 2, 'q50': 2694.5875331163406, 'max': 3687.475040912628}} wall 33
+  visual inputs firing in cue: {'aMe12': 408}
+right_blue R1-6 [0, 236196] R8 [0, 20702] KC cue 6 drive {'KCg-d': {'cells': 206, 'q50': 3.7125000804662704, 'max': 2050.950025677681}, 'KCab-p': {'cells': 129, 'q50': 0.0, 'max': 0.2750000059604645}, 'KCg-s1': {'cells': 2, 'q50': 2654.7125966846943, 'max': 3932.5001763403416}} wall 35
+  visual inputs firing in cue: {'aMe12': 278, 'MeVPLo2': 65, 'LoVC18': 36, '5-HTPMPV03': 14, 'LoVCLo3': 11, 'LoVCLo2': 2, 'MeVP32': 2, 'aMe6a': 2, 'MeVP34': 1}
+white R1-6 [0, 436888] R8 [0, 106285] KC cue 28 drive {'KCg-d': {'cells': 206, 'q50': 4.950000107288361, 'max': 2854.5000838935375}, 'KCab-p': {'cells': 129, 'q50': 0.0, 'max': 0.0}, 'KCg-s1': {'cells': 2, 'q50': 5984.9626442193985, 'max': 5993.075211316347}} wall 33
+  visual inputs firing in cue: {'aMe12': 737, 'MeVPLo2': 129, '5thsLNv_LNd6': 64, 'LoVC18': 19, 'aMe6a': 17, '5-HTPMPV03': 15, 'LoVCLo3': 15, 'OA-ASM1': 2, 'MeVP32': 1}
+blue R1-6 [0, 360171] R8 [0, 43257] KC cue 26 drive {'KCg-d': {'cells': 206, 'q50': 1.6500000357627869, 'max': 2837.7250503599644}, 'KCab-p': {'cells': 129, 'q50': 0.0, 'max': 0.0}, 'KCg-s1': {'cells': 2, 'q50': 5895.175142109394, 'max': 5951.825210183859}} wall 35
+  visual inputs firing in cue: {'aMe12': 728, 'MeVPLo2': 127, '5thsLNv_LNd6': 53, 'aMe6a': 18, 'LoVC18': 15, 'LoVCLo3': 5, '5-HTPMPV03': 4, 'OA-ASM1': 2, 'LoVCLo2': 1}

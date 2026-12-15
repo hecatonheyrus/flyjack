@@ -2,6 +2,98 @@
 
 Newest first. Every run is kept, including failures.
 
+## 2026-12-14 — Visual drive into the calyx, with the antennal-lobe loop cut (diagnostic only, no model change)
+
+This is step 2 of the plan below, plus the physiology check from step 1. Base: doomfly bc0084f, v6
+calibrated brain, APL→KC ×1. Two parts:
+
+- **Wiring** (no simulation): `outputs/diagnostics/2026-12-14-calyx-visual-wiring/`
+  (`calyx_visual_wiring.py`, `.json`, `.log`). "Visual" here means presynaptic cells with superclass
+  visual_projection, visual_centrifugal, ol_intrinsic or ol_sensory. Thresholds come from the engine constants:
+  rest −52 mV, threshold −45 mV, one spike gives 0.158 mV per unit efficacy at peak and 5.0 mV·ms of area.
+  So one synchronous volley needs 44 efficacy units, and a steady mean needs 1,400 units·Hz.
+- **Simulation**: `outputs/diagnostics/2026-12-14-calyx-visual-drive/` (`calyx_visual_drive.py`,
+  `.jsonl`, `.log`). The 16,465 cholinergic ALLN → ALLN edges were cut in memory. Gate protocol up to cue
+  end (2 s dark, 1 s cue), weights frozen. Cues left_blue, right_blue, white and blue. This is a measurement
+  with no criterion.
+- **Physiology**: `docs/PHYSIOLOGY.md`.
+
+### Wiring
+
+| KC type | Cells | Median ALPN input per cell | Median visual input per cell | Cells with any visual input | Visual rate for threshold, median / best cell |
+|---|---|---|---|---|---|
+| KCg-m | 1,342 | 36.9 | 0 | 17 | — |
+| KCab-s/m/c | 1,681 | 22–27 | 0 | 1 | — |
+| KCg-d | 206 | 0 | 9.4 | 204 | 150 Hz / 42 Hz |
+| KCab-p | 129 | 0 | 2.8 | 108 | 509 Hz / 102 Hz |
+| KCg-s1 | 2 | 1.5 | 108 | 2 | about 13 Hz |
+
+- Over all KCs, excitatory input is 2,937 units from visual cells against 107,338 from ALPN. The median
+  olfactory KC (KCg-m) reaches threshold with its projection neurons at about 38 Hz. The median visual KC
+  (KCg-d) needs **all** its visual inputs firing at about 150 Hz. No KC except the 2 KCg-s1 reaches
+  threshold from one volley of all its visual inputs.
+- Main visual inputs: aMe12 (6 cells, 491 units, one hop from R8, the R8 → aMe12 sign set by hand in v2),
+  aMe26 (onto KCab-p), and MeVP41, LoVP42, MeVP36, aMe20 and LoVP71 (onto KCg-d), all 2–3 hops from the
+  photoreceptors.
+- **Side finding, not followed up:** KCs also get large excitatory input from other KCs (317k units, more
+  than from ALPN), from dopaminergic neurons (62k) and from DPM (9k). Dopamine and the DPM transmitter get
+  +1 by the default rule, so the model treats them as fast excitation onto KCs. In the fly these act
+  mostly as modulators on KC axons. Worth checking as a separate model question.
+
+### Simulation (loop cut)
+
+| Cue | R1–R6 / R8 spikes in cue | Visual inputs to KCs that fire (spikes) | KC spikes in cue (cells) |
+|---|---|---|---|
+| left_blue | 124k / 23k | aMe12 408 | 4 (1 KCg-s1) |
+| right_blue | 236k / 21k | aMe12 278, MeVPLo2 65, LoVC18 36, others ≤14 | 6 (the same KCg-s1) |
+| white | 437k / 106k | aMe12 737, MeVPLo2 129, 5thsLNv_LNd6 64, others ≤19 | 28 (2 KCg-s1, 2 KCg-d) |
+| blue | 360k / 43k | aMe12 728, MeVPLo2 127, 5thsLNv_LNd6 53, others ≤18 | 26 (2 KCg-s1, 2 KCg-d) |
+
+All counts were 0 in the dark second.
+
+### Verdict
+
+**Light reaches the photoreceptors but not the visual projection neurons that feed the KCs. aMe12, the
+one input with a hand-corrected direct route from R8, is the only exception. On top of that, the
+visual wiring onto KCs is too weak to drive them.** Of the 224 visual cells that synapse onto KCs, only
+aMe12 fires much. MeVP41, LoVP42, MeVP36, aMe26, aMe20 and the LoVP types stay silent for every cue. The
+KC response is almost entirely the 2 KCg-s1 cells, which get 108 units of visual input each. left_blue and
+right_blue drive the same single cell, so the task cues have no KC code to tell them apart.
+
+### Physiology check (step 1, abstracts only)
+
+Yaksi & Wilson 2010: excitatory local neurons excite projection neurons mainly through gap junctions
+(not reduced by chemical block, abolished by a gap-junction mutation). Huang et al. 2010: eLN ↔ PN
+pairs are connected by both cholinergic synapses and gap junctions. The model has no gap junctions.
+Neither abstract describes eLN → LN connections, which are the edges the runaway needs. **There's no
+justification yet for changing the model.** It needs the full texts (`docs/PHYSIOLOGY.md`, "Still to read").
+
+### Interpretation
+
+- The vision gate has three separate blocks. (1) The antennal-lobe loop: excitation runs away. (2) The
+  optic lobe: photoreceptor activity doesn't reach the visual projection neurons that feed the calyx,
+  except through the hand-set R8 → aMe12 edge. (3) The calyx: even active visual input is far below the
+  olfactory scale per KC. Fixing (1) exposes (2) and (3).
+- (3) partly reflects the connectome itself: visual KCs are few and get few visual synapses. With one
+  uniform efficacy scale, they can't fire at visual-PN rates the model could plausibly produce. Any change
+  to that needs a physiological reason, not the gate.
+- The default cues were chosen because blue half-fields recruited distinct KCg-d cells in the doomfly v2 assay
+  (`flyjack/cues.py`). This suggests that response was mostly aMe12 → KCg-d/s1, a single hand-set route.
+- One host, one seed, four cues, loop cut. The optic-lobe stall hasn't been located yet.
+
+### Next time: continue from here
+
+Nothing is running and no brain is loaded. A 3 s run takes about 35 s with the loop cut.
+
+1. **Locate where optic-lobe activity stops**: record spikes by layer and type (lamina L1–L5, medulla
+   Mi/Tm/TmY/Dm, lobula, lobula plate) during the cue, with the loop cut, then follow back from the silent
+   VPNs (MeVP41, LoVP42, MeVP36, aMe26) to their silent inputs. Check whether the photoreceptor → lamina
+   sign (histamine, which the rule makes inhibitory) means the ON pathway gets no excitation.
+2. **Read the full texts** listed in `docs/PHYSIOLOGY.md` before any antennal-lobe change.
+3. **Separate model question:** the dopamine, DPM and KC → KC edges onto KCs treated as fast excitation.
+4. **Still open:** the 1.3× precursor state (the VNC loop plus the central complex), and the cross-platform
+   rerun of the vision gate.
+
 ## 2026-12-14 — Cholinergic LN → LN cut at the default APL strength (diagnostic only, no model change)
 
 This is step 2 of the graded-scale plan below. Base: doomfly bc0084f, v6 calibrated brain with

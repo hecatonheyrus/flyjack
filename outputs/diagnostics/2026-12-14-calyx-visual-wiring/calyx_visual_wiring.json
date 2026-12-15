@@ -1,0 +1,2481 @@
+{
+ "base": "doomfly bc0084f v6 calibrated brain, APL x1; read only",
+ "psp_mV_per_unit_efficacy": 0.15748873980000203,
+ "threshold_gap_mV": 7.0,
+ "efficacy_for_threshold_one_volley": 44.44762215311034,
+ "photoreceptor_sources": {
+  "R1-R6": 3335,
+  "R8_mapped": 811
+ },
+ "kc_hops_from_photoreceptors": {
+  "2": 96,
+  "3": 1994,
+  "4": 1960,
+  "5": 14
+ },
+ "kc_input_totals_by_group": {
+  "ALPN": {
+   "exc": 107338.27770146728,
+   "inh": 166.92500421404839
+  },
+  "visual": {
+   "exc": 2937.2750772833824,
+   "inh": 208.45000571012497
+  },
+  "KC": {
+   "exc": 317307.3838966787,
+   "inh": -0.0
+  },
+  "DAN": {
+   "exc": 61909.92672929168,
+   "inh": -0.0
+  },
+  "DPM": {
+   "exc": 9018.625271350145,
+   "inh": -0.0
+  },
+  "APL": {
+   "exc": 0.0,
+   "inh": 53955.00116929412
+  },
+  "other": {
+   "exc": 6452.6001651883125,
+   "inh": 13319.075390994549
+  }
+ },
+ "per_kc_type": {
+  "KC": {
+   "cells": 2,
+   "hops": {
+    "3": 1,
+    "4": 1
+   },
+   "exc_ALPN_per_cell": {
+    "q10": 31.295000532269476,
+    "q50": 33.27500046789646,
+    "q90": 35.25500040352345,
+    "max": 35.75000038743019
+   },
+   "exc_visual_per_cell": {
+    "q10": 0.0,
+    "q50": 0.0,
+    "q90": 0.0,
+    "max": 0.0
+   },
+   "exc_KC_per_cell": {
+    "q10": 2.6675000578165053,
+    "q50": 3.437500074505806,
+    "q90": 4.207500091195106,
+    "max": 4.400000095367432
+   },
+   "exc_DAN_per_cell": {
+    "q10": 0.02750000059604645,
+    "q50": 0.13750000298023224,
+    "q90": 0.24750000536441805,
+    "max": 0.2750000059604645
+   },
+   "exc_DPM_per_cell": {
+    "q10": 0.0,
+    "q50": 0.0,
+    "q90": 0.0,
+    "max": 0.0
+   },
+   "exc_APL_per_cell": {
+    "q10": 0.0,
+    "q50": 0.0,
+    "q90": 0.0,
+    "max": 0.0
+   },
+   "exc_other_per_cell": {
+    "q10": 0.02750000059604645,
+    "q50": 0.13750000298023224,
+    "q90": 0.24750000536441805,
+    "max": 0.2750000059604645
+   },
+   "cells_with_visual_input": 0,
+   "cells_visual_volley_reaches_threshold": 0,
+   "cells_ALPN_volley_reaches_threshold": 0
+  },
+  "KCa'b'-ap1": {
+   "cells": 199,
+   "hops": {
+    "3": 61,
+    "4": 138
+   },
+   "exc_ALPN_per_cell": {
+    "q10": 12.870000231266022,
+    "q50": 20.075000554323196,
+    "q90": 27.22500011920929,
+    "max": 36.02500104904175
+   },
+   "exc_visual_per_cell": {
+    "q10": 0.0,
+    "q50": 0.0,
+    "q90": 0.0,
+    "max": 1.375
+   },
+   "exc_KC_per_cell": {
+    "q10": 71.44500215053559,
+    "q50": 80.57500234246254,
+    "q90": 89.65000284314155,
+    "max": 138.60000389814377
+   },
+   "exc_DAN_per_cell": {
+    "q10": 19.195000553131102,
+    "q50": 24.20000085234642,
+    "q90": 30.525000643730163,
+    "max": 38.77500116825104
+   },
+   "exc_DPM_per_cell": {
+    "q10": 0.8250000476837158,
+    "q50": 1.9250000715255737,
+    "q90": 3.575000047683716,
+    "max": 4.950000286102295
+   },
+   "exc_APL_per_cell": {
+    "q10": 0.0,
+    "q50": 0.0,
+    "q90": 0.0,
+    "max": 0.0
+   },
+   "exc_other_per_cell": {
+    "q10": 0.0,
+    "q50": 0.2750000059604645,
+    "q90": 0.6050000131130265,
+    "max": 6.600000292062759
+   },
+   "cells_with_visual_input": 1,
+   "cells_visual_volley_reaches_threshold": 0,
+   "cells_ALPN_volley_reaches_threshold": 0
+  },
+  "KCa'b'-ap2": {
+   "cells": 291,
+   "hops": {
+    "3": 70,
+    "4": 221
+   },
+   "exc_ALPN_per_cell": {
+    "q10": 14.575000286102295,
+    "q50": 22.000000476837158,
+    "q90": 30.525000482797623,
+    "max": 44.00000071525574
+   },
+   "exc_visual_per_cell": {
+    "q10": 0.0,
+    "q50": 0.0,
+    "q90": 0.0,
+    "max": 0.0
+   },
+   "exc_KC_per_cell": {
+    "q10": 76.1750023663044,
+    "q50": 84.97500211000443,
+    "q90": 94.05000284314156,
+    "max": 376.4750117957592
+   },
+   "exc_DAN_per_cell": {
+    "q10": 16.50000038743019,
+    "q50": 21.1750006377697,
+    "q90": 26.675001084804535,
+    "max": 43.725001245737076
+   },
+   "exc_DPM_per_cell": {
+    "q10": 1.375,
+    "q50": 2.4750000536441803,
+    "q90": 3.8500001430511475,
+    "max": 7.700000286102295
+   },
+   "exc_APL_per_cell": {
+    "q10": 0.0,
+    "q50": 0.0,
+    "q90": 0.0,
+    "max": 0.0
+   },
+   "exc_other_per_cell": {
+    "q10": 0.0,
+    "q50": 0.2750000059604645,
+    "q90": 0.8250000178813934,
+    "max": 5.2250001430511475
+   },
+   "cells_with_visual_input": 0,
+   "cells_visual_volley_reaches_threshold": 0,
+   "cells_ALPN_volley_reaches_threshold": 0
+  },
+  "KCa'b'-m": {
+   "cells": 205,
+   "hops": {
+    "3": 37,
+    "4": 168
+   },
+   "exc_ALPN_per_cell": {
+    "q10": 14.300000190734863,
+    "q50": 22.00000023841858,
+    "q90": 31.790000629425048,
+    "max": 44.550000101327896
+   },
+   "exc_visual_per_cell": {
+    "q10": 0.0,
+    "q50": 0.0,
+    "q90": 0.0,
+    "max": 0.0
+   },
+   "exc_KC_per_cell": {
+    "q10": 73.26000208854676,
+    "q50": 82.50000238418579,
+    "q90": 93.66500253677368,
+    "max": 118.25000387430191
+   },
+   "exc_DAN_per_cell": {
+    "q10": 16.61000049710274,
+    "q50": 22.55000075697899,
+    "q90": 30.140000796318052,
+    "max": 36.575001299381256
+   },
+   "exc_DPM_per_cell": {
+    "q10": 1.6500000178813934,
+    "q50": 2.75,
+    "q90": 4.400000095367432,
+    "max": 6.050000190734863
+   },
+   "exc_APL_per_cell": {
+    "q10": 0.0,
+    "q50": 0.0,
+    "q90": 0.0,
+    "max": 0.0
+   },
+   "exc_other_per_cell": {
+    "q10": 0.0,
+    "q50": 0.2750000059604645,
+    "q90": 2.6400000333785996,
+    "max": 8.250000387430191
+   },
+   "cells_with_visual_input": 0,
+   "cells_visual_volley_reaches_threshold": 0,
+   "cells_ALPN_volley_reaches_threshold": 1
+  },
+  "KCab-c": {
+   "cells": 488,
+   "hops": {
+    "3": 85,
+    "4": 403
+   },
+   "exc_ALPN_per_cell": {
+    "q10": 10.450000211596489,
+    "q50": 21.58750084042549,
+    "q90": 33.632500886917114,
+    "max": 50.87500077486038
+   },
+   "exc_visual_per_cell": {
+    "q10": 0.0,
+    "q50": 0.0,
+    "q90": 0.0,
+    "max": 0.0
+   },
+   "exc_KC_per_cell": {
+    "q10": 46.20000122487545,
+    "q50": 56.37500140070915,
+    "q90": 68.20000180304051,
+    "max": 102.02500265836716
+   },
+   "exc_DAN_per_cell": {
+    "q10": 3.5750001072883606,
+    "q50": 5.500000178813934,
+    "q90": 8.250000268220901,
+    "max": 11.000000327825546
+   },
+   "exc_DPM_per_cell": {
+    "q10": 0.2750000059604645,
+    "q50": 1.100000023841858,
+    "q90": 2.200000047683716,
+    "max": 3.8500001430511475
+   },
+   "exc_APL_per_cell": {
+    "q10": 0.0,
+    "q50": 0.0,
+    "q90": 0.0,
+    "max": 0.0
+   },
+   "exc_other_per_cell": {
+    "q10": 0.0,
+    "q50": 0.2750000059604645,
+    "q90": 1.650000014901161,
+    "max": 11.275000393390656
+   },
+   "cells_with_visual_input": 0,
+   "cells_visual_volley_reaches_threshold": 0,
+   "cells_ALPN_volley_reaches_threshold": 6
+  },
+  "KCab-m": {
+   "cells": 536,
+   "hops": {
+    "3": 70,
+    "4": 466
+   },
+   "exc_ALPN_per_cell": {
+    "q10": 13.200000405311584,
+    "q50": 25.85000079870224,
+    "q90": 34.92500114440918,
+    "max": 48.125001668930054
+   },
+   "exc_visual_per_cell": {
+    "q10": 0.0,
+    "q50": 0.0,
+    "q90": 0.0,
+    "max": 0.0
+   },
+   "exc_KC_per_cell": {
+    "q10": 51.150001257658005,
+    "q50": 62.975001737475395,
+    "q90": 71.7750019133091,
+    "max": 87.17500272393227
+   },
+   "exc_DAN_per_cell": {
+    "q10": 4.400000125169754,
+    "q50": 7.837500229477882,
+    "q90": 10.725000351667404,
+    "max": 15.400000423192978
+   },
+   "exc_DPM_per_cell": {
+    "q10": 0.550000011920929,
+    "q50": 1.6500000953674316,
+    "q90": 2.75,
+    "max": 4.125
+   },
+   "exc_APL_per_cell": {
+    "q10": 0.0,
+    "q50": 0.0,
+    "q90": 0.0,
+    "max": 0.0
+   },
+   "exc_other_per_cell": {
+    "q10": 0.0,
+    "q50": 0.2750000059604645,
+    "q90": 3.575000077486038,
+    "max": 18.975000768899918
+   },
+   "cells_with_visual_input": 0,
+   "cells_visual_volley_reaches_threshold": 0,
+   "cells_ALPN_volley_reaches_threshold": 1
+  },
+  "KCab-p": {
+   "cells": 129,
+   "hops": {
+    "3": 115,
+    "4": 13,
+    "5": 1
+   },
+   "exc_ALPN_per_cell": {
+    "q10": 0.0,
+    "q50": 0.0,
+    "q90": 7.480000209808351,
+    "max": 23.375000476837158
+   },
+   "exc_visual_per_cell": {
+    "q10": 0.0,
+    "q50": 2.75,
+    "q90": 9.185000407695771,
+    "max": 13.750000715255737
+   },
+   "exc_KC_per_cell": {
+    "q10": 70.73000221848488,
+    "q50": 82.22500255703926,
+    "q90": 95.42500313520432,
+    "max": 117.15000343322754
+   },
+   "exc_DAN_per_cell": {
+    "q10": 21.945000743865968,
+    "q50": 26.675000876188278,
+    "q90": 33.00000101327896,
+    "max": 39.050001442432404
+   },
+   "exc_DPM_per_cell": {
+    "q10": 1.9250000715255737,
+    "q50": 3.3000001907348633,
+    "q90": 4.950000286102295,
+    "max": 5.5
+   },
+   "exc_APL_per_cell": {
+    "q10": 0.0,
+    "q50": 0.0,
+    "q90": 0.0,
+    "max": 0.0
+   },
+   "exc_other_per_cell": {
+    "q10": 1.6500000059604645,
+    "q50": 8.800000190734863,
+    "q90": 19.85500078201294,
+    "max": 30.525001108646393
+   },
+   "cells_with_visual_input": 108,
+   "cells_visual_volley_reaches_threshold": 0,
+   "cells_ALPN_volley_reaches_threshold": 0
+  },
+  "KCab-s": {
+   "cells": 657,
+   "hops": {
+    "3": 119,
+    "4": 538
+   },
+   "exc_ALPN_per_cell": {
+    "q10": 19.52500057220459,
+    "q50": 27.225000858306885,
+    "q90": 34.37500084638596,
+    "max": 44.27500095963478
+   },
+   "exc_visual_per_cell": {
+    "q10": 0.0,
+    "q50": 0.0,
+    "q90": 0.0,
+    "max": 2.75
+   },
+   "exc_KC_per_cell": {
+    "q10": 60.50000174045563,
+    "q50": 69.85000196099281,
+    "q90": 79.75000224709511,
+    "max": 92.6750026345253
+   },
+   "exc_DAN_per_cell": {
+    "q10": 7.425000220537186,
+    "q50": 10.175000250339508,
+    "q90": 13.200000357627868,
+    "max": 24.750000566244125
+   },
+   "exc_DPM_per_cell": {
+    "q10": 1.100000023841858,
+    "q50": 1.9250000715255737,
+    "q90": 3.0250000953674316,
+    "max": 5.224999904632568
+   },
+   "exc_APL_per_cell": {
+    "q10": 0.0,
+    "q50": 0.0,
+    "q90": 0.0,
+    "max": 0.0
+   },
+   "exc_other_per_cell": {
+    "q10": 0.0,
+    "q50": 0.2750000059604645,
+    "q90": 1.1000000536441803,
+    "max": 18.150000005960464
+   },
+   "cells_with_visual_input": 1,
+   "cells_visual_volley_reaches_threshold": 0,
+   "cells_ALPN_volley_reaches_threshold": 0
+  },
+  "KCg": {
+   "cells": 1,
+   "hops": {
+    "2": 1
+   },
+   "exc_ALPN_per_cell": {
+    "q10": 4.950000107288361,
+    "q50": 4.950000107288361,
+    "q90": 4.950000107288361,
+    "max": 4.950000107288361
+   },
+   "exc_visual_per_cell": {
+    "q10": 16.22500044107437,
+    "q50": 16.22500044107437,
+    "q90": 16.22500044107437,
+    "max": 16.22500044107437
+   },
+   "exc_KC_per_cell": {
+    "q10": 158.67500403523445,
+    "q50": 158.67500403523445,
+    "q90": 158.67500403523445,
+    "max": 158.67500403523445
+   },
+   "exc_DAN_per_cell": {
+    "q10": 34.375000804662704,
+    "q50": 34.375000804662704,
+    "q90": 34.375000804662704,
+    "max": 34.375000804662704
+   },
+   "exc_DPM_per_cell": {
+    "q10": 4.950000286102295,
+    "q50": 4.950000286102295,
+    "q90": 4.950000286102295,
+    "max": 4.950000286102295
+   },
+   "exc_APL_per_cell": {
+    "q10": 0.0,
+    "q50": 0.0,
+    "q90": 0.0,
+    "max": 0.0
+   },
+   "exc_other_per_cell": {
+    "q10": 3.0250000655651093,
+    "q50": 3.0250000655651093,
+    "q90": 3.0250000655651093,
+    "max": 3.0250000655651093
+   },
+   "cells_with_visual_input": 1,
+   "cells_visual_volley_reaches_threshold": 0,
+   "cells_ALPN_volley_reaches_threshold": 0
+  },
+  "KCg-d": {
+   "cells": 206,
+   "hops": {
+    "2": 87,
+    "3": 119
+   },
+   "exc_ALPN_per_cell": {
+    "q10": 0.0,
+    "q50": 0.0,
+    "q90": 0.550000011920929,
+    "max": 30.250000953674316
+   },
+   "exc_visual_per_cell": {
+    "q10": 3.025000110268593,
+    "q50": 9.350000321865082,
+    "q90": 18.15000055730343,
+    "max": 33.000000685453415
+   },
+   "exc_KC_per_cell": {
+    "q10": 75.76250223815441,
+    "q50": 86.62500286102295,
+    "q90": 103.53750349581242,
+    "max": 366.02501156926155
+   },
+   "exc_DAN_per_cell": {
+    "q10": 14.850000411272049,
+    "q50": 18.562500551342964,
+    "q90": 24.750000566244125,
+    "max": 65.17500194907188
+   },
+   "exc_DPM_per_cell": {
+    "q10": 1.375,
+    "q50": 2.4750001430511475,
+    "q90": 4.400000095367432,
+    "max": 10.175000190734863
+   },
+   "exc_APL_per_cell": {
+    "q10": 0.0,
+    "q50": 0.0,
+    "q90": 0.0,
+    "max": 0.0
+   },
+   "exc_other_per_cell": {
+    "q10": 1.9250000715255737,
+    "q50": 7.975000277161598,
+    "q90": 15.812500238418579,
+    "max": 35.47500103712082
+   },
+   "cells_with_visual_input": 204,
+   "cells_visual_volley_reaches_threshold": 0,
+   "cells_ALPN_volley_reaches_threshold": 0
+  },
+  "KCg-m": {
+   "cells": 1342,
+   "hops": {
+    "2": 5,
+    "3": 1312,
+    "4": 12,
+    "5": 13
+   },
+   "exc_ALPN_per_cell": {
+    "q10": 23.3750007301569,
+    "q50": 36.85000176727772,
+    "q90": 50.0225007683039,
+    "max": 69.57500153779984
+   },
+   "exc_visual_per_cell": {
+    "q10": 0.0,
+    "q50": 0.0,
+    "q90": 0.0,
+    "max": 23.100000828504562
+   },
+   "exc_KC_per_cell": {
+    "q10": 79.20000217258931,
+    "q50": 89.65000246465206,
+    "q90": 101.2000029027462,
+    "max": 212.85000681877136
+   },
+   "exc_DAN_per_cell": {
+    "q10": 14.850000321865082,
+    "q50": 18.150000512599945,
+    "q90": 21.725000649690628,
+    "max": 28.325000911951065
+   },
+   "exc_DPM_per_cell": {
+    "q10": 1.375,
+    "q50": 2.4750001430511475,
+    "q90": 3.8500001430511475,
+    "max": 6.325000286102295
+   },
+   "exc_APL_per_cell": {
+    "q10": 0.0,
+    "q50": 0.0,
+    "q90": 0.0,
+    "max": 0.0
+   },
+   "exc_other_per_cell": {
+    "q10": 0.0,
+    "q50": 0.550000011920929,
+    "q90": 1.925000011920929,
+    "max": 18.700000405311584
+   },
+   "cells_with_visual_input": 17,
+   "cells_visual_volley_reaches_threshold": 0,
+   "cells_ALPN_volley_reaches_threshold": 321
+  },
+  "KCg-s1": {
+   "cells": 2,
+   "hops": {
+    "2": 2
+   },
+   "exc_ALPN_per_cell": {
+    "q10": 0.7425000190734863,
+    "q50": 1.5125000476837158,
+    "q90": 2.282500076293945,
+    "max": 2.4750000834465027
+   },
+   "exc_visual_per_cell": {
+    "q10": 105.71000224649906,
+    "q50": 108.35000295937061,
+    "q90": 110.99000367224217,
+    "max": 111.65000385046005
+   },
+   "exc_KC_per_cell": {
+    "q10": 281.73750866651534,
+    "q50": 282.2875081896782,
+    "q90": 282.83750771284105,
+    "max": 282.97500759363174
+   },
+   "exc_DAN_per_cell": {
+    "q10": 58.987502086162564,
+    "q50": 61.73750203847885,
+    "q90": 64.48750199079514,
+    "max": 65.1750019788742
+   },
+   "exc_DPM_per_cell": {
+    "q10": 28.1600004196167,
+    "q50": 31.90000057220459,
+    "q90": 35.64000072479248,
+    "max": 36.57500076293945
+   },
+   "exc_APL_per_cell": {
+    "q10": 0.0,
+    "q50": 0.0,
+    "q90": 0.0,
+    "max": 0.0
+   },
+   "exc_other_per_cell": {
+    "q10": 8.965000241994858,
+    "q50": 10.725000351667404,
+    "q90": 12.48500046133995,
+    "max": 12.925000488758087
+   },
+   "cells_with_visual_input": 2,
+   "cells_visual_volley_reaches_threshold": 2,
+   "cells_ALPN_volley_reaches_threshold": 0
+  },
+  "KCg-s2": {
+   "cells": 2,
+   "hops": {
+    "2": 1,
+    "3": 1
+   },
+   "exc_ALPN_per_cell": {
+    "q10": 25.602500852942466,
+    "q50": 26.81250087916851,
+    "q90": 28.022500905394555,
+    "max": 28.325000911951065
+   },
+   "exc_visual_per_cell": {
+    "q10": 0.412500011920929,
+    "q50": 2.0625000596046448,
+    "q90": 3.7125001072883608,
+    "max": 4.1250001192092896
+   },
+   "exc_KC_per_cell": {
+    "q10": 223.16250596642493,
+    "q50": 240.21250608563423,
+    "q90": 257.26250620484353,
+    "max": 261.52500623464584
+   },
+   "exc_DAN_per_cell": {
+    "q10": 40.81000106334686,
+    "q50": 45.65000092983246,
+    "q90": 50.49000079631806,
+    "max": 51.70000076293945
+   },
+   "exc_DPM_per_cell": {
+    "q10": 3.465000104904175,
+    "q50": 5.2250001430511475,
+    "q90": 6.98500018119812,
+    "max": 7.425000190734863
+   },
+   "exc_APL_per_cell": {
+    "q10": 0.0,
+    "q50": 0.0,
+    "q90": 0.0,
+    "max": 0.0
+   },
+   "exc_other_per_cell": {
+    "q10": 16.115000492334367,
+    "q50": 16.775000244379044,
+    "q90": 17.43499999642372,
+    "max": 17.59999993443489
+   },
+   "cells_with_visual_input": 1,
+   "cells_visual_volley_reaches_threshold": 0,
+   "cells_ALPN_volley_reaches_threshold": 0
+  },
+  "KCg-s3": {
+   "cells": 2,
+   "hops": {
+    "3": 2
+   },
+   "exc_ALPN_per_cell": {
+    "q10": 33.5225007712841,
+    "q50": 35.61250099539757,
+    "q90": 37.702501219511035,
+    "max": 38.2250012755394
+   },
+   "exc_visual_per_cell": {
+    "q10": 0.49500000178813935,
+    "q50": 2.4750000089406967,
+    "q90": 4.455000016093254,
+    "max": 4.950000017881393
+   },
+   "exc_KC_per_cell": {
+    "q10": 100.07250243127346,
+    "q50": 106.56250290572643,
+    "q90": 113.0525033801794,
+    "max": 114.67500349879265
+   },
+   "exc_DAN_per_cell": {
+    "q10": 36.76750103533268,
+    "q50": 38.63750119507313,
+    "q90": 40.50750135481358,
+    "max": 40.97500139474869
+   },
+   "exc_DPM_per_cell": {
+    "q10": 4.400000095367432,
+    "q50": 4.400000095367432,
+    "q90": 4.400000095367432,
+    "max": 4.400000095367432
+   },
+   "exc_APL_per_cell": {
+    "q10": 0.0,
+    "q50": 0.0,
+    "q90": 0.0,
+    "max": 0.0
+   },
+   "exc_other_per_cell": {
+    "q10": 11.027500277757644,
+    "q50": 14.437500268220901,
+    "q90": 17.847500258684157,
+    "max": 18.700000256299973
+   },
+   "cells_with_visual_input": 1,
+   "cells_visual_volley_reaches_threshold": 0,
+   "cells_ALPN_volley_reaches_threshold": 0
+  },
+  "KCg-s4": {
+   "cells": 2,
+   "hops": {
+    "3": 2
+   },
+   "exc_ALPN_per_cell": {
+    "q10": 23.650000295042993,
+    "q50": 28.050000593066216,
+    "q90": 32.45000089108944,
+    "max": 33.550000965595245
+   },
+   "exc_visual_per_cell": {
+    "q10": 0.0,
+    "q50": 0.0,
+    "q90": 0.0,
+    "max": 0.0
+   },
+   "exc_KC_per_cell": {
+    "q10": 79.61250219345092,
+    "q50": 82.36250233650208,
+    "q90": 85.11250247955323,
+    "max": 85.80000251531601
+   },
+   "exc_DAN_per_cell": {
+    "q10": 21.53250063955784,
+    "q50": 24.062500551342964,
+    "q90": 26.59250046312809,
+    "max": 27.22500044107437
+   },
+   "exc_DPM_per_cell": {
+    "q10": 1.8150001049041748,
+    "q50": 2.4750001430511475,
+    "q90": 3.1350001811981203,
+    "max": 3.3000001907348633
+   },
+   "exc_APL_per_cell": {
+    "q10": 0.0,
+    "q50": 0.0,
+    "q90": 0.0,
+    "max": 0.0
+   },
+   "exc_other_per_cell": {
+    "q10": 2.035000067949295,
+    "q50": 7.975000292062759,
+    "q90": 13.915000516176224,
+    "max": 15.40000057220459
+   },
+   "cells_with_visual_input": 0,
+   "cells_visual_volley_reaches_threshold": 0,
+   "cells_ALPN_volley_reaches_threshold": 0
+  }
+ },
+ "visual_types_onto_kc": {
+  "aMe12": {
+   "superclass": "visual_projection",
+   "cells": 6,
+   "efficacy": 490.88,
+   "max_edge": 17.05,
+   "hops_from_photoreceptors": [
+    1
+   ],
+   "by_kc_type": {
+    "KCg-d": 367.4,
+    "KCg-s1": 89.93,
+    "KCg-m": 18.98,
+    "KCg": 12.65,
+    "KCg-s2": 1.93
+   }
+  },
+  "aMe26": {
+   "superclass": "visual_projection",
+   "cells": 6,
+   "efficacy": 309.93,
+   "max_edge": 6.6,
+   "hops_from_photoreceptors": [
+    2
+   ],
+   "by_kc_type": {
+    "KCab-p": 287.1,
+    "KCg-s1": 14.85,
+    "KCg-d": 6.33,
+    "KCg-s2": 1.65
+   }
+  },
+  "MeVP41": {
+   "superclass": "visual_projection",
+   "cells": 2,
+   "efficacy": 278.58,
+   "max_edge": 13.75,
+   "hops_from_photoreceptors": [
+    2,
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 268.68,
+    "KCab-p": 3.85,
+    "KCg-s1": 3.58,
+    "KCg-m": 2.48
+   }
+  },
+  "LoVP42": {
+   "superclass": "visual_projection",
+   "cells": 2,
+   "efficacy": 253.83,
+   "max_edge": 13.75,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 237.6,
+    "KCg-m": 15.95,
+    "KCg-s1": 0.28
+   }
+  },
+  "MeVP36": {
+   "superclass": "visual_projection",
+   "cells": 2,
+   "efficacy": 181.23,
+   "max_edge": 11.275,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 179.3,
+    "KCg-m": 1.93
+   }
+  },
+  "aMe20": {
+   "superclass": "visual_projection",
+   "cells": 2,
+   "efficacy": 142.45,
+   "max_edge": 13.475,
+   "hops_from_photoreceptors": [
+    2,
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 138.6,
+    "KCab-p": 3.3,
+    "KCg-m": 0.55
+   }
+  },
+  "LoVP71": {
+   "superclass": "visual_projection",
+   "cells": 4,
+   "efficacy": 116.6,
+   "max_edge": 8.525,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 107.53,
+    "KCg-m": 9.08
+   }
+  },
+  "LoVP107": {
+   "superclass": "visual_projection",
+   "cells": 2,
+   "efficacy": 95.15,
+   "max_edge": 10.725,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 81.13,
+    "KCg-m": 14.03
+   }
+  },
+  "MeVP25": {
+   "superclass": "visual_projection",
+   "cells": 2,
+   "efficacy": 93.78,
+   "max_edge": 9.35,
+   "hops_from_photoreceptors": [
+    2
+   ],
+   "by_kc_type": {
+    "KCg-d": 86.9,
+    "KCg-m": 6.6,
+    "KCg-s1": 0.28
+   }
+  },
+  "MeVP43": {
+   "superclass": "visual_projection",
+   "cells": 2,
+   "efficacy": 92.95,
+   "max_edge": 10.45,
+   "hops_from_photoreceptors": [
+    2,
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 84.15,
+    "KCg-s1": 8.25,
+    "KCg": 0.55
+   }
+  },
+  "LoVP100": {
+   "superclass": "visual_projection",
+   "cells": 2,
+   "efficacy": 77.55,
+   "max_edge": 11.0,
+   "hops_from_photoreceptors": [
+    2
+   ],
+   "by_kc_type": {
+    "KCg-d": 70.4,
+    "KCg-m": 3.03,
+    "KCab-s": 2.75,
+    "KCa'b'-ap1": 1.38
+   }
+  },
+  "MeVP45": {
+   "superclass": "visual_projection",
+   "cells": 2,
+   "efficacy": 72.88,
+   "max_edge": 3.025,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCab-p": 72.05,
+    "KCg-s2": 0.55,
+    "KCg-s1": 0.28
+   }
+  },
+  "LoVP65": {
+   "superclass": "visual_projection",
+   "cells": 2,
+   "efficacy": 68.75,
+   "max_edge": 11.275,
+   "hops_from_photoreceptors": [
+    2,
+    3
+   ],
+   "by_kc_type": {
+    "KCab-p": 68.75
+   }
+  },
+  "LoVP70": {
+   "superclass": "visual_projection",
+   "cells": 2,
+   "efficacy": 66.28,
+   "max_edge": 9.075,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 64.35,
+    "KCg-m": 1.65,
+    "KCg-s3": 0.28
+   }
+  },
+  "MeVPLo2": {
+   "superclass": "visual_projection",
+   "cells": 14,
+   "efficacy": 65.18,
+   "max_edge": 7.425,
+   "hops_from_photoreceptors": [
+    2,
+    3
+   ],
+   "by_kc_type": {
+    "KCg-s1": 58.85,
+    "KCg-d": 4.68,
+    "KCg": 1.65
+   }
+  },
+  "MeVP50": {
+   "superclass": "visual_projection",
+   "cells": 2,
+   "efficacy": 61.05,
+   "max_edge": 7.425,
+   "hops_from_photoreceptors": [
+    2,
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 53.63,
+    "KCg-m": 7.43
+   }
+  },
+  "LoVCLo3": {
+   "superclass": "visual_centrifugal",
+   "cells": 2,
+   "efficacy": 54.73,
+   "max_edge": 1.65,
+   "hops_from_photoreceptors": [
+    2
+   ],
+   "by_kc_type": {
+    "KCg-d": 47.03,
+    "KCg-s1": 4.95,
+    "KCg-m": 2.48,
+    "KCg-s3": 0.28
+   }
+  },
+  "MeVP30": {
+   "superclass": "visual_projection",
+   "cells": 2,
+   "efficacy": 47.85,
+   "max_edge": 10.725,
+   "hops_from_photoreceptors": [
+    2
+   ],
+   "by_kc_type": {
+    "KCg-d": 31.08,
+    "KCg-m": 16.78
+   }
+  },
+  "LoVP66": {
+   "superclass": "visual_projection",
+   "cells": 2,
+   "efficacy": 36.03,
+   "max_edge": 9.9,
+   "hops_from_photoreceptors": [
+    2,
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 35.48,
+    "KCab-p": 0.55
+   }
+  },
+  "MeVP52": {
+   "superclass": "visual_projection",
+   "cells": 2,
+   "efficacy": 31.63,
+   "max_edge": 4.675,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 31.63
+   }
+  },
+  "MeVP21": {
+   "superclass": "visual_projection",
+   "cells": 6,
+   "efficacy": 30.53,
+   "max_edge": 5.225,
+   "hops_from_photoreceptors": [
+    2,
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 28.33,
+    "KCg-s1": 1.93,
+    "KCg": 0.28
+   }
+  },
+  "LoVP51": {
+   "superclass": "visual_projection",
+   "cells": 2,
+   "efficacy": 29.7,
+   "max_edge": 5.225,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCab-p": 23.65,
+    "KCg-s3": 4.12,
+    "KCg-d": 1.93
+   }
+  },
+  "MeVP29": {
+   "superclass": "visual_projection",
+   "cells": 2,
+   "efficacy": 19.53,
+   "max_edge": 4.675,
+   "hops_from_photoreceptors": [
+    2
+   ],
+   "by_kc_type": {
+    "KCg-d": 19.53
+   }
+  },
+  "aMe6a": {
+   "superclass": "visual_projection",
+   "cells": 2,
+   "efficacy": 19.53,
+   "max_edge": 12.925,
+   "hops_from_photoreceptors": [
+    2
+   ],
+   "by_kc_type": {
+    "KCg-s1": 19.53
+   }
+  },
+  "MeVP47": {
+   "superclass": "visual_projection",
+   "cells": 2,
+   "efficacy": 18.43,
+   "max_edge": 5.225,
+   "hops_from_photoreceptors": [
+    2,
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 18.43
+   }
+  },
+  "LoVP72": {
+   "superclass": "visual_projection",
+   "cells": 2,
+   "efficacy": 17.33,
+   "max_edge": 8.525,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 17.33
+   }
+  },
+  "LoVP41": {
+   "superclass": "visual_projection",
+   "cells": 2,
+   "efficacy": 13.48,
+   "max_edge": 6.05,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 13.48
+   }
+  },
+  "LoVP102": {
+   "superclass": "visual_projection",
+   "cells": 1,
+   "efficacy": 12.38,
+   "max_edge": 9.075,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 12.38
+   }
+  },
+  "MeVP5": {
+   "superclass": "visual_projection",
+   "cells": 10,
+   "efficacy": 10.73,
+   "max_edge": 3.025,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 8.8,
+    "KCg-s1": 1.93
+   }
+  },
+  "LoVP57": {
+   "superclass": "visual_projection",
+   "cells": 2,
+   "efficacy": 10.45,
+   "max_edge": 6.875,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-m": 6.88,
+    "KCg-d": 3.58
+   }
+  },
+  "LT75": {
+   "superclass": "visual_projection",
+   "cells": 2,
+   "efficacy": 10.18,
+   "max_edge": 7.7,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 10.18
+   }
+  },
+  "LT79": {
+   "superclass": "visual_projection",
+   "cells": 2,
+   "efficacy": 10.18,
+   "max_edge": 5.5,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 10.18
+   }
+  },
+  "OA-ASM1": {
+   "superclass": "visual_centrifugal",
+   "cells": 4,
+   "efficacy": 9.63,
+   "max_edge": 1.1,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 8.25,
+    "KCg-m": 1.38
+   }
+  },
+  "aMe5": {
+   "superclass": "visual_projection",
+   "cells": 10,
+   "efficacy": 9.35,
+   "max_edge": 1.1,
+   "hops_from_photoreceptors": [
+    2,
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 5.5,
+    "KCg-s1": 3.3,
+    "KCg": 0.55
+   }
+  },
+  "aMe9": {
+   "superclass": "visual_projection",
+   "cells": 4,
+   "efficacy": 7.98,
+   "max_edge": 3.025,
+   "hops_from_photoreceptors": [
+    2
+   ],
+   "by_kc_type": {
+    "KCg-d": 7.43,
+    "KCg": 0.28,
+    "KCg-s1": 0.28
+   }
+  },
+  "LT67": {
+   "superclass": "visual_projection",
+   "cells": 2,
+   "efficacy": 4.95,
+   "max_edge": 1.925,
+   "hops_from_photoreceptors": [
+    2,
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 4.95
+   }
+  },
+  "MeVP32": {
+   "superclass": "visual_projection",
+   "cells": 2,
+   "efficacy": 4.4,
+   "max_edge": 1.1,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 3.85,
+    "KCg-s1": 0.55
+   }
+  },
+  "aMe10": {
+   "superclass": "visual_projection",
+   "cells": 3,
+   "efficacy": 4.13,
+   "max_edge": 1.1,
+   "hops_from_photoreceptors": [
+    2
+   ],
+   "by_kc_type": {
+    "KCg-d": 2.48,
+    "KCg-s1": 1.65
+   }
+  },
+  "MeVP12": {
+   "superclass": "visual_projection",
+   "cells": 8,
+   "efficacy": 4.13,
+   "max_edge": 1.1,
+   "hops_from_photoreceptors": [
+    2,
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 2.48,
+    "KCg-s1": 1.38,
+    "KCg-m": 0.28
+   }
+  },
+  "MeVP3": {
+   "superclass": "visual_projection",
+   "cells": 3,
+   "efficacy": 3.58,
+   "max_edge": 1.65,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 3.58
+   }
+  },
+  "aMe17a": {
+   "superclass": "visual_centrifugal",
+   "cells": 1,
+   "efficacy": 3.58,
+   "max_edge": 1.1,
+   "hops_from_photoreceptors": [
+    2
+   ],
+   "by_kc_type": {
+    "KCg-d": 3.3,
+    "KCg-m": 0.28
+   }
+  },
+  "MeVP33": {
+   "superclass": "visual_projection",
+   "cells": 1,
+   "efficacy": 3.58,
+   "max_edge": 1.375,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 3.58
+   }
+  },
+  "LoVC18": {
+   "superclass": "visual_centrifugal",
+   "cells": 3,
+   "efficacy": 2.48,
+   "max_edge": 0.275,
+   "hops_from_photoreceptors": [
+    2,
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 2.2,
+    "KCg-s1": 0.28
+   }
+  },
+  "LC24": {
+   "superclass": "visual_projection",
+   "cells": 6,
+   "efficacy": 2.48,
+   "max_edge": 0.55,
+   "hops_from_photoreceptors": [
+    3,
+    4
+   ],
+   "by_kc_type": {
+    "KCg-d": 2.48
+   }
+  },
+  "OCG02c": {
+   "superclass": "visual_projection",
+   "cells": 3,
+   "efficacy": 2.2,
+   "max_edge": 0.55,
+   "hops_from_photoreceptors": [
+    2,
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 1.93,
+    "KCg-s1": 0.28
+   }
+  },
+  "LC27": {
+   "superclass": "visual_projection",
+   "cells": 1,
+   "efficacy": 2.2,
+   "max_edge": 2.2,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 2.2
+   }
+  },
+  "MeVPaMe1": {
+   "superclass": "visual_projection",
+   "cells": 2,
+   "efficacy": 1.93,
+   "max_edge": 0.55,
+   "hops_from_photoreceptors": [
+    2,
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 1.38,
+    "KCg-s1": 0.55
+   }
+  },
+  "LoVP74": {
+   "superclass": "visual_projection",
+   "cells": 2,
+   "efficacy": 1.93,
+   "max_edge": 1.1,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 1.93
+   }
+  },
+  "MeVP1": {
+   "superclass": "visual_projection",
+   "cells": 7,
+   "efficacy": 1.93,
+   "max_edge": 0.275,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 1.65,
+    "KCg-s1": 0.28
+   }
+  },
+  "LoVP8": {
+   "superclass": "visual_projection",
+   "cells": 5,
+   "efficacy": 1.93,
+   "max_edge": 0.55,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 1.93
+   }
+  },
+  "LoVP35": {
+   "superclass": "visual_projection",
+   "cells": 1,
+   "efficacy": 1.93,
+   "max_edge": 1.1,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 1.93
+   }
+  },
+  "MeVP14": {
+   "superclass": "visual_projection",
+   "cells": 3,
+   "efficacy": 1.65,
+   "max_edge": 0.55,
+   "hops_from_photoreceptors": [
+    2
+   ],
+   "by_kc_type": {
+    "KCg-d": 0.83,
+    "KCg-s1": 0.83
+   }
+  },
+  "LoVCLo2": {
+   "superclass": "visual_centrifugal",
+   "cells": 2,
+   "efficacy": 1.38,
+   "max_edge": 0.275,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 1.38
+   }
+  },
+  "5thsLNv_LNd6": {
+   "superclass": "visual_projection",
+   "cells": 3,
+   "efficacy": 1.38,
+   "max_edge": 0.275,
+   "hops_from_photoreceptors": [
+    2
+   ],
+   "by_kc_type": {
+    "KCg-d": 1.1,
+    "KCg-s1": 0.28
+   }
+  },
+  "LC40": {
+   "superclass": "visual_projection",
+   "cells": 3,
+   "efficacy": 1.38,
+   "max_edge": 0.55,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 1.38
+   }
+  },
+  "MeVP10": {
+   "superclass": "visual_projection",
+   "cells": 3,
+   "efficacy": 1.38,
+   "max_edge": 0.55,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCab-p": 1.38
+   }
+  },
+  "LoVP88": {
+   "superclass": "visual_projection",
+   "cells": 1,
+   "efficacy": 1.1,
+   "max_edge": 1.1,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-m": 1.1
+   }
+  },
+  "LoVP43": {
+   "superclass": "visual_projection",
+   "cells": 2,
+   "efficacy": 1.1,
+   "max_edge": 0.275,
+   "hops_from_photoreceptors": [
+    2,
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 0.83,
+    "KCg-s1": 0.28
+   }
+  },
+  "LoVP9": {
+   "superclass": "visual_projection",
+   "cells": 2,
+   "efficacy": 1.1,
+   "max_edge": 0.55,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 0.55,
+    "KCg-m": 0.55
+   }
+  },
+  "LoVP14": {
+   "superclass": "visual_projection",
+   "cells": 1,
+   "efficacy": 0.83,
+   "max_edge": 0.825,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 0.83
+   }
+  },
+  "vCal3": {
+   "superclass": "visual_projection",
+   "cells": 1,
+   "efficacy": 0.83,
+   "max_edge": 0.55,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 0.83
+   }
+  },
+  "MeVP38": {
+   "superclass": "visual_projection",
+   "cells": 2,
+   "efficacy": 0.83,
+   "max_edge": 0.55,
+   "hops_from_photoreceptors": [
+    2,
+    3
+   ],
+   "by_kc_type": {
+    "KCab-p": 0.55,
+    "KCg-d": 0.28
+   }
+  },
+  "LoVP39": {
+   "superclass": "visual_projection",
+   "cells": 2,
+   "efficacy": 0.83,
+   "max_edge": 0.275,
+   "hops_from_photoreceptors": [
+    2,
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 0.83
+   }
+  },
+  "5-HTPMPV03": {
+   "superclass": "visual_centrifugal",
+   "cells": 1,
+   "efficacy": 0.55,
+   "max_edge": 0.275,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 0.28,
+    "KCg-s1": 0.28
+   }
+  },
+  "LoVP67": {
+   "superclass": "visual_projection",
+   "cells": 2,
+   "efficacy": 0.55,
+   "max_edge": 0.275,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-s3": 0.28,
+    "KCab-p": 0.28
+   }
+  },
+  "LoVP44": {
+   "superclass": "visual_projection",
+   "cells": 2,
+   "efficacy": 0.55,
+   "max_edge": 0.275,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 0.28,
+    "KCg": 0.28
+   }
+  },
+  "MeVP34": {
+   "superclass": "visual_projection",
+   "cells": 2,
+   "efficacy": 0.55,
+   "max_edge": 0.275,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCab-p": 0.55
+   }
+  },
+  "MeLo6": {
+   "superclass": "ol_intrinsic",
+   "cells": 2,
+   "efficacy": 0.55,
+   "max_edge": 0.275,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-s1": 0.55
+   }
+  },
+  "LC28": {
+   "superclass": "visual_projection",
+   "cells": 2,
+   "efficacy": 0.55,
+   "max_edge": 0.275,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-s1": 0.28,
+    "KCab-p": 0.28
+   }
+  },
+  "LoVP10": {
+   "superclass": "visual_projection",
+   "cells": 2,
+   "efficacy": 0.55,
+   "max_edge": 0.275,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 0.28,
+    "KCab-p": 0.28
+   }
+  },
+  "LoVP5": {
+   "superclass": "visual_projection",
+   "cells": 2,
+   "efficacy": 0.55,
+   "max_edge": 0.275,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCab-p": 0.55
+   }
+  },
+  "LoVC22": {
+   "superclass": "visual_centrifugal",
+   "cells": 1,
+   "efficacy": 0.28,
+   "max_edge": 0.275,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 0.28
+   }
+  },
+  "MeVC27": {
+   "superclass": "visual_centrifugal",
+   "cells": 1,
+   "efficacy": 0.28,
+   "max_edge": 0.275,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-s1": 0.28
+   }
+  },
+  "LoVP73": {
+   "superclass": "visual_projection",
+   "cells": 1,
+   "efficacy": 0.28,
+   "max_edge": 0.275,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 0.28
+   }
+  },
+  "MeVP42": {
+   "superclass": "visual_projection",
+   "cells": 1,
+   "efficacy": 0.28,
+   "max_edge": 0.275,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 0.28
+   }
+  },
+  "LT72": {
+   "superclass": "visual_projection",
+   "cells": 1,
+   "efficacy": 0.28,
+   "max_edge": 0.275,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 0.28
+   }
+  },
+  "MeVP40": {
+   "superclass": "visual_projection",
+   "cells": 1,
+   "efficacy": 0.28,
+   "max_edge": 0.275,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCab-p": 0.28
+   }
+  },
+  "LoVP34": {
+   "superclass": "visual_projection",
+   "cells": 1,
+   "efficacy": 0.28,
+   "max_edge": 0.275,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 0.28
+   }
+  },
+  "LoVP98": {
+   "superclass": "visual_projection",
+   "cells": 1,
+   "efficacy": 0.28,
+   "max_edge": 0.275,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCab-p": 0.28
+   }
+  },
+  "Lat1": {
+   "superclass": "visual_centrifugal",
+   "cells": 1,
+   "efficacy": 0.28,
+   "max_edge": 0.275,
+   "hops_from_photoreceptors": [
+    2
+   ],
+   "by_kc_type": {
+    "KCg-d": 0.28
+   }
+  },
+  "MeLo3b": {
+   "superclass": "ol_intrinsic",
+   "cells": 1,
+   "efficacy": 0.28,
+   "max_edge": 0.275,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-s1": 0.28
+   }
+  },
+  "LC44": {
+   "superclass": "visual_projection",
+   "cells": 1,
+   "efficacy": 0.28,
+   "max_edge": 0.275,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 0.28
+   }
+  },
+  "LC13": {
+   "superclass": "visual_projection",
+   "cells": 1,
+   "efficacy": 0.28,
+   "max_edge": 0.275,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-s1": 0.28
+   }
+  },
+  "LPT101": {
+   "superclass": "visual_projection",
+   "cells": 1,
+   "efficacy": 0.28,
+   "max_edge": 0.275,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 0.28
+   }
+  },
+  "MeVP11": {
+   "superclass": "visual_projection",
+   "cells": 1,
+   "efficacy": 0.28,
+   "max_edge": 0.275,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 0.28
+   }
+  },
+  "MeTu4a": {
+   "superclass": "visual_projection",
+   "cells": 1,
+   "efficacy": 0.28,
+   "max_edge": 0.275,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-s1": 0.28
+   }
+  },
+  "aMe8": {
+   "superclass": "visual_projection",
+   "cells": 1,
+   "efficacy": 0.28,
+   "max_edge": 0.275,
+   "hops_from_photoreceptors": [
+    2
+   ],
+   "by_kc_type": {
+    "KCg-d": 0.28
+   }
+  },
+  "LoVP106": {
+   "superclass": "visual_projection",
+   "cells": 1,
+   "efficacy": 0.28,
+   "max_edge": 0.275,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 0.28
+   }
+  },
+  "LoVP28": {
+   "superclass": "visual_projection",
+   "cells": 1,
+   "efficacy": 0.28,
+   "max_edge": 0.275,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": 0.28
+   }
+  },
+  "LoVP6": {
+   "superclass": "visual_projection",
+   "cells": 1,
+   "efficacy": 0.28,
+   "max_edge": 0.275,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCab-p": 0.28
+   }
+  },
+  "vCal2": {
+   "superclass": "visual_projection",
+   "cells": 1,
+   "efficacy": -0.28,
+   "max_edge": 0.0,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": -0.28
+   }
+  },
+  "Li39": {
+   "superclass": "ol_intrinsic",
+   "cells": 1,
+   "efficacy": -0.28,
+   "max_edge": 0.0,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": -0.28
+   }
+  },
+  "dCal1": {
+   "superclass": "ol_intrinsic",
+   "cells": 1,
+   "efficacy": -0.28,
+   "max_edge": 0.0,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": -0.28
+   }
+  },
+  "MeVC23": {
+   "superclass": "visual_centrifugal",
+   "cells": 1,
+   "efficacy": -0.28,
+   "max_edge": 0.0,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": -0.28
+   }
+  },
+  "MeVC22": {
+   "superclass": "visual_centrifugal",
+   "cells": 1,
+   "efficacy": -0.28,
+   "max_edge": 0.0,
+   "hops_from_photoreceptors": [
+    2
+   ],
+   "by_kc_type": {
+    "KCg-s1": -0.28
+   }
+  },
+  "MeVP63": {
+   "superclass": "visual_projection",
+   "cells": 1,
+   "efficacy": -0.28,
+   "max_edge": 0.0,
+   "hops_from_photoreceptors": [
+    2
+   ],
+   "by_kc_type": {
+    "KCg-d": -0.28
+   }
+  },
+  "LC33": {
+   "superclass": "visual_projection",
+   "cells": 1,
+   "efficacy": -0.28,
+   "max_edge": 0.0,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-s2": -0.28
+   }
+  },
+  "LT46": {
+   "superclass": "visual_centrifugal",
+   "cells": 1,
+   "efficacy": -0.55,
+   "max_edge": 0.0,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCab-p": -0.28,
+    "KCg-d": -0.28
+   }
+  },
+  "aMe17b": {
+   "superclass": "visual_centrifugal",
+   "cells": 2,
+   "efficacy": -0.55,
+   "max_edge": 0.0,
+   "hops_from_photoreceptors": [
+    2
+   ],
+   "by_kc_type": {
+    "KCg-d": -0.55
+   }
+  },
+  "MeVPMe11": {
+   "superclass": "visual_projection",
+   "cells": 1,
+   "efficacy": -0.83,
+   "max_edge": 0.0,
+   "hops_from_photoreceptors": [
+    2
+   ],
+   "by_kc_type": {
+    "KCg-s1": -0.28,
+    "KCg-d": -0.55
+   }
+  },
+  "MeVC20": {
+   "superclass": "visual_centrifugal",
+   "cells": 2,
+   "efficacy": -0.83,
+   "max_edge": 0.0,
+   "hops_from_photoreceptors": [
+    2
+   ],
+   "by_kc_type": {
+    "KCg-d": -0.83
+   }
+  },
+  "LoVP64": {
+   "superclass": "visual_projection",
+   "cells": 1,
+   "efficacy": -0.83,
+   "max_edge": 0.0,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-s2": -0.28,
+    "KCab-p": -0.55
+   }
+  },
+  "aMe3": {
+   "superclass": "visual_projection",
+   "cells": 1,
+   "efficacy": -0.83,
+   "max_edge": 0.0,
+   "hops_from_photoreceptors": [
+    2
+   ],
+   "by_kc_type": {
+    "KCg-d": -0.83
+   }
+  },
+  "LoVP3": {
+   "superclass": "visual_projection",
+   "cells": 2,
+   "efficacy": -0.83,
+   "max_edge": 0.0,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": -0.83
+   }
+  },
+  "MeVC24": {
+   "superclass": "visual_centrifugal",
+   "cells": 1,
+   "efficacy": -0.83,
+   "max_edge": 0.0,
+   "hops_from_photoreceptors": [
+    2
+   ],
+   "by_kc_type": {
+    "KCg-d": -0.83
+   }
+  },
+  "LoVC4": {
+   "superclass": "visual_centrifugal",
+   "cells": 1,
+   "efficacy": -1.1,
+   "max_edge": 0.0,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": -1.1
+   }
+  },
+  "LPT51": {
+   "superclass": "visual_projection",
+   "cells": 2,
+   "efficacy": -1.1,
+   "max_edge": 0.0,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-s1": -1.1
+   }
+  },
+  "LoVP2": {
+   "superclass": "visual_projection",
+   "cells": 3,
+   "efficacy": -1.1,
+   "max_edge": 0.0,
+   "hops_from_photoreceptors": [
+    3,
+    4
+   ],
+   "by_kc_type": {
+    "KCg-d": -1.1
+   }
+  },
+  "LC30": {
+   "superclass": "visual_projection",
+   "cells": 3,
+   "efficacy": -1.1,
+   "max_edge": 0.0,
+   "hops_from_photoreceptors": [
+    3,
+    4
+   ],
+   "by_kc_type": {
+    "KCg-d": -1.1
+   }
+  },
+  "LoVP1": {
+   "superclass": "visual_projection",
+   "cells": 2,
+   "efficacy": -1.1,
+   "max_edge": 0.0,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": -1.1
+   }
+  },
+  "MeVP49": {
+   "superclass": "visual_projection",
+   "cells": 1,
+   "efficacy": -1.38,
+   "max_edge": 0.0,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": -0.28,
+    "KCg-s4": -0.55,
+    "KCg-s1": -0.55
+   }
+  },
+  "LPT53": {
+   "superclass": "visual_centrifugal",
+   "cells": 2,
+   "efficacy": -1.38,
+   "max_edge": 0.0,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-s1": -1.38
+   }
+  },
+  "LoVP46": {
+   "superclass": "visual_projection",
+   "cells": 1,
+   "efficacy": -1.65,
+   "max_edge": 0.0,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-s1": -0.28,
+    "KCg-d": -1.38
+   }
+  },
+  "MeVP46": {
+   "superclass": "visual_projection",
+   "cells": 3,
+   "efficacy": -1.65,
+   "max_edge": 0.0,
+   "hops_from_photoreceptors": [
+    2,
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": -1.65
+   }
+  },
+  "MeVP35": {
+   "superclass": "visual_projection",
+   "cells": 1,
+   "efficacy": -1.65,
+   "max_edge": 0.0,
+   "hops_from_photoreceptors": [
+    2
+   ],
+   "by_kc_type": {
+    "KCab-p": -1.65
+   }
+  },
+  "aMe30": {
+   "superclass": "visual_centrifugal",
+   "cells": 3,
+   "efficacy": -1.93,
+   "max_edge": 0.0,
+   "hops_from_photoreceptors": [
+    2
+   ],
+   "by_kc_type": {
+    "KCg-s1": -1.93
+   }
+  },
+  "MeVP16": {
+   "superclass": "visual_projection",
+   "cells": 3,
+   "efficacy": -1.93,
+   "max_edge": 0.0,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-s1": -0.28,
+    "KCg-d": -1.65
+   }
+  },
+  "MeVP22": {
+   "superclass": "visual_projection",
+   "cells": 3,
+   "efficacy": -1.93,
+   "max_edge": 0.0,
+   "hops_from_photoreceptors": [
+    2,
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": -1.93
+   }
+  },
+  "LoVP96": {
+   "superclass": "visual_centrifugal",
+   "cells": 2,
+   "efficacy": -5.5,
+   "max_edge": 0.0,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-d": -1.38,
+    "KCg-s1": -4.13
+   }
+  },
+  "CT1": {
+   "superclass": "ol_intrinsic",
+   "cells": 1,
+   "efficacy": -7.15,
+   "max_edge": 0.0,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-m": -7.15
+   }
+  },
+  "MeVP20": {
+   "superclass": "visual_projection",
+   "cells": 4,
+   "efficacy": -14.3,
+   "max_edge": 0.0,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-m": -0.55,
+    "KCg-s1": -1.65,
+    "KCg-d": -12.1
+   }
+  },
+  "MeVPMe3": {
+   "superclass": "visual_projection",
+   "cells": 2,
+   "efficacy": -24.48,
+   "max_edge": 0.0,
+   "hops_from_photoreceptors": [
+    2
+   ],
+   "by_kc_type": {
+    "KCg-m": -0.55,
+    "KCg-s1": -3.3,
+    "KCg-d": -20.63
+   }
+  },
+  "MeVPMe4": {
+   "superclass": "visual_projection",
+   "cells": 3,
+   "efficacy": -27.23,
+   "max_edge": 0.0,
+   "hops_from_photoreceptors": [
+    2
+   ],
+   "by_kc_type": {
+    "KCg-s1": -5.78,
+    "KCg-d": -21.45
+   }
+  },
+  "LT43": {
+   "superclass": "visual_projection",
+   "cells": 4,
+   "efficacy": -45.1,
+   "max_edge": 0.0,
+   "hops_from_photoreceptors": [
+    3
+   ],
+   "by_kc_type": {
+    "KCg-m": -0.55,
+    "KCg-s1": -1.38,
+    "KCg-d": -43.18
+   }
+  },
+  "LoVP38": {
+   "superclass": "visual_projection",
+   "cells": 4,
+   "efficacy": -57.75,
+   "max_edge": 0.0,
+   "hops_from_photoreceptors": [
+    2,
+    3
+   ],
+   "by_kc_type": {
+    "KCg-m": -0.28,
+    "KCg": -0.55,
+    "KCg-s3": -0.55,
+    "KCg-s1": -8.25,
+    "KCg-d": -48.13
+   }
+  }
+ },
+ "psp_area_mV_ms_per_unit_efficacy": 4.999958333697872,
+ "presynaptic_rate_hz_for_mean_threshold": {
+  "KCg-d": {
+   "visual": {
+    "q50": 149.73386293772356,
+    "max": 42.42459507823435
+   },
+   "ALPN": {
+    "q50": null,
+    "max": 46.28137595122174
+   }
+  },
+  "KCab-p": {
+   "visual": {
+    "q50": 509.0951515133881,
+    "max": 101.81902500619456
+   },
+   "ALPN": {
+    "q50": null,
+    "max": 59.89354601507374
+   }
+  },
+  "KCg-m": {
+   "visual": {
+    "q50": null,
+    "max": 60.60656348264081
+   },
+   "ALPN": {
+    "q50": 37.99217366401886,
+    "max": 20.122337559722453
+   }
+  },
+  "KCab-s": {
+   "visual": {
+    "q50": null,
+    "max": 509.0951515133881
+   },
+   "ALPN": {
+    "q50": 51.42375105691304,
+    "max": 31.62081617882286
+   }
+  }
+ }
+}

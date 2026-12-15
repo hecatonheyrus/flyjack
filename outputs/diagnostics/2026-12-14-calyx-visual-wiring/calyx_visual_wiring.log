@@ -1,0 +1,49 @@
+PSP per unit efficacy 0.1575 mV; one-volley efficacy to threshold 44.4
+KC hops {'2': 96, '3': 1994, '4': 1960, '5': 14}
+KC input totals {'ALPN': (107338, 167), 'visual': (2937, 208), 'KC': (317307, 0), 'DAN': (61910, 0), 'DPM': (9019, 0), 'APL': (0, 53955), 'other': (6453, 13319)}
+
+type cells | median exc per cell: ALPN visual KC DAN DPM | median inh APL | cells w/ visual | visual volley>=thr | ALPN volley>=thr
+KCg-m 1342 36.9 0.0 89.7 18.2 2.5 | vis q90 0.0 max 23.1 | 17 0 321
+KCab-s 657 27.2 0.0 69.9 10.2 1.9 | vis q90 0.0 max 2.8 | 1 0 0
+KCab-m 536 25.9 0.0 63.0 7.8 1.7 | vis q90 0.0 max 0.0 | 0 0 1
+KCab-c 488 21.6 0.0 56.4 5.5 1.1 | vis q90 0.0 max 0.0 | 0 0 6
+KCa'b'-ap2 291 22.0 0.0 85.0 21.2 2.5 | vis q90 0.0 max 0.0 | 0 0 0
+KCg-d 206 0.0 9.4 86.6 18.6 2.5 | vis q90 18.2 max 33.0 | 204 0 0
+KCa'b'-m 205 22.0 0.0 82.5 22.6 2.8 | vis q90 0.0 max 0.0 | 0 0 1
+KCa'b'-ap1 199 20.1 0.0 80.6 24.2 1.9 | vis q90 0.0 max 1.4 | 1 0 0
+KCab-p 129 0.0 2.8 82.2 26.7 3.3 | vis q90 9.2 max 13.8 | 108 0 0
+KC 2 33.3 0.0 3.4 0.1 0.0 | vis q90 0.0 max 0.0 | 0 0 0
+KCg-s1 2 1.5 108.4 282.3 61.7 31.9 | vis q90 111.0 max 111.7 | 2 2 0
+KCg-s2 2 26.8 2.1 240.2 45.7 5.2 | vis q90 3.7 max 4.1 | 1 0 0
+KCg-s3 2 35.6 2.5 106.6 38.6 4.4 | vis q90 4.5 max 5.0 | 1 0 0
+KCg-s4 2 28.1 0.0 82.4 24.1 2.5 | vis q90 0.0 max 0.0 | 0 0 0
+KCg 1 5.0 16.2 158.7 34.4 5.0 | vis q90 16.2 max 16.2 | 1 0 0
+
+visual types onto KCs (top 20)
+  aMe12 visual_projection 6 490.88 max edge 17.05 hops [1] {'KCg-d': 367.4, 'KCg-s1': 89.93, 'KCg-m': 18.98}
+  aMe26 visual_projection 6 309.93 max edge 6.6 hops [2] {'KCab-p': 287.1, 'KCg-s1': 14.85, 'KCg-d': 6.33}
+  MeVP41 visual_projection 2 278.58 max edge 13.75 hops [2, 3] {'KCg-d': 268.68, 'KCab-p': 3.85, 'KCg-s1': 3.58}
+  LoVP42 visual_projection 2 253.83 max edge 13.75 hops [3] {'KCg-d': 237.6, 'KCg-m': 15.95, 'KCg-s1': 0.28}
+  MeVP36 visual_projection 2 181.23 max edge 11.275 hops [3] {'KCg-d': 179.3, 'KCg-m': 1.93}
+  aMe20 visual_projection 2 142.45 max edge 13.475 hops [2, 3] {'KCg-d': 138.6, 'KCab-p': 3.3, 'KCg-m': 0.55}
+  LoVP71 visual_projection 4 116.6 max edge 8.525 hops [3] {'KCg-d': 107.53, 'KCg-m': 9.08}
+  LoVP107 visual_projection 2 95.15 max edge 10.725 hops [3] {'KCg-d': 81.13, 'KCg-m': 14.03}
+  MeVP25 visual_projection 2 93.78 max edge 9.35 hops [2] {'KCg-d': 86.9, 'KCg-m': 6.6, 'KCg-s1': 0.28}
+  MeVP43 visual_projection 2 92.95 max edge 10.45 hops [2, 3] {'KCg-d': 84.15, 'KCg-s1': 8.25, 'KCg': 0.55}
+  LoVP100 visual_projection 2 77.55 max edge 11.0 hops [2] {'KCg-d': 70.4, 'KCg-m': 3.03, 'KCab-s': 2.75}
+  MeVP45 visual_projection 2 72.88 max edge 3.025 hops [3] {'KCab-p': 72.05, 'KCg-s2': 0.55, 'KCg-s1': 0.28}
+  LoVP65 visual_projection 2 68.75 max edge 11.275 hops [2, 3] {'KCab-p': 68.75}
+  LoVP70 visual_projection 2 66.28 max edge 9.075 hops [3] {'KCg-d': 64.35, 'KCg-m': 1.65, 'KCg-s3': 0.28}
+  MeVPLo2 visual_projection 14 65.18 max edge 7.425 hops [2, 3] {'KCg-s1': 58.85, 'KCg-d': 4.68, 'KCg': 1.65}
+  MeVP50 visual_projection 2 61.05 max edge 7.425 hops [2, 3] {'KCg-d': 53.63, 'KCg-m': 7.43}
+  LoVCLo3 visual_centrifugal 2 54.73 max edge 1.65 hops [2] {'KCg-d': 47.03, 'KCg-s1': 4.95, 'KCg-m': 2.48}
+  MeVP30 visual_projection 2 47.85 max edge 10.725 hops [2] {'KCg-d': 31.08, 'KCg-m': 16.78}
+  LoVP66 visual_projection 2 36.03 max edge 9.9 hops [2, 3] {'KCg-d': 35.48, 'KCab-p': 0.55}
+  MeVP52 visual_projection 2 31.63 max edge 4.675 hops [3] {'KCg-d': 31.63}
+
+kernel area 5.000 mV*ms per unit efficacy per spike
+presynaptic rate (Hz, all inputs of the group) for mean depolarization to reach threshold, median / max cell
+  KCg-d {'visual': {'q50': 150, 'max': 42}, 'ALPN': {'q50': None, 'max': 46}}
+  KCab-p {'visual': {'q50': 509, 'max': 102}, 'ALPN': {'q50': None, 'max': 60}}
+  KCg-m {'visual': {'q50': None, 'max': 61}, 'ALPN': {'q50': 38, 'max': 20}}
+  KCab-s {'visual': {'q50': None, 'max': 509}, 'ALPN': {'q50': 51, 'max': 32}}
