@@ -1,0 +1,6 @@
+cut edges 4334
+control right_blue burst 2815 wall 41 {'Dm8a|L': 567, 'Dm8a|R': 655, 'Dm8b|L': 208, 'Dm8b|R': 182, 'Cm11a|L': 66, 'Cm11a|R': 30, 'Cm11b|L': 285, 'Cm11b|R': 265, 'Cm11c|L': 64, 'Cm11c|R': 94, 'Cm11d|L': 108, 'Cm11d|R': 128, 'Mi18|L': 82, 'Mi18|R': 81, 'MeVPMe13|L': 59, 'MeVPMe13|R': 59, 'L1|L': 44979, 'L1|R': 24305, 'Tm1|L': 38, 'Tm1|R': 343, 'aMe12|L': 21, 'aMe12|R': 257, 'Dm9|L': 1095, 'Dm9|R': 263}
+control blue burst 4809 wall 46 {'Dm8a|L': 969, 'Dm8a|R': 1101, 'Dm8b|L': 361, 'Dm8b|R': 299, 'Cm11a|L': 110, 'Cm11a|R': 51, 'Cm11b|L': 463, 'Cm11b|R': 435, 'Cm11c|L': 127, 'Cm11c|R': 158, 'Cm11d|L': 185, 'Cm11d|R': 203, 'Mi18|L': 148, 'Mi18|R': 199, 'MeVPMe13|L': 92, 'MeVPMe13|R': 93, 'L1|L': 31902, 'L1|R': 22239, 'Tm1|L': 71, 'Tm1|R': 393, 'aMe12|L': 470, 'aMe12|R': 258, 'Dm9|L': 69, 'Dm9|R': 277}
+cut right_blue burst 239 wall 40 {'Mi18|L': 126, 'Mi18|R': 113, 'MeVPMe13|R': 7, 'L1|L': 44997, 'L1|R': 24305, 'Tm1|L': 38, 'Tm1|R': 349, 'aMe12|R': 254, 'Dm9|L': 1122, 'Dm9|R': 271}
+cut blue burst 392 wall 42 {'Mi18|L': 177, 'Mi18|R': 215, 'MeVPMe13|R': 8, 'L1|L': 31902, 'L1|R': 22268, 'Tm1|L': 68, 'Tm1|R': 414, 'aMe12|L': 401, 'aMe12|R': 249, 'Dm9|L': 70, 'Dm9|R': 274}
+VERDICT {'drop_fraction': {'right_blue': 0.9150976909413855, 'blue': 0.9184861717612809}, 'mevpme13_driven': True}

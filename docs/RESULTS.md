@@ -2,6 +2,62 @@
 
 Newest first. Every run is kept, including failures.
 
+## 2026-12-15 — MeVPMe13 output cut (diagnostic only, no model change)
+
+Step 2 of the plan below. Base and protocol as `left_right.py`: doomfly bc0084f, v6 calibrated, APL ×1,
+cholinergic ALLN → ALLN cut in memory, 2 s dark + 1 s cue, weights frozen. Cues: right_blue and blue. The
+cut sets all 4,334 output edges of the 2 MeVPMe13 cells to 0, in memory. Files are in
+`outputs/diagnostics/2026-12-15-mevpme13-cut/`: `mevpme13_cut.py` (criterion in its docstring),
+`mevpme13_cut.jsonl` and `mevpme13_cut.log`.
+
+Criterion, fixed before the data: the burst counts as MeVPMe13-driven if cue-second spikes of Dm8a, Dm8b,
+Cm11a–d and Mi18, summed over both sides, fall by at least 90% for both cues.
+
+| Cells (L / R), cue second | Control right_blue | Cut right_blue | Control blue | Cut blue |
+|---|---|---|---|---|
+| Burst total (both sides) | 2,815 | 239 (−92%) | 4,809 | 392 (−92%) |
+| Dm8a | 567 / 655 | 0 / 0 | 969 / 1,101 | 0 / 0 |
+| Dm8b | 208 / 182 | 0 / 0 | 361 / 299 | 0 / 0 |
+| Cm11b | 285 / 265 | 0 / 0 | 463 / 435 | 0 / 0 |
+| Mi18 | 82 / 81 | 126 / 113 | 148 / 199 | 177 / 215 |
+| MeVPMe13 | 59 / 59 | 0 / 7 | 92 / 93 | 0 / 8 |
+| L1, Tm1, aMe12, Dm9 | — | unchanged (within 2–15%) | — | unchanged |
+
+### Verdict
+
+**The criterion is met: the burst is MeVPMe13-driven** (91.5% and 91.8% drop). With the cut, Dm8a, Dm8b and
+all Cm11 types fall to 0 on both sides. The control reproduces the `left_right.py` runs exactly.
+
+- **Initiation is on the right.** With its output cut, the right MeVPMe13 still fires 7–8 spikes and the left
+  one fires none, for both cues, including blue, which lights both eyes. The left cell is recruited only through
+  the right one. That fits the weaker left eye in the graph (half the left R1–R6). This part of the inference
+  is supported but still not tested directly.
+- **Mi18 isn't part of it.** It keeps firing on both sides with the cut (slightly more), so its bilateral
+  response has another source, not traced.
+- Upstream activity (lamina, Tm1, aMe12, Dm9) is unchanged, so the cut removes the burst without changing
+  the feed-forward input.
+
+### Interpretation
+
+- What the cues evoked beyond the lamina (outside aMe12 and a little Tm1) was a single bilateral recruitment
+  through 2 cells. It carries no columnar or left/right information. So the model has no visual cue code in
+  the medulla, not just in the calyx.
+- That doesn't change the plan: the optic-lobe question (ON/OFF light responses in Mi1, Tm3, Tm1, Tm2) is the
+  next decision. The MeVPMe13 loop is another case of a self-starting loop from a silent pool, like the
+  antennal lobe; a model with active medulla baselines may behave differently there too.
+- One host, one seed, two cues.
+
+### Next time: continue from here
+
+Nothing is running and no brain is loaded.
+
+1. **Read Behnia et al. 2014 and Strother et al. 2017 in full** (needs a page fetch; see `docs/PHYSIOLOGY.md`).
+   Then decide the medulla model change and draft it on a new doomfly branch off `main`, v6 untouched, tested
+   against the ON/OFF benchmark first.
+2. **Still open:** full texts on excitatory antennal-lobe local neurons; dopamine, DPM and KC → KC edges onto
+   KCs as fast excitation; the source of the Mi18 bilateral response; the 1.3× precursor state; the
+   cross-platform rerun.
+
 ## 2026-12-15 — Medulla physiology, and why left_blue fails past the lamina (diagnostic only, no model change)
 
 Steps 1 and 2 of the plan below. Base and protocol as the optic-lobe trace: doomfly bc0084f, v6 calibrated,
