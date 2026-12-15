@@ -61,7 +61,41 @@ every cue. What do the real cells do, and are they graded or spiking?
 - **Graded vs spiking is not confirmed** by these abstracts. A general review says many fly neurons use graded
   potentials. Behnia et al.'s traces would settle it for these four types.
 
+### Behnia et al. 2014, full text (read 2026-12-15, main text and Methods; Extended Data legends only partly)
+
+Whole-cell current clamp in awake, immobilized flies. Light steps of 1 s from dark (Fig. 2), and 5 s steps
+on an intermediate grey background (mean radiance about 250 cd/m²).
+
+| Cell | Light onset | Light offset | Offset/onset ratio (Ext. Data Fig. 1C) |
+|---|---|---|---|
+| Mi1 | strong transient depolarization | hyperpolarizes below pre-stimulus level | 11% (SEM 3.5) |
+| Tm3 | strong transient depolarization | hyperpolarizes below pre-stimulus level | 36.6% (SEM 7.1) |
+| Tm1 | hyperpolarizes | depolarizes strongly | 26.1% (SEM 3.8) |
+| Tm2 | hyperpolarizes | depolarizes strongly | 17.7% (SEM 2.3) |
+
+- Quote (Fig. 2A): "Both Mi1 and Tm3 responded with a strong, transient depolarization at the onset of a 1 s
+  light step, and then transiently hyperpolarized to below pre-stimulus levels at light offset."
+- Quote (Fig. 2B): "Tm1 and Tm2 hyperpolarized at light onset, and depolarized strongly at light offset."
+- On grey: "All four neurons displayed a sustained response for both brightness increments and decrements."
+- **Spikes vs graded: not stated.** The text describes membrane potential, depolarization and voltage only.
+- **Resting potential: not reported.** Cells were held near −60 mV with a small current; light responses
+  were unchanged "while the potential was in the range of −50mV to −60mV, spanning the likely range of
+  physiological resting potentials." The model's rest (−52 mV) is inside that range; its threshold (−45 mV)
+  has no counterpart in the paper.
+- A tonic-responding class (65% of Mi1, 18% of Tm3) was judged non-physiological and excluded.
+- Not direction selective: "the amplitude of these responses was independent of the direction of motion."
+
+**What it settles for the model:** every one of the four cells responds with **both signs**: a
+depolarization to its preferred contrast and a hyperpolarization below baseline to the other. In a spiking
+unit at silent rest, the hyperpolarizing half can't be expressed, and disinhibition (L1 → Mi1/Tm3) can't
+produce the ON depolarization at all. A model that passes the benchmark needs these cells to sit where both
+directions change output. That means either graded (non-spiking) output, or a tonic baseline rate
+around which spikes go up and down. The paper doesn't choose between them.
+
+Strother et al. 2017: full text not reachable (PubMed cookie wall, cell.com 403; no PMC copy found). Its
+abstract-level content stays as in the table above.
+
 ### Still to read
 
-1. Behnia et al. 2014 full text: resting potentials, spikes or none, response amplitudes.
-2. Strother et al. 2017 full text: Mi4 and Mi9 baseline activity.
+1. Strother et al. 2017 full text, if a copy can be found: Mi4 and Mi9 response signs and baseline.
+2. A source on spiking in medulla columnar neurons, to choose graded or tonic spiking.

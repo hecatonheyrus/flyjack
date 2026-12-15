@@ -2,6 +2,42 @@
 
 Newest first. Every run is kept, including failures.
 
+## 2026-12-15 — Medulla physiology from the full text of Behnia et al. 2014 (reading only)
+
+Step 1 of the plan below. Behnia et al. 2014 was read in full (main text and Methods). Strother et al. 2017
+couldn't be reached (PubMed cookie wall, cell.com 403, no PMC copy found). The details and quotes are in
+`docs/PHYSIOLOGY.md`.
+
+### Verdict
+
+**The paper gives a concrete benchmark but doesn't decide between graded and spiking.** In vivo current
+clamp: Mi1 and Tm3 depolarize at light onset and hyperpolarize below baseline at offset; Tm1 and Tm2 do the
+reverse. The responses are sustained on a grey background. Spiking isn't mentioned, and no resting
+potential is reported (held at −50 to −60 mV, "the likely range of physiological resting potentials").
+
+### Interpretation
+
+- Every one of the four cells changes in both directions around its baseline. A spiking cell at silent rest,
+  as in the model, can only show the upward half, and can't turn the release of L1 inhibition into an ON
+  response. So the model change must give Mi1, Tm3, Tm1 and Tm2 (and plausibly Mi4, Mi9, Tm9) a working point
+  from which both directions change output.
+- Two ways satisfy that: graded output (rate as a smooth function of voltage, no threshold), or a tonic
+  baseline rate set by a constant current. Neither source picks one. The tonic-baseline option fits the
+  existing engine (doomfly already uses tonic current for the MB and DANs in v6); graded output needs new
+  engine code.
+- The benchmark to pass before any gate: for a 1 s full-field light step from dark, Mi1 and Tm3 rise above
+  and then fall below baseline; Tm1 and Tm2 fall then rise. The same with signs reversed for a dark step on grey.
+
+### Next time: continue from here
+
+Nothing is running and no brain is loaded.
+
+1. **Decide the medulla model form** (tonic baseline vs graded). Then draft it as a doomfly version on a new
+   branch off `main`, v6 untouched, and test it against the benchmark above before any gate.
+2. **Still open:** Strother et al. 2017 full text; full texts on excitatory antennal-lobe local neurons;
+   dopamine, DPM and KC → KC edges onto KCs as fast excitation; the source of the Mi18 bilateral response;
+   the 1.3× precursor state; the cross-platform rerun.
+
 ## 2026-12-15 — MeVPMe13 output cut (diagnostic only, no model change)
 
 Step 2 of the plan below. Base and protocol as `left_right.py`: doomfly bc0084f, v6 calibrated, APL ×1,
