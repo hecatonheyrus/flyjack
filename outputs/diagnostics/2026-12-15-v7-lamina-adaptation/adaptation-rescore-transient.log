@@ -1,0 +1,33 @@
+current 0.0 jump 0.0 tau 100.0 pass False pass_transient False {'Mi1': False, 'Tm3': False, 'Tm1': False, 'Tm2': False}
+  Mi1  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0}
+  Tm3  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0}
+current 12.0 jump 0.0 tau 100.0 pass False pass_transient False {'Mi1': False, 'Tm3': False, 'Tm1': False, 'Tm2': False}
+  Mi1  {'baseline': 2.8, 'onset': 8.0, 'offset': 4.9, 'light_sustained': 8.4, 'late_dark': 2.9}
+  Tm3  {'baseline': 10.7, 'onset': 23.1, 'offset': 14.3, 'light_sustained': 23.5, 'late_dark': 11.0}
+current 12.0 jump 0.25 tau 50.0 pass False pass_transient False {'Mi1': False, 'Tm3': False, 'Tm1': False, 'Tm2': True}
+  Mi1  {'baseline': 2.3, 'onset': 7.3, 'offset': 5.7, 'light_sustained': 8.5, 'late_dark': 3.7}
+  Tm3  {'baseline': 9.8, 'onset': 22.0, 'offset': 16.0, 'light_sustained': 24.2, 'late_dark': 12.8}
+current 12.0 jump 0.5 tau 50.0 pass False pass_transient False {'Mi1': False, 'Tm3': False, 'Tm1': False, 'Tm2': False}
+  Mi1  {'baseline': 4.5, 'onset': 8.5, 'offset': 5.6, 'light_sustained': 9.1, 'late_dark': 4.4}
+  Tm3  {'baseline': 14.7, 'onset': 24.6, 'offset': 16.6, 'light_sustained': 25.5, 'late_dark': 14.5}
+current 12.0 jump 1.0 tau 50.0 pass False pass_transient False {'Mi1': False, 'Tm3': False, 'Tm1': False, 'Tm2': False}
+  Mi1  {'baseline': 6.1, 'onset': 9.2, 'offset': 7.4, 'light_sustained': 9.4, 'late_dark': 6.1}
+  Tm3  {'baseline': 18.2, 'onset': 26.8, 'offset': 20.0, 'light_sustained': 26.5, 'late_dark': 17.6}
+current 12.0 jump 0.25 tau 100.0 pass False pass_transient False {'Mi1': False, 'Tm3': False, 'Tm1': False, 'Tm2': False}
+  Mi1  {'baseline': 4.7, 'onset': 8.8, 'offset': 5.8, 'light_sustained': 9.0, 'late_dark': 4.7}
+  Tm3  {'baseline': 14.7, 'onset': 25.4, 'offset': 16.9, 'light_sustained': 25.3, 'late_dark': 14.9}
+current 12.0 jump 0.5 tau 100.0 pass False pass_transient False {'Mi1': False, 'Tm3': False, 'Tm1': False, 'Tm2': True}
+  Mi1  {'baseline': 4.2, 'onset': 7.2, 'offset': 6.4, 'light_sustained': 7.8, 'late_dark': 6.3}
+  Tm3  {'baseline': 13.9, 'onset': 22.7, 'offset': 18.3, 'light_sustained': 23.0, 'late_dark': 18.2}
+current 12.0 jump 1.0 tau 100.0 pass False pass_transient False {'Mi1': False, 'Tm3': False, 'Tm1': False, 'Tm2': False}
+  Mi1  {'baseline': 9.7, 'onset': 10.7, 'offset': 9.3, 'light_sustained': 10.6, 'late_dark': 9.2}
+  Tm3  {'baseline': 24.9, 'onset': 30.7, 'offset': 23.6, 'light_sustained': 29.8, 'late_dark': 23.5}
+current 12.0 jump 0.25 tau 200.0 pass False pass_transient False {'Mi1': False, 'Tm3': False, 'Tm1': False, 'Tm2': False}
+  Mi1  {'baseline': 6.3, 'onset': 9.6, 'offset': 6.8, 'light_sustained': 9.6, 'late_dark': 6.4}
+  Tm3  {'baseline': 18.0, 'onset': 27.3, 'offset': 18.4, 'light_sustained': 26.9, 'late_dark': 18.0}
+current 12.0 jump 0.5 tau 200.0 pass False pass_transient False {'Mi1': False, 'Tm3': True, 'Tm1': False, 'Tm2': False}
+  Mi1  {'baseline': 10.0, 'onset': 10.9, 'offset': 8.7, 'light_sustained': 10.9, 'late_dark': 10.0}
+  Tm3  {'baseline': 25.1, 'onset': 30.8, 'offset': 22.2, 'light_sustained': 30.1, 'late_dark': 25.0}
+current 12.0 jump 1.0 tau 200.0 pass True pass_transient False {'Mi1': False, 'Tm3': False, 'Tm1': True, 'Tm2': True}
+  Mi1  {'baseline': 8.8, 'onset': 9.4, 'offset': 7.4, 'light_sustained': 9.4, 'late_dark': 9.7}
+  Tm3  {'baseline': 23.4, 'onset': 29.1, 'offset': 21.0, 'light_sustained': 29.1, 'late_dark': 25.2}

@@ -2,6 +2,59 @@
 
 Newest first. Every run is kept, including failures.
 
+## 2026-12-16 — Transience added to the light-step criterion: no lamina-adaptation grid point passes (rescore, no new runs)
+
+doomfly `v7-medulla-baseline` commit 5214416 (`doom_learning_v7/benchmark.py`, docstring and `score()`).
+Output: `outputs/diagnostics/2026-12-15-v7-lamina-adaptation/adaptation-rescore-transient.log`.
+
+### The criterion
+
+On top of the original sign criterion, with a new window late_dark = 3.2–4.0 s:
+
+- **Mi1 and Tm3:** onset rate (2.0–2.2 s) > sustained light rate (2.2–3.0 s), **and** offset rate
+  (3.0–3.2 s) < late_dark rate.
+- **Tm1 and Tm2:** no added condition.
+
+Source: Behnia et al. 2014, Fig. 2A: "Both Mi1 and Tm3 responded with a strong, transient depolarization at
+the onset of a 1 s light step, and then transiently hyperpolarized to below pre-stimulus levels at light
+offset." For Tm1/Tm2, the text gives only the sign ("hyperpolarized at light onset, and depolarized strongly
+at light offset"), so no time-course condition is imposed on them. The figure traces haven't been read. No
+minimum effect size: the paper reports voltage, so there is no source for a rate margin.
+
+**When it was added:** after the 9-point grid had been seen, and with the prediction that every point would
+fail. It is strictly stricter than the original, so it can only remove passes. It is reported beside the
+original criterion, not in place of it. Unit test: `test_transience_criterion_is_stricter_and_only_on_mi1_tm3`
+(all 9 v6/v7 tests pass).
+
+### Result
+
+All 11 stored runs were rescored from their `per_100ms` counts. The rescore reproduces every stored original
+verdict; the script asserts this.
+
+- **No point passes the transience criterion.** By the preregistered existence rule, spike-triggered
+  adaptation on L1–L3 at these parameters **can't produce** a Behnia-like light-step response in this model.
+- **The former corner pass (jump 1.0, tau 200) fails on the onset only.** Onset equals sustained for both Mi1
+  (9.4 vs 9.4 Hz) and Tm3 (29.1 vs 29.1). Its offset dip *is* transient: Mi1 7.4 vs 9.7 late dark, Tm3
+  21.0 vs 25.2. Adaptation in the lamina makes an offset transient downstream but no onset transient.
+- Only one type passes at any other point: Tm3 at jump 0.5, tau 200, with onset 30.8 vs sustained 30.1 (0.7 Hz).
+- Without adaptation (current 12, jump 0), onset is *below* sustained for both cells (Mi1 8.0 vs 8.4). The
+  ON response rises slowly instead of peaking.
+
+### Next time: continue from here
+
+Nothing is running and no brain is loaded.
+
+1. **Don't extend the grid** past jump 1.0 / tau 200. The onset has stayed flat across all 9 points, so more
+   of the same mechanism is unlikely to help (inference). No source pins the parameters anyway.
+2. **Look for an onset transient elsewhere.** Candidates: photoreceptor-level adaptation (the input itself
+   peaks and decays), or short-term synaptic depression on lamina → medulla edges. Each needs a source for
+   its time course before it's built. Laughlin & Hardie 1978 (not read) is the first to get.
+3. **Read the Behnia Fig. 2 traces** if a copy of the figure can be got. They would show whether Tm1/Tm2 are
+   transient too, and roughly how big the onset peak is relative to the plateau.
+4. **Still open:** T4/T5, Mi4, Mi9 and Tm9 silent; full texts on excitatory antennal-lobe local neurons and
+   Strother et al. 2017; dopamine, DPM and KC → KC edges onto KCs; the Mi18 bilateral response; the 1.3×
+   precursor state; the cross-platform rerun.
+
 ## 2026-12-15/16 — v7 lamina adaptation: 1 of 9 grid points passes, at the grid corner (model change, existence test only, not adopted)
 
 Option (a) from the entry below: add adaptation to the visual path so a light step can produce a rebound.
@@ -61,9 +114,7 @@ Sources: `docs/PHYSIOLOGY.md`, "Lamina monopolar cells".
   perturbations. This pass alone shows nothing about robustness.
 - Wall time was 140–545 s per point, slower than the 3 minutes estimated. The host was suspended during part of the run.
 
-### Next time: continue from here
-
-Nothing is running and no brain is loaded.
+### Next time (superseded by the 2026-12-16 transience entry above)
 
 1. **Don't adopt the corner point.** It sits on the grid edge, its parameters have no source, and its margins
    are within the size of known platform effects.
