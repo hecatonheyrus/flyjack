@@ -2,6 +2,60 @@
 
 Newest first. Every run is kept, including failures.
 
+## 2026-12-16 — Laughlin & Hardie 1978: paywalled; two open papers read instead (reading + diagnostic only, no model change)
+
+Goal: find numbers for lamina or photoreceptor adaptation before building another mechanism. Full notes:
+`docs/PHYSIOLOGY.md`, "Lamina monopolar cells".
+
+### Sources
+
+- **Laughlin & Hardie 1978: not read.** Springer redirects to a login, and no open copy was found. Two open papers
+  that cite it were tried: PMC5073142 (blocked by a bot check) and Meece et al. 2021, a general review that
+  doesn't cite it.
+- **Juusola, Uusitalo & Weckström 1995** (*J Gen Physiol*, blowfly, photoreceptors and LMCs on 300 ms light steps):
+  read in full as text.
+- **Juusola & Hardie 2001** (*J Gen Physiol*, Drosophila photoreceptors, noise stimuli): read in full as text.
+
+### What they settle
+
+1. **In the blowfly, the fast LMC transient is made at the photoreceptor → LMC synapse (or in the LMC), not
+   inherited from the photoreceptor.** Photoreceptors do adapt: a peak, then a slow decay to a plateau. But "the
+   slowly decaying potentials of the photoreceptors during 300-ms steps were far less obvious in LMC responses".
+2. **LMC transients last tens of ms.** The light-step benchmark uses 100 ms bins and a 200 ms onset window, so it
+   can't see a transient on that scale.
+3. **Still no decay time constant** for either cell class. The only ratio found: the Drosophila photoreceptor
+   steady state is 39 ± 9% of its dark maximum (an impulse, not a step).
+
+### Diagnostic on the stored grid (post hoc, after the criterion was fixed; informs design only)
+
+Per-100 ms rates at light onset, from `adaptation.jsonl`:
+
+| Run | L1 2.0–2.1 s | L1 sustained | Mi1 2.0–2.1 s | Mi1 sustained |
+|---|---|---|---|---|
+| no adaptation (current 12) | 31.5 | 29.7 | 7.5 | 8.4 |
+| jump 1.0, tau 200 | 13.7 | 13.9 | 9.6 | 9.4 |
+
+- **L1 has no on-transient in any run.** At onset, real LMCs give their largest response, a hyperpolarization that
+  saturates 40–58 mV below rest. In the model, the first 100 ms of light is at or *above* L1's sustained light
+  rate. The first-bin pattern is the same across all 11 runs. Lamina adaptation didn't create an onset transient
+  even in L1, so it couldn't pass one downstream.
+- The model's photoreceptor drive (`30·L/(0.02+L)` after 10 ms smoothing, `doom_learning_v6/visual.py:85–88`)
+  is a flat, non-adapting step.
+
+### Next time: continue from here
+
+Nothing is running and no brain is loaded.
+
+1. **Fix the benchmark's time resolution first.** Record per-10 ms counts for L1–L3, Mi1, Tm3, Tm1 and Tm2, and
+   add an L1 check (on-transient: first 50 ms below sustained). Write the windows down before any run. The cost
+   is a rerun of the no-adaptation equivalence point.
+2. **Mechanism, if built:** short-term depression on the photoreceptor → L1–L3 edges is the site the blowfly data
+   support. Photoreceptor adaptation exists too, but by the 1995 paper it isn't what shapes the LMC transient.
+   Both have no decay time constant, so any grid is again an existence test only.
+3. **Readings that might give the numbers** (old *J Exp Biol* and *Proc R Soc B* papers are often free): Laughlin &
+   Osorio 1989 (LMC off-transient mechanisms); Laughlin, Howard & Blakeslee 1987 (LMC synaptic gain and adaptation).
+4. Laughlin & Hardie 1978 still needs a library copy.
+
 ## 2026-12-16 — Transience added to the light-step criterion: no lamina-adaptation grid point passes (rescore, no new runs)
 
 doomfly `v7-medulla-baseline` commit 5214416 (`doom_learning_v7/benchmark.py`, docstring and `score()`).
@@ -46,7 +100,7 @@ Nothing is running and no brain is loaded.
 
 1. **Don't extend the grid** past jump 1.0 / tau 200. The onset has stayed flat across all 9 points, so more
    of the same mechanism is unlikely to help (inference). No source pins the parameters anyway.
-2. **Look for an onset transient elsewhere.** Candidates: photoreceptor-level adaptation (the input itself
+2. **Look for an onset transient elsewhere** (see the 2026-12-16 reading entry above, which refines this). Candidates: photoreceptor-level adaptation (the input itself
    peaks and decays), or short-term synaptic depression on lamina → medulla edges. Each needs a source for
    its time course before it's built. Laughlin & Hardie 1978 (not read) is the first to get.
 3. **Read the Behnia Fig. 2 traces** if a copy of the figure can be got. They would show whether Tm1/Tm2 are

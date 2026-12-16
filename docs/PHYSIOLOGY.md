@@ -112,13 +112,35 @@ read for about 40% verbatim, the rest only as a summary.
 |---|---|
 | Zheng et al. 2006, "Feedback network controls photoreceptor output at the layer of first visual synapses in *Drosophila*", *J Gen Physiol* 127:495–510 ([PMC2151524](https://pmc.ncbi.nlm.nih.gov/articles/PMC2151524)) | Drosophila, in vivo intracellular. "LMCs of WT Drosophila responded to photoreceptor depolarizations with a graded and phasic hyperpolarization (Fig. 2 E)"; output "increasingly transient". Mostly via histamine-gated chloride channels. 10 ms pulses only. LMC resting potentials −40 to −70 mV. L1 and L2 not distinguished. No plateau, offset or time-constant numbers in the text. |
 | Rusanen & Weckström 2016, "Frequency-selective transmission of graded signals in large monopolar neurons of blowfly *Calliphora vicina* compound eye", *J Neurophysiol* 115:2052–2064 ([PMC4869513](https://pmc.ncbi.nlm.nih.gov/articles/PMC4869513/)) | Blowfly. 250 ms light step (Fig. 2): L1/2 have "faster decay of the response toward the resting level than in the L3 cell"; L3 has "maintained hyperpolarization ... with a pronounced light-off spike". Rest −38.4 ± 3.2 mV (L1/2), −49.3 ± 6.5 mV (L3). Intro (citing prior work): the photoreceptor synapse acts "like a band- or high-pass filter in bright light". Their model attributes high-pass filtering partly to Kd/Ka K⁺ channels. No step-response amplitudes in the text read. |
-| Laughlin & Hardie 1978, *J Comp Physiol* 128:319–340 (not read) | Step, impulse and sine stimuli; the classic source for fly LMC light adaptation. Dragonfly LMCs (Laughlin, other paper): on-transient, smaller plateau, positive off-transient. |
+| Laughlin & Hardie 1978, "Common strategies for light adaptation in the peripheral visual systems of fly and dragonfly", *J Comp Physiol* 128:319–340 (doi 10.1007/BF00679908) | **Not read: paywalled** (Springer login redirect, 2026-12-16; no open copy found). Known here only through citing papers: Juusola et al. 1995 cite it for synaptic adaptation at the photoreceptor → LMC synapse and for a "subtraction mechanism" (via the lamina field potential) that removes low frequencies. Dragonfly LMCs (Laughlin, other paper): on-transient, smaller plateau, positive off-transient. |
+| Juusola, Uusitalo & Weckström 1995, "Transfer of graded potentials at the photoreceptor-interneuron synapse", *J Gen Physiol* 105:117–148 ([PMC2216927](https://pmc.ncbi.nlm.nih.gov/articles/PMC2216927)) | Blowfly, in vivo, photoreceptors (R1–6) and LMCs, 300 ms light steps. Read in full as text (figures only through their legends). Photoreceptors: depolarize, "saturated between 55 and 70 mV before gradually attenuating towards the plateau potentials", with "a dip, ~50 ms from the initiation of the light step". LMCs: "transient on-off-phasic polarizations"; dark-adapted on-transients "saturated even with small 2-ms light steps of 200 photons/s", 40–58 mV below rest. "The slowly decaying potentials of the photoreceptors during 300-ms steps were far less obvious in LMC responses." Light-adapted LMC on-transients 7–22 mV, cell to cell. Responses "became more transient as the background was increased" and "rapidly decayed towards the plateau". Off-transients "generally larger than the corresponding on" ones, and grew with background. LMC peaks lag photoreceptor peaks by 0.5–3.5 ms. Time-to-peak of tens of ms (Fig. 3C, 10C; values not in text). |
+| Juusola & Hardie 2001, "Light adaptation in *Drosophila* photoreceptors I", *J Gen Physiol* 117:3–25 ([PMC2232468](https://pmc.ncbi.nlm.nih.gov/articles/PMC2232468)) | Drosophila photoreceptors, noise stimuli (no light steps). Read in full as text. Steady depolarization at the brightest background is "39 ± 9% (n = 14) of that of the photoreceptor's maximum impulse response in darkness". Bump duration falls from 50 ms to ~10 ms with adaptation; impulse time-to-peak from ~40 to ~20 ms. No step-response decay time constant. |
 
 **What this supports:** L1/L2 respond transiently (high-pass), with an off-transient, at least in the blowfly. The
 direction of the v7 lamina adaptation change is supported. **No source read gives numbers** for plateau-to-peak ratio,
 decay time or off-transient size, so the adaptation parameters are unconstrained.
 
+**Added 2026-12-16 (Juusola et al. 1995; Juusola & Hardie 2001):**
+
+- **Where the LMC transient comes from (blowfly).** The photoreceptor itself adapts (a peak, then a slow decay to a
+  plateau), but the LMC transient is much faster than that decay and doesn't follow it. So in the blowfly the fast
+  LMC on/off transient is made **at the photoreceptor → LMC synapse or in the LMC**, not inherited from the
+  photoreceptor's adaptation. Proposed mechanisms in the text: the field-potential "subtraction mechanism" (Laughlin
+  & Hardie 1978), and possibly slow desensitization of the histamine-gated Cl⁻ channels ("personal communication",
+  so weak evidence).
+- **Time scale.** LMC transients peak and decay within tens of ms. The light-step benchmark bins at 100 ms and its
+  onset window is 200 ms, so it **can't resolve an LMC-scale transient**. Behnia's medulla transients (Drosophila,
+  1 s steps) may be slower; their time course isn't in the text read.
+- **Model input.** doomfly drives the photoreceptors with a static, saturating function of light
+  (`30·L/(0.02+L)` after 10 ms smoothing, `doom_learning_v6/visual.py`). It has no adaptation: a step gives a flat
+  plateau, with no peak and no decay.
+- **Numbers that do exist:** Drosophila photoreceptor steady state ≈ 39 ± 9% of the dark maximum (impulse, not
+  step, so only a rough peak-to-plateau ratio). Blowfly photoreceptor dip ~50 ms after step onset. No decay time
+  constant for either cell class in any text read.
+
 ### Still to read
 
-1. Laughlin & Hardie 1978 (step responses, adaptation time course), or a review tabulating LMC step-response parameters.
+1. Laughlin & Hardie 1978 needs a library copy (paywalled). Alternatives with possible open full text: Laughlin,
+   Howard & Blakeslee 1987 (*Proc R Soc B*, LMC synaptic gain); Laughlin & Osorio 1989 (*J Exp Biol*, LMC
+   off-transient mechanisms).
 2. The rest of Rusanen & Weckström 2016 (verbatim), for any numbers in later figures.
