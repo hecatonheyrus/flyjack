@@ -2,11 +2,12 @@
 
 Newest first. Every run is kept, including failures.
 
-## 2026-12-15 — v7 lamina adaptation: built, equivalence verified, grid stopped at 1 of 9 (model change, in progress)
+## 2026-12-15/16 — v7 lamina adaptation: 1 of 9 grid points passes, at the grid corner (model change, existence test only, not adopted)
 
 Option (a) from the entry below: add adaptation to the visual path so a light step can produce a rebound.
 doomfly branch `v7-medulla-baseline`, commit f0286ef. Outputs (copied from doomfly, where outputs are
-ignored): `outputs/diagnostics/2026-12-15-v7-lamina-adaptation/` (`adaptation.jsonl`, `adaptation.log`).
+ignored): `outputs/diagnostics/2026-12-15-v7-lamina-adaptation/` (`adaptation.jsonl`: equivalence runs and
+all 9 grid points; `adaptation.log`: first grid point; `adaptation-2.log`: the other 8, run 2026-12-16).
 Sources: `docs/PHYSIOLOGY.md`, "Lamina monopolar cells".
 
 ### What was built
@@ -24,30 +25,59 @@ Sources: `docs/PHYSIOLOGY.md`, "Lamina monopolar cells".
   calibration is reused and the v6 class restored, that the kernel differs from v6 only in adaptation lines,
   and that the v6 source is unchanged. With the v6 tests, all 8 pass.
 
-### Results so far
+### Results
 
 - **Equivalence passed:** with adaptation off, the v7 kernel reproduces the v6 run (current 0) and the first v7
   run (current 12) spike for spike (`per_100ms` identical).
-- **Grid point jump 0.25, tau 50 ms: fails** (only Tm2 passes). L1: 50.3 Hz dark, 28.1 at onset, 45.5 after
-  light. Adaptation lowers the dark rate slightly but gives no overshoot at offset. Mi1: 2.3 / 7.3 / 5.7 Hz;
-  Tm3: 9.8 / 22.0 / 16.0; Tm1: 17.5 / 11.3 / 15.2; Tm2: 10.4 / 6.0 / 10.7 (base / onset / offset).
-- The user stopped the run after this point. The other 8 grid points haven't been run.
+- **Grid (medulla current 12).** Pass per type; criterion from `benchmark.py` (Mi1/Tm3 up at onset and below
+  baseline at offset; Tm1/Tm2 the reverse).
+
+| Jump \ tau | 50 ms | 100 ms | 200 ms |
+|---|---|---|---|
+| 0.25 | fail (Tm2 only) | fail (none) | fail (none) |
+| 0.5 | fail (none) | fail (Tm2 only) | fail (Mi1, Tm3) |
+| 1.0 | fail (none) | fail (Mi1, Tm3) | **pass (all four)** |
+
+- **By the preregistered rule, the mechanism "can pass".** Only the strongest, slowest corner passes. No point is adopted.
+- Rates at the passing point (Hz; base / onset / offset):
+
+| Type | Base | Onset | Offset | Margin that decides pass |
+|---|---|---|---|---|
+| Mi1 | 8.8 | 9.4 | 7.4 | onset +0.6 |
+| Tm3 | 23.4 | 29.1 | 21.0 | offset −2.4 |
+| Tm1 | 9.9 | 7.3 | 10.5 | offset +0.6 |
+| Tm2 | 4.5 | 2.5 | 5.0 | offset +0.5 |
+| L1 | 25.5 | 13.5 | 27.4 | — |
+
+- **How it passes.** As jump × tau grows, the steady dark rate of L1 falls (53.9 Hz with no adaptation →
+  25.5 at the corner). The offset dip/rebound appears only once the dark rate is pushed this far down. The
+  offset rate barely clears baseline (L1 27.4 vs 25.5). It does not show the large transient overshoot
+  of the recordings.
+- **The responses are not transient.** At every point, including the passing one, the "onset" rate equals the
+  sustained light rate within about 1 Hz (e.g. Tm3 29.1 vs 29.1). The criterion as written doesn't test
+  transience, so this is a pass on a criterion weaker than the physiology it was taken from (Behnia et al. 2014, Fig. 2).
+- **Margins are small.** Three of the four deciding margins are 0.5–0.6 Hz, at the edge of the grid. The run is
+  deterministic on this host, but the 2026-12-07 cross-platform divergence shows this model can flip on small
+  perturbations. This pass alone shows nothing about robustness.
+- Wall time was 140–545 s per point, slower than the 3 minutes estimated. The host was suspended during part of the run.
 
 ### Next time: continue from here
 
-Nothing is running and no brain is loaded. Each grid point takes about 3 minutes.
+Nothing is running and no brain is loaded.
 
-1. **Resume the grid** with the remaining 8 points, appending to the same file. From `~/doomfly` on branch
-   `v7-medulla-baseline`:
-   `OPENBLAS_NUM_THREADS=1 .venv-neural/bin/python -m doom_learning_v7.benchmark outputs/doom-learning/physiology-v7/adaptation.jsonl 12:0.5:50 12:1:50 12:0.25:100 12:0.5:100 12:1:100 12:0.25:200 12:0.5:200 12:1:200`
-   Then copy `adaptation.jsonl` and `adaptation.log` (the log is overwritten; save the old one first or
-   redirect to `adaptation-2.log`) to `outputs/diagnostics/2026-12-15-v7-lamina-adaptation/`.
-2. **Read the result as an existence test only.** If no point passes, spike-triggered adaptation on L1–L3 can't
-   produce the rebound in this model; look at photoreceptor or synaptic adaptation instead. If some pass, find
-   a source that pins the parameters (Laughlin & Hardie 1978) before adopting any point.
-3. **Still open:** the light-step criterion vs onset-only (needs a physiological argument), T4/T5, Mi4, Mi9 and
-   Tm9 silent; full texts on excitatory antennal-lobe local neurons and Strother et al. 2017; dopamine, DPM and
-   KC → KC edges onto KCs; the Mi18 bilateral response; the 1.3× precursor state; the cross-platform rerun.
+1. **Don't adopt the corner point.** It sits on the grid edge, its parameters have no source, and its margins
+   are within the size of known platform effects.
+2. **Before any further grid:** decide whether the criterion should require transience (onset rate above the
+   sustained light rate). That needs a physiological argument written down *before* rerunning. Under such a rule,
+   every point here would likely fail (inference from the onset ≈ sustained rates, not tested).
+3. **Find a source for the parameters** (Laughlin & Hardie 1978, or LMC adaptation time constants) before
+   extending the grid past jump 1.0 / tau 200. Extending the grid in the passing direction without a source
+   would be fitting the model to the benchmark.
+4. **Alternative mechanisms** if transience is required: photoreceptor-level or synaptic (depressing) adaptation
+   rather than spike-triggered adaptation in L1–L3.
+5. **Still open:** T4/T5, Mi4, Mi9 and Tm9 silent at every grid point; full texts on excitatory antennal-lobe
+   local neurons and Strother et al. 2017; dopamine, DPM and KC → KC edges onto KCs; the Mi18 bilateral
+   response; the 1.3× precursor state; the cross-platform rerun.
 
 ## 2026-12-15 — v7 candidate (medulla working point): light-step benchmark fails (model change, not adopted)
 
