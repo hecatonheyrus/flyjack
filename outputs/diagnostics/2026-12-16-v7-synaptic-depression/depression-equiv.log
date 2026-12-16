@@ -1,0 +1,13 @@
+current 12.0 jump 0.0 tau 100.0 use 0.0 rec 200.0 pass False {'Mi1': False, 'Tm3': False, 'Tm1': False, 'Tm2': False} pass_transient False lamina {'L1': False, 'L2': False, 'L3': False} wall 232s
+  Mi1  {'baseline': 2.8, 'onset': 8.0, 'offset': 4.9, 'light_sustained': 8.4, 'late_dark': 2.9, 'on50': 6.6, 'off50': 8.7}
+  Tm3  {'baseline': 10.7, 'onset': 23.1, 'offset': 14.3, 'light_sustained': 23.5, 'late_dark': 11.0, 'on50': 21.2, 'off50': 22.0}
+  Tm1  {'baseline': 18.2, 'onset': 11.7, 'offset': 15.2, 'light_sustained': 11.5, 'late_dark': 18.2, 'on50': 13.0, 'off50': 10.8}
+  Tm2  {'baseline': 12.7, 'onset': 7.6, 'offset': 10.7, 'light_sustained': 7.6, 'late_dark': 12.5, 'on50': 8.4, 'off50': 6.9}
+  L1   {'baseline': 53.9, 'onset': 30.5, 'offset': 48.1, 'light_sustained': 29.7, 'late_dark': 54.0, 'on50': 33.2, 'off50': 32.5}
+  L2   {'baseline': 24.1, 'onset': 15.2, 'offset': 20.9, 'light_sustained': 14.8, 'late_dark': 24.2, 'on50': 16.4, 'off50': 14.8}
+  L3   {'baseline': 37.4, 'onset': 29.6, 'offset': 37.3, 'light_sustained': 29.7, 'late_dark': 37.4, 'on50': 29.6, 'off50': 34.1}
+  Mi4  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  Mi9  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  Tm9  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  T4a  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  T5a  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}

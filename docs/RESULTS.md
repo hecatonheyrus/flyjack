@@ -2,6 +2,57 @@
 
 Newest first. Every run is kept, including failures.
 
+## 2026-12-16 — v7 synaptic depression on photoreceptor → L1–L3: built, equivalence verified, grid stopped at 0 of 9 (model change, in progress)
+
+doomfly `v7-medulla-baseline` commit 10d60bc. Outputs: `outputs/diagnostics/2026-12-16-v7-synaptic-depression/`
+(`depression.jsonl`: the equivalence run only; `depression-equiv.log`).
+
+### What was built
+
+- **`doom_learning_v7/kernel.cpp`.** Each flagged presynaptic neuron has a resource in (0, 1] that recovers toward
+  1 with time constant `depress_tau`. A delivered spike scales its flagged edges by the resource, then uses up a
+  fraction `depress_use` of it. With `depress_use = 0`, the depression code is skipped.
+- **`doom_learning_v7/brain.py`.** `depression_use` and `depression_tau` on `V7Brain`. Flagged edges are all edges
+  from light-driven photoreceptors (R1–R6 retina, mapped R8p/R8y) onto L1–L3: **11,540 edges**, all inhibitory
+  (histamine). R1–R6 alone give 9,623, which carry 35% of L1's input weight, 23% of L2's and 12% of L3's.
+  The resource state is part of `reset()`.
+- **Site:** Juusola, Uusitalo & Weckström 1995. In the blowfly, the LMC transient is made at this synapse. The
+  parameters have no source.
+- **Rule, written in `benchmark.py` and committed before any depression run:** this is an existence test on the
+  **lamina check** (2026-12-16, 10 ms entry). The mechanism "can make LMC transients" if any grid point passes
+  it; no point is adopted. Grid: `depression_use` 0.05 / 0.2 / 0.5 × `depression_tau` 50 / 200 / 800 ms, with
+  medulla current 12 and lamina adaptation off. Medulla verdicts are reported beside it. Spec format is now
+  `current:jump:tau:use:rec`.
+- **Tests:** 11 v6/v7 tests pass. The kernel test now allows the depression lines, and a new test checks that the
+  code is skipped when `use = 0`.
+
+### Results so far
+
+- **Equivalence passed:** `12:0:100:0:200` reproduces the 10 ms run of `12:0:100` (`fine.jsonl`), `per_10ms`
+  spike for spike.
+- The user stopped the grid before its first point finished. None of the 9 points has a result.
+
+### Expectation (written before any grid result; a prediction, not a finding)
+
+At light-on, photoreceptor inhibition of L1 should start strong and fade as the resource depletes. That would give
+a deep on-dip, then partial recovery. At light-off, the depleted synapses should leave L1 above its dark rate for a
+while, giving an off-overshoot. The ~40 ms light-off delay from the input saturation may hide part of the off-overshoot.
+
+### Next time: continue from here
+
+Nothing is running and no brain is loaded. Each point takes about 3–8 minutes.
+
+1. **Run the grid**, appending to the same file. From `~/doomfly` on branch `v7-medulla-baseline`:
+   `OPENBLAS_NUM_THREADS=1 .venv-neural/bin/python -u -m doom_learning_v7.benchmark outputs/doom-learning/physiology-v7/depression.jsonl 12:0:100:0.05:50 12:0:100:0.2:50 12:0:100:0.5:50 12:0:100:0.05:200 12:0:100:0.2:200 12:0:100:0.5:200 12:0:100:0.05:800 12:0:100:0.2:800 12:0:100:0.5:800 > outputs/doom-learning/physiology-v7/depression-grid.log 2>&1`
+   Then copy `depression.jsonl` and `depression-grid.log` to `outputs/diagnostics/2026-12-16-v7-synaptic-depression/`.
+2. **Read it as an existence test.** For any passing point, also look at the 10 ms L1 time course
+   (`per_10ms`, bins 196–216 and 296–316) to check the shape, not only the 50 ms windows. If none passes,
+   depression at this site can't make the transient with this input function; check the input function next
+   (step 3).
+3. **Still open:** the photoreceptor input function (`30·L/(0.02+L)`) has no adaptation, and its saturation
+   delays light-off by ~40 ms; Drosophila photoreceptors settle to 39 ± 9% of their dark maximum (Juusola & Hardie
+   2001). Readings: Laughlin & Osorio 1989; Laughlin, Howard & Blakeslee 1987; Laughlin & Hardie 1978 (needs a library copy).
+
 ## 2026-12-16 — Light-step benchmark at 10 ms resolution: the lamina gives a delayed step, with no transients (benchmark change, no model change)
 
 doomfly `v7-medulla-baseline` commit c94401b (`doom_learning_v7/benchmark.py`, docstring "Time resolution").
@@ -50,9 +101,7 @@ The model's visual front end is a delayed step filter. Nothing in the photorecep
 synapse or the LMCs makes transients. The lamina adaptation tested earlier changes rates but not this shape. Any
 mechanism added next has to produce an L1 on-dip in the first 50 ms. The benchmark can now see that.
 
-### Next time: continue from here
-
-Nothing is running and no brain is loaded.
+### Next time (step 1 started 2026-12-16, see the synaptic depression entry above)
 
 1. **Short-term depression on photoreceptor → L1–L3 edges**, the site the blowfly data support. Build it as an
    optional v7 mechanism, with an equivalence check when it's off. Test it against the lamina check first, as an
