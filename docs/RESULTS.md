@@ -2,6 +2,67 @@
 
 Newest first. Every run is kept, including failures.
 
+## 2026-12-16 — Light-step benchmark at 10 ms resolution: the lamina gives a delayed step, with no transients (benchmark change, no model change)
+
+doomfly `v7-medulla-baseline` commit c94401b (`doom_learning_v7/benchmark.py`, docstring "Time resolution").
+Outputs: `outputs/diagnostics/2026-12-16-v7-benchmark-10ms/` (`fine.jsonl`, `fine.log`).
+
+### Change
+
+- Runs now record spikes per 10 ms (`per_10ms`, 400 bins). `per_100ms` is the sum of these bins. The brain already
+  integrates in 10 ms chunks whatever the call length, so dynamics are unchanged.
+- New **lamina check**, written before any 10 ms run was seen and reported apart from the medulla verdicts.
+  Windows: on50 = 2.00–2.05 s, off50 = 3.00–3.05 s.
+  - L1 and L2: on50 < sustained light rate, **and** off50 > later dark rate.
+  - L3: off50 > later dark rate only.
+  - Sources: Juusola et al. 1995 (blowfly LMC transients of tens of ms) and Rusanen & Weckström 2016 (L3's
+    maintained response with a light-off spike).
+- The medulla windows and criteria are unchanged, since no source gives the time course of the medulla transients.
+- Tests: 10 v6/v7 tests pass, including a new one for the lamina check.
+
+### Result
+
+Two points were rerun: no adaptation (current 12, jump 0), and the former corner pass (jump 1.0, tau 200).
+
+- **Equivalence passed.** For both points, the summed 10 ms counts reproduce the stored `per_100ms` spike for spike.
+- **The lamina check fails for L1, L2 and L3 at both points.**
+- **L1 at light onset is a clean step, with no transient.** It falls from about 54 to about 29 Hz within 10–20 ms
+  and stays there (no adaptation: 48, 29, 32, 29, 28, … Hz per 10 ms bin). Real LMCs give their largest response
+  at onset, then relax toward a plateau.
+- **L1 at light offset is delayed about 40 ms, with no overshoot.** It stays at the light rate until 3.04 s, then
+  returns to the dark rate (about 54 Hz) by 3.06 s without exceeding it. Real LMCs give an off-transient
+  "generally larger than the corresponding on" one.
+- **Mi1 and Tm3 follow the lamina inverted, again with no transient.** Without adaptation, Tm3 steps from 11–12 to
+  about 24 Hz at onset and holds that rate. At offset, it stays high for about 50 ms, then drops to about 10 Hz.
+- With adaptation (jump 1.0, tau 200), every rate is lower and shows the same shapes.
+
+### Why the offset is delayed (inference from the code; matches the data, not separately tested)
+
+Photoreceptor drive is `30·L/(0.02+L)`. L approaches the frame value by a factor of 1 − e⁻¹ once per 10 ms chunk.
+After light-off, L falls 1 → 0.37 → 0.14 → 0.05 → 0.02. The drive stays at 28, 26, 21, 15 for those chunks:
+saturation holds it near maximum for about 30–40 ms. This matches the L1 rise at 3.04 s. Light-on has no such
+delay, because the drive saturates almost at once. **This ~40 ms off-delay comes from the input function; no
+physiological source for it has been read.**
+
+### What this means
+
+The model's visual front end is a delayed step filter. Nothing in the photoreceptors, the photoreceptor → LMC
+synapse or the LMCs makes transients. The lamina adaptation tested earlier changes rates but not this shape. Any
+mechanism added next has to produce an L1 on-dip in the first 50 ms. The benchmark can now see that.
+
+### Next time: continue from here
+
+Nothing is running and no brain is loaded.
+
+1. **Short-term depression on photoreceptor → L1–L3 edges**, the site the blowfly data support. Build it as an
+   optional v7 mechanism, with an equivalence check when it's off. Test it against the lamina check first, as an
+   existence test, because no time constant is known.
+2. **Check the input function against physiology.** It has no adaptation, and its saturation delays light-off by
+   about 40 ms. Juusola & Hardie 2001 give a Drosophila steady state of 39 ± 9% of the dark maximum, which
+   `30·L/(0.02+L)` doesn't reproduce: it holds the response at the maximum.
+3. Readings for numbers: Laughlin & Osorio 1989; Laughlin, Howard & Blakeslee 1987; Laughlin & Hardie 1978 (needs
+   a library copy).
+
 ## 2026-12-16 — Laughlin & Hardie 1978: paywalled; two open papers read instead (reading + diagnostic only, no model change)
 
 Goal: find numbers for lamina or photoreceptor adaptation before building another mechanism. Full notes:
@@ -42,9 +103,7 @@ Per-100 ms rates at light onset, from `adaptation.jsonl`:
 - The model's photoreceptor drive (`30·L/(0.02+L)` after 10 ms smoothing, `doom_learning_v6/visual.py:85–88`)
   is a flat, non-adapting step.
 
-### Next time: continue from here
-
-Nothing is running and no brain is loaded.
+### Next time (step 1 done 2026-12-16, see the 10 ms entry above)
 
 1. **Fix the benchmark's time resolution first.** Record per-10 ms counts for L1–L3, Mi1, Tm3, Tm1 and Tm2, and
    add an L1 check (on-transient: first 50 ms below sustained). Write the windows down before any run. The cost
