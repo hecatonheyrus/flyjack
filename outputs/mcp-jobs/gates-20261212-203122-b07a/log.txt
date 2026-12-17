@@ -1,0 +1,16 @@
+{"cue": "black", "kc_count": 4064, "active_kc": 0, "active_fraction": 0.0, "kc_spikes": {"baseline": 0, "cue": 0, "recovery_last_second": 0}, "wall_seconds": 55.41827002201171}
+{"cue": "horizontal", "kc_count": 4064, "active_kc": 2, "active_fraction": 0.0004921259842519685, "kc_spikes": {"baseline": 0, "cue": 2, "recovery_last_second": 8902}, "wall_seconds": 131.075822023995}
+{
+  "vision_gate": false,
+  "conditioning_gate": false,
+  "operant_gate": false,
+  "checks": {
+    "V1_LOW_responds": false,
+    "V2_LOW_sparse": true,
+    "V4_LOW_recovers": false,
+    "V1_HIGH_responds": false,
+    "V2_HIGH_sparse": true,
+    "V4_HIGH_recovers": false,
+    "V3_LOW_HIGH_distinct": false
+  }
+}

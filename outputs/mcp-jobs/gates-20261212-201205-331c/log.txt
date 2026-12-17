@@ -1,0 +1,18 @@
+{"cue": "black", "kc_count": 4064, "active_kc": 0, "active_fraction": 0.0, "kc_spikes": {"baseline": 0, "cue": 0, "recovery_last_second": 0}, "wall_seconds": 58.22175915799744}
+{"cue": "blue", "kc_count": 4064, "active_kc": 4, "active_fraction": 0.000984251968503937, "kc_spikes": {"baseline": 0, "cue": 26, "recovery_last_second": 9108}, "wall_seconds": 128.14319950899517}
+{"cue": "green", "kc_count": 4064, "active_kc": 0, "active_fraction": 0.0, "kc_spikes": {"baseline": 0, "cue": 0, "recovery_last_second": 0}, "wall_seconds": 65.47723909199703}
+{"cue": "vertical", "kc_count": 4064, "active_kc": 0, "active_fraction": 0.0, "kc_spikes": {"baseline": 0, "cue": 0, "recovery_last_second": 0}, "wall_seconds": 61.484000380994985}
+{
+  "vision_gate": false,
+  "conditioning_gate": false,
+  "operant_gate": false,
+  "checks": {
+    "V1_LOW_responds": false,
+    "V2_LOW_sparse": true,
+    "V4_LOW_recovers": false,
+    "V1_HIGH_responds": false,
+    "V2_HIGH_sparse": true,
+    "V4_HIGH_recovers": true,
+    "V3_LOW_HIGH_distinct": true
+  }
+}

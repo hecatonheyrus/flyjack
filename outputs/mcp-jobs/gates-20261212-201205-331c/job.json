@@ -1,0 +1,17 @@
+{
+  "job_id": "gates-20261212-201205-331c",
+  "kind": "gates",
+  "command": [
+    "/home/vadim/doomfly/.venv-neural/bin/python",
+    "-m",
+    "flyjack.gates",
+    "--out",
+    "/home/vadim/flyjack/outputs/gates/2026-12-12-diagnostic-alt-cues-a.json",
+    "--cues",
+    "{\"LOW\": \"blue\", \"MID\": \"green\", \"HIGH\": \"vertical\"}"
+  ],
+  "pid": 79768,
+  "started": "2026-12-12T20:12:05Z",
+  "memory_heavy": true,
+  "note": "out=outputs/gates/2026-12-12-diagnostic-alt-cues-a.json"
+}

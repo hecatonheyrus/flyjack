@@ -1,0 +1,18 @@
+{"cue": "black", "kc_count": 4064, "active_kc": 0, "active_fraction": 0.0, "kc_spikes": {"baseline": 0, "cue": 0, "recovery_last_second": 0}, "wall_seconds": 51.39081383199664}
+{"cue": "left_blue", "kc_count": 4064, "active_kc": 1, "active_fraction": 0.00024606299212598425, "kc_spikes": {"baseline": 0, "cue": 4, "recovery_last_second": 0}, "wall_seconds": 64.63535492999654}
+{"cue": "white", "kc_count": 4064, "active_kc": 4, "active_fraction": 0.000984251968503937, "kc_spikes": {"baseline": 0, "cue": 28, "recovery_last_second": 0}, "wall_seconds": 99.99797418399248}
+{"cue": "right_blue", "kc_count": 4064, "active_kc": 1464, "active_fraction": 0.36023622047244097, "kc_spikes": {"baseline": 0, "cue": 4829, "recovery_last_second": 9287}, "wall_seconds": 182.0179784840002}
+{
+  "vision_gate": false,
+  "conditioning_gate": false,
+  "operant_gate": false,
+  "checks": {
+    "V1_LOW_responds": false,
+    "V2_LOW_sparse": true,
+    "V4_LOW_recovers": true,
+    "V1_HIGH_responds": true,
+    "V2_HIGH_sparse": false,
+    "V4_HIGH_recovers": false,
+    "V3_LOW_HIGH_distinct": true
+  }
+}

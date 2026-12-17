@@ -1,0 +1,15 @@
+{
+  "job_id": "gates-20261208-221604-4047",
+  "kind": "gates",
+  "command": [
+    "/home/vadim/doomfly/.venv-neural/bin/python",
+    "-m",
+    "flyjack.gates",
+    "--out",
+    "/home/vadim/flyjack/outputs/gates/2026-12-08-v6-dark-leadin.json"
+  ],
+  "pid": 73950,
+  "started": "2026-12-08T22:16:04Z",
+  "memory_heavy": true,
+  "note": "out=outputs/gates/2026-12-08-v6-dark-leadin.json"
+}
