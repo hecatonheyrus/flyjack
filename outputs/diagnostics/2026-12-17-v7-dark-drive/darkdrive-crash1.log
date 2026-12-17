@@ -1,0 +1,12 @@
+dark 0.0 use 0.0 rec 200.0
+  bias 12.000 m +0.0000 {L1 53.9, L2 24.1, L3 37.4}
+  chosen bias 12.000 m +0.0000
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/vadim/doomfly/doom_learning_v7/darkdrive.py", line 99, in <module>
+    benchmark.run(12., out, 0., 100., use, rec, 1., brain=b,
+  File "/home/vadim/doomfly/doom_learning_v7/benchmark.py", line 149, in run
+    for k, v in ix.items(): per10[k].append(int(c[v].sum()))
+                            ~~~~~^^^
+KeyError: 'R1-6'

@@ -2,6 +2,58 @@
 
 Newest first. Every run is kept, including failures.
 
+## 2026-12-17 — Dark photoreceptor drive + depression, lamina bias recalibrated: built, stopped before any grid point (model change, in progress)
+
+doomfly `v7-medulla-baseline` commits eed4ae1 (code, driver and preregistration, before any run) and 5c981a6 (bug fix).
+Outputs so far: `outputs/diagnostics/2026-12-17-v7-dark-drive/` (`darkdrive-crash1.log`, `darkdrive-calib-crash1.jsonl`,
+`darkdrive-stopped.log`).
+
+### What was built
+
+- **`photoreceptor_dark_drive` d** on `V7Brain`. It needs `photoreceptor_filter='drive'`. Drive = d + (30−d)·L/(0.02+L):
+  the dark level rises and the light-saturated drive (30) is unchanged. With rest −52 mV and threshold −45 mV, dark
+  spiking needs d > 7. Source for existence: Uusitalo et al. 1995a ("tonic, even in dark"). The size is a free parameter.
+- **`lamina_bias`** is now a brain attribute (default 12, equal to v6's `step(lamina_bias=12.)`). It is the constant
+  current on L1, L2, L3, L5.
+- **`doom_learning_v7/darkdrive.py`**, the driver. Its docstring holds the full preregistration. For each point it
+  recalibrates the lamina bias so that the L1–L3 dark rates (1.0–2.0 s after reset) match the current model's: L1
+  53.913, L2 24.094, L3 37.435 Hz. Objective: mean log ratio. Search: up from 12 by 4, 8, 16… until the sign changes
+  (cap 60), then up to 6 bisections. The best *observed* point is used. Then it runs the light-step benchmark on the
+  same brain.
+- **`lamina_robust`** in `benchmark.py`, written before these runs: on50 below every 50 ms sustained-light window, and
+  off50 above every 50 ms late-dark window. The existence rule uses it: any point passing for L1, L2 and L3.
+- The benchmark also records photoreceptor (R1–6, R8) rates, d, and the bias. Tests: 12 v7 + 4 v6 pass.
+
+### Grid and predictions (from the darkdrive.py docstring)
+
+d ∈ {8, 10, 15} × depression ∈ {off, 0.2/200, 0.5/200, 0.2/800}: 12 points, after a d = 0 equivalence point.
+Predictions:
+1. No L1 off-overshoot with depression off.
+2. An L1 off50 overshoot at one or more points with d > 0 and depression on.
+3. Depression points need less bias change than depression-off points.
+
+### Results so far
+
+- **Run 1 crashed** after its first calibration evaluation (a benchmark `KeyError` on the new photoreceptor groups;
+  fixed in 5c981a6). Before the crash, the **d = 0 calibration reproduced the target dark rates exactly** at bias 12
+  (m = 0.0000), as it must. One evaluation took 78 s wall.
+- **Run 2 was stopped by the user** during the d = 0 calibration. No grid point has a result, and `darkdrive.jsonl`
+  doesn't exist yet.
+
+### Next time: continue from here
+
+Nothing is running and no brain is loaded.
+
+1. **Run the grid.** From `~/doomfly` on branch `v7-medulla-baseline` (commit 5c981a6 or later):
+   `F=outputs/doom-learning/physiology-v7; OPENBLAS_NUM_THREADS=1 .venv-neural/bin/python -u -m doom_learning_v7.darkdrive $F/darkdrive.jsonl $F/darkdrive-calib.jsonl 0:0:200 8:0:200 8:0.2:200 8:0.5:200 8:0.2:800 10:0:200 10:0.2:200 10:0.5:200 10:0.2:800 15:0:200 15:0.2:200 15:0.5:200 15:0.2:800 > $F/darkdrive.log 2>&1`
+   Delete the empty `darkdrive.log` from the stopped run first, or let the redirect overwrite it. Expect ~2–2.5 h:
+   each point takes 5–8 calibration evaluations of ~80 s, plus a ~3.5 min benchmark.
+2. **Check the d = 0 point first:** its `per_10ms` must equal row 2 of `input-filter.jsonl` (drive, no depression)
+   spike for spike.
+3. **Score** by the existence rule (`lamina_robust`, L1+L2+L3). Report the chosen bias, the calibration residuals per
+   type, the photoreceptor dark rates and the medulla dark rates against the current ones. Copy `darkdrive.jsonl`,
+   `darkdrive-calib.jsonl` and `darkdrive.log` to `outputs/diagnostics/2026-12-17-v7-dark-drive/`.
+
 ## 2026-12-17 — Tonic photoreceptor release in the dark: sourced, size not (reading only, no model change)
 
 Sources and quotes: `docs/PHYSIOLOGY.md`, "Lamina monopolar cells". Abstracts came from NCBI E-utilities: the PubMed web
