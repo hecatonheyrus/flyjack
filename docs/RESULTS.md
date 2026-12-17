@@ -2,6 +2,40 @@
 
 Newest first. Every run is kept, including failures.
 
+## 2026-12-17 — Laughlin & Osorio 1989, abstract only: the LMC off-response is a drop in photoreceptor input (reading only, no model change)
+
+The full text couldn't be fetched: the journal PDF host refused the request, an automated download was blocked, and
+the open citing papers (PMC bot check, Europe PMC timeouts) also failed. The user pasted the abstract. Notes:
+`docs/PHYSIOLOGY.md`, "Lamina monopolar cells".
+
+### What it settles (abstract level)
+
+- **LMCs are passive.** "Voltage-sensitive conductances and feedback mechanisms driven by the potential of a single
+  LMC played a minor role." Intrinsic LMC mechanisms are therefore the wrong place to look for the off-transient. That
+  includes the v7 spike-triggered lamina adaptation (already failed, 2026-12-15/16) and a K⁺ rebound.
+- **The off-depolarization comes mainly from "a reduction in direct synaptic input from the photoreceptors"**, with
+  depolarizing conductances of positive reversal potential as a secondary contributor to large light-off responses.
+- **Antagonism works by "shutting down the direct photoreceptor input, presumably by presynaptic regulation."**
+
+### What it means for the model (inference)
+
+An off-response *above dark rest* needs photoreceptor input to fall below its dark level after a light period. That
+needs input at rest (tonic release in the dark). doomfly's photoreceptor drive is 0 in the dark, so no mechanism at
+the synapse or in the LMC can give an overshoot. This matches the 0-of-10 result in the entry below. The depression
+built on 2026-12-16 would act on such tonic release if it existed: dark release depletes during light, and the
+synapse delivers less than its dark level after light-off.
+
+### Next time: continue from here
+
+Nothing is running and no brain is loaded.
+
+1. **Find a source for tonic photoreceptor transmitter release in the dark** (blowfly or Drosophila), ideally with its
+   size relative to light-driven release. Without it, a dark drive level would be another free parameter.
+2. If supported: an existence test of **dark photoreceptor drive + existing depression**, on the lamina check, with
+   `photoreceptor_filter='drive'`. Caution: dark drive lowers every lamina dark rate, so the L1–L3 baselines and
+   everything downstream move. The test must report dark rates against the current ones.
+3. Still open: Laughlin & Osorio 1989 full text (numbers), and whether `'drive'` becomes the v7 default.
+
 ## 2026-12-17 — Photoreceptor input order fixed (saturate, then smooth): light-off delay 50 → 30 ms; still no LMC off-overshoot (model change, optional, not adopted)
 
 doomfly `v7-medulla-baseline` commit 9bfe993 (code and predictions committed before any run).
