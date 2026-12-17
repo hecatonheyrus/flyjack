@@ -2,6 +2,80 @@
 
 Newest first. Every run is kept, including failures.
 
+## 2026-12-17 — Photoreceptor input order fixed (saturate, then smooth): light-off delay 50 → 30 ms; still no LMC off-overshoot (model change, optional, not adopted)
+
+doomfly `v7-medulla-baseline` commit 9bfe993 (code and predictions committed before any run).
+Outputs: `outputs/diagnostics/2026-12-17-v7-photoreceptor-filter/` (`input-filter.jsonl`, `input-filter.log`).
+171–211 s wall per run.
+
+### Change
+
+- **The bug.** Photoreceptor drive (R1–R6 and mapped R8) was `30·L_s/(0.02+L_s)`, with `L_s` the light smoothed
+  over 10 ms. Half-saturation (0.02) is far below a white frame (1.0), so after light-off `L_s` had to fall ~50-fold
+  before the drive dropped. That gave ~40 ms of full drive in the dark.
+- **The fix**, `V7Brain(photoreceptor_filter='drive')`: saturate the instantaneous light, then smooth the *drive* with
+  the same 10 ms constant. No new parameter. Default `'luminance'` is the old order.
+- v6 got two hooks that don't change its behaviour (`_retina_drive`, `_r8_drive`). V7 overrides them.
+- Benchmark: spec field 6 (0 = luminance, 1 = drive), plus a descriptive **off-latency**: ms from light-off to the
+  first 10 ms bin reaching the midpoint between the sustained-light and late-dark counts. It is only meaningful when
+  the light response is large, as the docstring notes.
+- Tests: 13 v6/v7 pass. New: the drive falls by e⁻¹ per 10 ms after light-off (it was still >20 of 30 after 30 ms),
+  and an off-latency test.
+
+### Results
+
+- **Equivalence passed.** `12:0:100:0:200:0` reproduces the 2026-12-17 equivalence run `per_10ms` spike for spike.
+- **L1's light-off delay drops from 50 to 30 ms** (no depression). Prediction was ≤ 20 ms: **missed by one bin.**
+  L1 per 10 ms from light-off: old 511 559 549 585 684 799 959; new 538 701 724 933. Light-on now also takes one
+  extra bin (first drop at 2.01 s, was 2.00 s), because the drive reaches 63% in the first 10 ms instead of ~99%.
+- **Lamina check: 0 of 10 runs pass** (no depression + the 9-point depression grid).
+
+| use | tau (ms) | L1 | L2 | L3 | L1 off-latency (ms) | Medulla sign pass |
+|---|---|---|---|---|---|---|
+| 0 | – | no | no | yes | 30 | none |
+| 0.05 | 50 | no | no | yes | 10 | none |
+| 0.2 | 50 | no | no | yes | 10 | none |
+| 0.5 | 50 | no | no | no | 10 | none |
+| 0.05 | 200 | no | no | yes | 10 | none |
+| 0.2 | 200 | no | no | yes | 0 | Mi1, Tm3 |
+| 0.5 | 200 | **nominal** | no | yes | 0 | Mi1, Tm3 |
+| 0.05 | 800 | no | no | yes | 10 | Mi1, Tm3 |
+| 0.2 | 800 | no | yes | no | 10 | Tm2 |
+| 0.5 | 800 | no | no | no | 10 | none |
+
+No point passes the medulla transience criterion.
+
+- **The one L1 "pass" (0.5/200) is not an overshoot.** off50 is 54.1 Hz vs late-dark 53.9: 4,800 spikes against
+  4,791 expected, a difference of 9. Poisson SD is ~69, and the late-dark 50 ms windows themselves range from 4,729
+  to 4,856. The preregistered prediction ("L1 off50 does not exceed late dark at any point") is **refuted only
+  nominally**: the strict inequality holds by noise.
+- **L3 now passes its off-only condition at 6 of 10 points** (before: 5 of 10 under the old order), with off50
+  0.3–3.6 Hz above late-dark. That is small, and partly at the same noise scale.
+- The L1 on-transient under depression persists, as predicted (0.2/800: dip to 577, back to ~900 by 2.15 s).
+
+### Interpretation
+
+- The input fix does what it was for: the ~40 ms of full drive in the dark is gone. The 30 ms that remain are
+  inference, not tested. One bin is the 10 ms chunk structure, which appears at light-on too. The rest is
+  photoreceptor LIF cells still firing while the drive decays (10.8, then 4.0, after 10 and 20 ms).
+- **The off-overshoot is still absent, as predicted.** With zero drive in the dark, release from light can only
+  bring L1 back to its dark rate. This holds with or without the delay, so the delay was not what hid the
+  overshoot.
+- Nothing is adopted. `'drive'` is the better-justified input order and the one to use in further lamina tests, but
+  making it the default would change every downstream result (gates included) and needs its own decision.
+
+### Next time: continue from here
+
+Nothing is running and no brain is loaded.
+
+1. **The LMC off-overshoot needs a mechanism that puts L1 above its dark rate**, which nothing in the model can do
+   now. Read Laughlin & Osorio 1989 (LMC off-transient mechanisms) before building anything. Candidates in the read
+   papers: the field-potential "subtraction mechanism" (Laughlin & Hardie 1978, via Juusola et al. 1995), and LMC
+   K⁺ conductances giving rebound (Rusanen & Weckström 2016).
+2. Photoreceptor adaptation (steady state 39 ± 9% of dark max, Juusola & Hardie 2001) is still not modelled. It
+   wouldn't give an overshoot either, since the dark drive stays 0.
+3. Decide whether `'drive'` becomes the v7 default (it changes everything downstream).
+
 ## 2026-12-17 — v7 synaptic depression grid: 0 of 9 pass the lamina check; L1 gets an on-transient, never an off-overshoot (model change, existence test, not adopted)
 
 doomfly `v7-medulla-baseline` commit 10d60bc, command as in "Next time" of the 2026-12-16 entry below.
