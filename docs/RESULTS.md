@@ -2,10 +2,77 @@
 
 Newest first. Every run is kept, including failures.
 
-## 2026-12-16 — v7 synaptic depression on photoreceptor → L1–L3: built, equivalence verified, grid stopped at 0 of 9 (model change, in progress)
+## 2026-12-17 — v7 synaptic depression grid: 0 of 9 pass the lamina check; L1 gets an on-transient, never an off-overshoot (model change, existence test, not adopted)
+
+doomfly `v7-medulla-baseline` commit 10d60bc, command as in "Next time" of the 2026-12-16 entry below.
+Outputs: `outputs/diagnostics/2026-12-16-v7-synaptic-depression/` (`depression.jsonl`: equivalence run + 9 grid
+points; `depression-grid.log`). 178–282 s wall per point.
+
+### Verdict
+
+**No grid point passes the lamina check.** By the preregistered rule, short-term depression on photoreceptor →
+L1–L3 at these parameters can't make LMC transients in this model. No point passes the medulla transience
+criterion either. Nothing is adopted.
+
+| use | tau (ms) | L1 on50 < sust | L1 off50 > late dark | L2 (both) | L3 off | Medulla sign pass |
+|---|---|---|---|---|---|---|
+| 0.05 | 50 | no | no | no | no | none |
+| 0.2 | 50 | no | no | no | no | none |
+| 0.5 | 50 | yes | no | no | yes | none |
+| 0.05 | 200 | yes | no | no | yes | none |
+| 0.2 | 200 | yes | no | on only | no | none |
+| 0.5 | 200 | yes | no | on only | yes | Mi1 |
+| 0.05 | 800 | yes | no | on only | no | none |
+| 0.2 | 800 | yes | no | **yes** | yes | Mi1, Tm3 |
+| 0.5 | 800 | yes | no | on only | yes | Mi1 |
+
+**L1's off-overshoot fails at every point; it is the single condition that blocks every pass.**
+
+### L1 at 10 ms (spikes per 10 ms bin, all L1 cells; light-on at bin 200, light-off at bin 300)
+
+| Run | 2.00–2.10 s | 2.10–2.16 s | 3.00–3.08 s | 3.08–3.16 s |
+|---|---|---|---|---|
+| no depression | 850 511 565 520 498 550 534 516 536 519 | 507 549 516 522 531 521 | 511 559 549 585 684 799 959 933 | 964 938 965 978 948 950 953 976 |
+| 0.2 / 800 | 850 521 600 568 620 672 691 746 798 819 | 877 861 891 897 891 942 | 908 913 922 971 918 1003 897 1005 | 918 976 939 942 957 953 990 924 |
+| 0.5 / 800 | 850 536 664 719 892 952 895 955 921 981 | 894 963 912 952 934 965 | 892 1000 892 988 941 967 946 969 | 943 969 962 947 970 937 961 951 |
+
+Dark rate is about 950–980 spikes per bin.
+
+- **Depression gives the model its first L1 on-transient.** L1 drops at light-on as before, then climbs back toward
+  the dark rate over 50–150 ms. Before, it held a flat step. This is the shape the lamina check was looking for at onset.
+- **The transient eats the sustained response.** At the points with a clear on-transient, L1 recovers nearly all the
+  way to its dark rate (0.5/800: sustained 52.9 Hz vs dark 53.9). Little of the light signal is left in the
+  sustained period. Real LMCs keep a maintained response after the transient.
+- **No off-overshoot anywhere.** After light-off, L1 returns to the dark rate and never goes above it. At strong
+  depression there is almost no light response left to rebound from. (In 0.5/50, bins after 3.08 s alternate
+  ~1,070 / ~840. That is oscillation around the dark rate, not an overshoot, and it falls after the off50 window.)
+
+### Interpretation (inference from the data and the code, not separately tested)
+
+- **Why depression can't make the off-overshoot here.** An overshoot needs L1 to be released from more inhibition
+  than it gets in the dark. Photoreceptor drive is `30·L/(0.02+L)`, which is 0 in the dark. So the depressed synapse
+  carries little or no inhibition at rest, and recovering it can't push L1 above its dark rate. In real LMCs, the
+  off-transient is generally attributed to other mechanisms (Laughlin & Osorio 1989, not yet read).
+- **The off50 window (3.00–3.05 s) falls inside the ~40 ms off-delay from input saturation.** Even with a working
+  overshoot mechanism, L1 couldn't rise in that window with the current input function. Both points send the
+  search to the input function, as the earlier entry anticipated (step 3).
+
+### Next time: continue from here
+
+Nothing is running and no brain is loaded.
+
+1. **Input function first.** Check `30·L/(0.02+L)` (`doom_learning_v6/visual.py:85–88`) against Juusola & Hardie
+   2001 (Drosophila steady state 39 ± 9% of the dark maximum) and against any number on photoreceptor dark
+   activity. Fix the ~40 ms off-delay before any further lamina mechanism is judged on off50.
+2. **Read Laughlin & Osorio 1989** for what makes the LMC off-transient. Depression of a synapse that is silent in
+   the dark can't.
+3. Depression stays available as an optional v7 mechanism (default `use = 0`, equivalence verified). Revisit it
+   once the input function and the off-mechanism are settled. Its on-transient at 0.2/800 is the best onset shape so far.
+
+## 2026-12-16 — v7 synaptic depression on photoreceptor → L1–L3: built, equivalence verified, grid stopped at 0 of 9 (model change, in progress; grid completed 2026-12-17, see above)
 
 doomfly `v7-medulla-baseline` commit 10d60bc. Outputs: `outputs/diagnostics/2026-12-16-v7-synaptic-depression/`
-(`depression.jsonl`: the equivalence run only; `depression-equiv.log`).
+(`depression.jsonl`: the equivalence run, now followed by the 9 grid points; `depression-equiv.log`).
 
 ### What was built
 
