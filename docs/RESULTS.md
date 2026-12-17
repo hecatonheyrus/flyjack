@@ -2,6 +2,44 @@
 
 Newest first. Every run is kept, including failures.
 
+## 2026-12-17 — Tonic photoreceptor release in the dark: sourced, size not (reading only, no model change)
+
+Sources and quotes: `docs/PHYSIOLOGY.md`, "Lamina monopolar cells". Abstracts came from NCBI E-utilities: the PubMed web
+pages and the publisher pages refused the fetch agent. Dau et al. 2016 was read in full as text.
+
+### Verdict
+
+- **Existence: yes.** Uusitalo, Juusola, Kouvalainen & Weckström 1995a (*J Neurophysiol* 74:470): "The results
+  strongly suggest that the photoreceptor transmitter release in fly is tonic, even in dark." Evidence: hyperpolarizing
+  the photoreceptors removes the LMCs' "conspicuous postsynaptic dark noise", depolarizes them, and raises their input
+  resistance by 5–10 MΩ. So a Cl⁻ conductance is on at rest. Release falls "dramatically" ~12 mV below photoreceptor rest.
+- **Size: no.** No abstract gives the dark release, or the dark conductance, as a fraction of the light-driven one.
+  In the model, a dark drive level stays a free parameter, with its sign and existence sourced.
+- **Dau et al. 2016 is not independent evidence.** It states transmission is "graded and continuous in darkness and
+  light", citing Uusitalo et al. 1995a,b among others; its own data are on interneuron feedback to photoreceptors.
+
+### Also found: a sourced intrinsic off-mechanism in L1 and L3
+
+Uusitalo, Juusola & Weckström 1995b (*J Neurophysiol* 73:1782, abstract, truncated): dark-adapted L3 gives a
+light-OFF spike, and L1 does so when hyperpolarized. L2 does neither. Blocking Na⁺ channels (QX-314) "decreased or even
+abolished the light-OFF response". This qualifies Laughlin & Osorio's "LMCs are passive". For L3 at least, part of the
+off-response is intrinsic. In doomfly's LIF model, L1–L3 already spike. What the model lacks is the
+hyperpolarization-then-release that triggers such a spike, and that again needs input that falls below its dark level.
+
+### Next time: continue from here
+
+Nothing is running and no brain is loaded.
+
+1. **Existence test, dark photoreceptor drive + depression** (needs a design decision first, see 2). A constant dark
+   drive added to every light-driven photoreceptor (R1–R6, mapped R8), with `photoreceptor_filter='drive'`, crossed
+   with the depression points that gave the clearest on-transient. Scored on the lamina check, with dark rates of
+   L1–L3 and the medulla reported against the current ones. Prediction to write before running: an L1 off50
+   overshoot appears only when both dark drive and depression are on.
+2. **Decision needed:** dark drive lowers the L1–L3 dark rates (more inhibition at rest). Either accept the new dark
+   rates, or recalibrate the lamina bias (now 12) to restore them. The second adds a fitted step; the first changes
+   every downstream baseline.
+3. Size of dark release: full text of Uusitalo et al. 1995a, or Laughlin, Howard & Blakeslee 1987.
+
 ## 2026-12-17 — Laughlin & Osorio 1989, abstract only: the LMC off-response is a drop in photoreceptor input (reading only, no model change)
 
 The full text couldn't be fetched: the journal PDF host refused the request, an automated download was blocked, and
