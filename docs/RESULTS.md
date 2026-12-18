@@ -2,6 +2,73 @@
 
 Newest first. Every run is kept, including failures.
 
+## 2026-12-18 — Laughlin & Osorio full text; subtractive presynaptic antagonism: first L1 off-overshoot, grid stopped at 4 of 16 (model change, in progress)
+
+doomfly `v7-medulla-baseline` commits c9cb606 (code, driver, predictions) and de54a14 (bug fix, below).
+Outputs: `outputs/diagnostics/2026-12-17-v7-antagonism/`. Article notes and numbers: `docs/PHYSIOLOGY.md`.
+The predictions were hashed before the first run (`prereg-sha256.txt`) and committed while the grid was already running.
+
+### Why the 12-point dark-drive + depression grid (entry below) was not run
+
+The article, now read in full, argues against transmitter depletion, and favours a presynaptic, subtractive and probably
+incomplete reset. Its resistance data put dark release at roughly 5–13% of peak (inference), so d ≈ 7.2–7.5. The
+old grid's d = 10 and 15 were too high. **The new grid replaces it.**
+
+### What was built
+
+`V7Brain(antagonism_gain=k, antagonism_tau=tau)`, default off. For R1–R6 only: drive = max(0, p − k·a), where p is the
+smoothed drive and a follows max(0, p − d) with time constant tau. Grid: d ∈ {7.5, 10}, each with k = 0 and
+k ∈ {0.75, 0.9} × tau ∈ {10, 30, 100} ms, plus two d = 0 runs: 16 in all. Rule: the mechanism "can make LMC transients" if
+any point with d > 0 and k > 0 passes `lamina_robust` for L1, L2 and L3. Predictions are in `antagonism.py`.
+
+### Results so far (4 of 16; no verdict on the existence rule yet)
+
+The equivalence run passed, spike for spike in all 12 recorded groups. For d = 7.5 the recalibrated lamina bias is 12.875
+(dark L1 52.4, L2 22.9, L3 40.1 Hz, against targets 53.9, 24.1, 37.4).
+
+| d | k | tau (ms) | L1 sustained / off50 / late dark (Hz) | Robust L1 | Robust L2 | Robust L3 | Medulla sign |
+|---|---|---|---|---|---|---|---|
+| 0 | 0 | – | 29.7 / 43.1 / 53.9 | no | no | no | none |
+| 0 | 0.75 | 30 | 44.2 / 52.6 / 53.9 | no | no | no | none |
+| 7.5 | 0 | – | 33.2 / 41.8 / 52.4 | no | no | no | none |
+| 7.5 | 0.75 | 10 | 37.9 / **55.6** / 52.3 | **yes** | no | no | Mi1, Tm3, Tm1 |
+
+- **First robust L1 off-overshoot in this model.** off50 is 4,941 spikes; the largest late-dark 50 ms window has 4,774.
+  It appears with dark release and antagonism together, and in neither control, as predicted (1, 2, and 3 for d = 7.5).
+- L1 keeps a sustained light response at this point (prediction 4, so far).
+- **L2 misses the robust check** on the off side only (2,127 against a maximum of 2,192); it passes the nominal check. L3
+  fails both. The L1 on-transient is small (36.6 against 37.9 Hz sustained).
+
+### Bug, and what it showed: verdicts near the margin are fragile
+
+In the first version, a went negative while p rose from 0 to d after a reset. That moved the dark baseline by ≤ 0.13 Hz,
+and the driver's baseline assertion stopped the job. The fix floors p − d at 0. The affected point had been seen before
+the fix and was repeated; the grid, scoring and predictions are unchanged. The old run is in `antagonism-crash1.jsonl`.
+
+| d = 7.5, k = 0.75, tau = 10 | Robust L1 | Robust L2 | Robust L3 | Medulla sign / transience |
+|---|---|---|---|---|
+| before the fix (discarded) | yes | no | yes (3,874 against 3,872) | pass / pass |
+| after the fix | yes | no | no (3,515 against 3,836) | fail / fail (Tm2 offset below baseline) |
+
+A tiny change at the start of the run flipped L3 and both medulla verdicts. Only the L1 overshoot survived. So **a single
+deterministic run can't settle verdicts this close**, including the final pass/fail of this grid. The discarded medulla pass
+is not a result.
+
+### Next time: continue from here
+
+Nothing is running and no brain is loaded. The d = 7.5, k = 0.75, tau = 30 run was stopped partway and has no result.
+
+1. **Run the 12 remaining points.** From `~/doomfly`, branch `v7-medulla-baseline` (de54a14 or later). It appends to the
+   same file and reuses the stored d = 7.5 calibration; d = 10 gets a new one:
+   `F=outputs/doom-learning/physiology-v7; OPENBLAS_NUM_THREADS=1 .venv-neural/bin/python -u -m doom_learning_v7.antagonism $F/antagonism.jsonl $F/antagonism-calib.jsonl 7.5:0.75:30 7.5:0.75:100 7.5:0.9:10 7.5:0.9:30 7.5:0.9:100 10:0:30 10:0.75:10 10:0.75:30 10:0.75:100 10:0.9:10 10:0.9:30 10:0.9:100 > $F/antagonism-3.log 2>&1`
+   Runs so far took 194–363 s each, so about 40–75 min plus ~10 min or more for the d = 10 calibration.
+   If it is interrupted during that calibration, delete the partial `d=10.0` lines from `antagonism-calib.jsonl` before
+   restarting, because the driver reuses whatever is there.
+2. **Score** by the preregistered rule and report each prediction. Copy the outputs to
+   `outputs/diagnostics/2026-12-17-v7-antagonism/`.
+3. **Then test robustness** before believing any pass: repeat passing and near-miss points with small perturbations of the
+   starting state, with the number of repeats and the rule written down first.
+
 ## 2026-12-17 — Dark photoreceptor drive + depression, lamina bias recalibrated: built, stopped before any grid point (model change, in progress)
 
 doomfly `v7-medulla-baseline` commits eed4ae1 (code, driver and preregistration, before any run) and 5c981a6 (bug fix).

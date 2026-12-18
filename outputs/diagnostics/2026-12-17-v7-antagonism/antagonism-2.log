@@ -1,0 +1,19 @@
+dark 7.5: calibrating
+  chosen bias 12.875 m -0.0046
+== dark 7.5 gain 0.75 tau 10.0
+current 12.0 jump 0.0 tau 100.0 use 0.0 rec 200.0 filter drive off_latency {'L1': 0, 'L2': 20, 'L3': 0} pass False {'Mi1': True, 'Tm3': True, 'Tm1': True, 'Tm2': False} pass_transient False lamina {'L1': True, 'L2': True, 'L3': False} robust {'L1': True, 'L2': False, 'L3': False} dark 7.5 bias 12.875 wall 217s
+  Mi1  {'baseline': 3.9, 'onset': 6.6, 'offset': 3.7, 'light_sustained': 6.7, 'late_dark': 4.1, 'on50': 6.2, 'off50': 3.5}
+  Tm3  {'baseline': 12.4, 'onset': 19.7, 'offset': 11.9, 'light_sustained': 19.8, 'late_dark': 12.8, 'on50': 19.6, 'off50': 10.3}
+  Tm1  {'baseline': 16.3, 'onset': 13.0, 'offset': 17.0, 'light_sustained': 13.3, 'late_dark': 16.2, 'on50': 12.2, 'off50': 17.0}
+  Tm2  {'baseline': 11.3, 'onset': 8.3, 'offset': 11.2, 'light_sustained': 8.5, 'late_dark': 11.1, 'on50': 7.9, 'off50': 11.2}
+  L1   {'baseline': 52.4, 'onset': 37.5, 'offset': 54.0, 'light_sustained': 37.9, 'late_dark': 52.3, 'on50': 36.6, 'off50': 55.6}
+  L2   {'baseline': 22.9, 'onset': 17.7, 'offset': 24.5, 'light_sustained': 18.4, 'late_dark': 23.0, 'on50': 16.3, 'off50': 23.9}
+  L3   {'baseline': 40.1, 'onset': 36.0, 'offset': 40.8, 'light_sustained': 37.6, 'late_dark': 40.5, 'on50': 33.4, 'off50': 39.7}
+  Mi4  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  Mi9  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  Tm9  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  T4a  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  T5a  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  R1-6 {'baseline': 17.7, 'onset': 64.1, 'offset': 12.7, 'light_sustained': 56.4, 'late_dark': 17.7, 'on50': 79.9, 'off50': 0.0}
+  R8   {'baseline': 10.2, 'onset': 130.0, 'offset': 17.2, 'light_sustained': 132.0, 'late_dark': 10.2, 'on50': 126.2, 'off50': 29.0}
+== dark 7.5 gain 0.75 tau 30.0
