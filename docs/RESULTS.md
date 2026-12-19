@@ -2,7 +2,45 @@
 
 Newest first. Every run is kept, including failures.
 
-## 2026-12-19 — Antagonism grid finished: no point passes for L1, L2 and L3 together (model change, robustness repeats running)
+## 2026-12-19 — Antagonism robustness repeats: no robust pass; L1 transients hold in 20 of 20 runs (diagnostic only, no point adopted)
+
+doomfly `v7-medulla-baseline` 050597c. Outputs, rule and hashes: `outputs/diagnostics/2026-12-18-v7-antagonism-robustness/`.
+20 runs, 65 min of simulation wall time. Every neuron's starting voltage got uniform ±0.5 mV noise, seeds 1–5 at each point.
+
+### Verdict
+
+**The claim "subtractive antagonism with dark release can make LMC transients in this model" is not accepted.** No point
+passes `lamina_robust` for L1, L2 and L3 in 5 of 5 runs. Two points are fragile (1 of 5) and two fail (0 of 5).
+
+| d / k / tau | All three types | L1 | L2 | L3 | Nominal lamina | Medulla sign | Medulla transience | Verdict |
+|---|---|---|---|---|---|---|---|---|
+| 7.5 / 0.9 / 30 | 1/5 | 5/5 | 1/5 | 2/5 | 5/5 | 5/5 | 5/5 | fragile |
+| 7.5 / 0.75 / 30 | 0/5 | 5/5 | 0/5 | 0/5 | 3/5 | 3/5 | 2/5 | fail |
+| 10 / 0.9 / 30 | 1/5 | 5/5 | 2/5 | 1/5 | 5/5 | 4/5 | 4/5 | fragile |
+| 10 / 0.9 / 100 | 0/5 | 5/5 | 1/5 | 1/5 | 5/5 | 5/5 | 5/5 | fail |
+
+### Interpretation
+
+- **L1's on and off transients are robust** at these points: 20 of 20 runs. L2 and L3 sit at the margin.
+- **The robust check is strict.** off50 must beat the highest of 76 late-dark windows, so fluctuations of L2 and L3 in the
+  dark count against it. Against mean rates (the nominal check), three points pass 5/5. The rule was fixed beforehand and
+  is not relaxed now.
+- **Medulla (description only):** both criteria pass 5/5 at 7.5/0.9/30 and 10/0.9/100. These counts were not the
+  preregistered test, and the points were selected, so this needs a separate confirmation.
+- **The calibration is also fragile.** Tiny noise moves the dark baseline between levels. At d = 10 the unperturbed run
+  that set the bias had L3 at 39.9 Hz, but four of five seeds give 42.4–43.7 (target 37.4). At d = 7.5, seed 1 gives
+  L3 37.1 against 40.0–40.5 for the others. Calibrating on one deterministic run can pick an untypical state.
+
+### Next time: continue from here
+
+Nothing is running and no brain is loaded. The vision, conditioning and operant gates still fail, so no run counts as learning.
+
+1. **Confirm the medulla result**, with rule and predictions written first: d = 7.5, k = 0.9, tau = 30, new noise seeds, with
+   the k = 0 control under the same seeds. d = 7.5 is preferred over 10 because the article's numbers support it (inference).
+2. **Calibrate over several noise seeds**, not one run, before comparing values of d again.
+3. Whether a medulla pass is enough to go on while L2 and L3 miss the lamina rule is a decision for the user.
+
+## 2026-12-19 — Antagonism grid finished: no point passes for L1, L2 and L3 together (model change)
 
 doomfly `v7-medulla-baseline`, grid code de54a14, robustness driver 050597c. Outputs: `outputs/diagnostics/2026-12-17-v7-antagonism/`
 (`antagonism.jsonl`, all 16 points; `antagonism-calib.jsonl`; `antagonism-3.log`, the last 12 runs).
@@ -53,7 +91,7 @@ The d = 10 calibration chose bias 13.812 (dark L1 50.5, L2 21.5, L3 39.9 Hz, aga
 - Several points pass the medulla sign and transience criteria. These are single runs of a verdict already seen to flip,
   so they are not results yet; the repeats below count them, as description only.
 
-### Robustness repeats (running)
+### Robustness repeats (finished: see the entry above)
 
 Rule and driver: `outputs/diagnostics/2026-12-18-v7-antagonism-robustness/`, hashed before any of the last 12 points had
 been looked at. Points within 10% of passing, at most 4, each repeated 5 times with ±0.5 mV noise on every starting voltage.
