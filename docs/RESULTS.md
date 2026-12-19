@@ -2,6 +2,53 @@
 
 Newest first. Every run is kept, including failures.
 
+## 2026-12-19 — Antennal-lobe cut in the dark: the v7 runaway needs the cholinergic LN → LN edges, but the precursor stays on (diagnostic only, no model change)
+
+doomfly `v7-medulla-baseline`, d00b15a (`doom_learning_v7/dark_cut.py`). Rule, predictions and hashes, written before any
+run, with log and `runs.jsonl`: `outputs/diagnostics/2026-12-19-v7-dark-cut/`. Raw spikes stay in doomfly, untracked:
+`outputs/doom-learning/physiology-v7/dark-cut/`. v7, d = 0, medulla current 12, APL ×1, 6 s dark, noise seeds 1–10, with the 16,465
+cholinergic ALLN → ALLN edges at 0 in memory. Compared with the 10 stored uncut runs (3 s) of the medulla-current test.
+
+### Verdict
+
+**Necessary: 0 of 10 cut runs ignite, against 10 of 10 uncut** (one-sided Fisher p = 5 × 10⁻⁶). None ignites by 6 s either.
+Validity check passed: every cut run equals its uncut run in every neuron until the first cholinergic LN spike (0.12–2.77 s).
+
+| | Uncut, 3 s (stored) | Cut, 3 s | Cut, 6 s |
+|---|---|---|---|
+| Ignited | 10/10 | 0/10 | 0/10 |
+| Active KCs | 1,389–1,497 | 0 | 0 |
+| Precursor on | not scored | **10/10** | **10/10** |
+| VNC + ascending, spikes per s | – | 15,854–19,042 | 15,322–25,126 |
+| Central complex, spikes per s | – | 23,972–24,676 | 24,156–24,942 |
+| DNg33, spikes per s | – | 400–404 | 400–404 |
+
+All four predictions held: no ignition by 3 s, none by 6 s, precursor on in 10/10 at both times, and no partial run.
+
+### Interpretation
+
+- **The dark runaway in v7 and the cue-driven runaway in v6 need the same edges.** The medulla current opens another way into the same
+  antennal-lobe loop.
+- **The cut network is still not at rest.** The precursor runs at a steady level with no light. With the current at 0 these cells are
+  silent. So this is not a state to calibrate on, as stated before the runs.
+- In seed 1, VNC activity was higher at 6 s (25,126 against 15,854–19,042 at 3 s across runs). One run, not followed up.
+- **Limits.** Necessity by lesion, on one host; 0/10 bounds the ignition probability within 6 s only below 26% (one-sided 95%). It doesn't
+  show a physiological error in those edges, so it doesn't justify changing them.
+
+### Next time: continue from here
+
+Nothing is running and no brain is loaded. All gates still fail. Lamina and medulla tuning stays paused.
+
+1. **Find which medulla type drives the precursor:** dark runs at d = 0 with the current on one of Mi1, Tm3, Tm1 and Tm2 at a time, and on
+   all but one, scored for precursor and ignition separately. The precursor is the earlier fault, and v6 has it after cues.
+   - **Not written yet:** no driver, rule or predictions exist. Write and hash them before any run.
+   - Proposed: 8 conditions × 3 noise seeds, 3 s each, so 24 runs, one at a time (1 CPU, no swap). Quiet runs take about 35 s,
+     ignited ones about 140 s. Work from `~/doomfly`, branch `v7-medulla-baseline`.
+   - Reuse: `medulla_dark.py` (`measure`, setting the current through `b.tonic`), `dark_cut.py` (`rates`, `PRECURSOR` thresholds).
+   - Score the precursor **before** any jump: ignition raises VNC activity too. The all-on and all-off conditions are already
+     stored for seeds 1–10 in `outputs/doom-learning/physiology-v7/medulla-dark/`.
+2. **Physiology:** read Yaksi & Wilson 2010 and Huang et al. 2010 in full before any change to the LN → LN edges.
+
 ## 2026-12-19 — Review of the 2026-12-14 cuts against the v7 dark runaway (stored data only, no simulation)
 
 Question: do the antennal-lobe cuts made in v6 after cues carry over to v7, which runs away in the dark? Script and output:
@@ -36,7 +83,7 @@ change the LN → LN edges (full texts of Yaksi & Wilson 2010 and Huang et al. 2
   **"no jump" is not enough to call the dark state healthy or to calibrate on it.**
 - A cut is a probe. It doesn't justify a model change; the physiology is still missing.
 
-### Next time: continue from here
+### Next time: step 1 done, see the entry above
 
 Nothing is running and no brain is loaded.
 

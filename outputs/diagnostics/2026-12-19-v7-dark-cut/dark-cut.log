@@ -1,0 +1,10 @@
+seed 1 identical to 310 ms; ignited 3 s False 6 s False; precursor True True; total 4583 -> 4691 -> 4934; {'VNC': 25126, 'CX': 24474, 'DNg33': 404, 'ALLN_ach': 2, 'ALLN_gaba': 58, 'ALPN': 38} wall 150s
+seed 2 identical to 620 ms; ignited 3 s False 6 s False; precursor True True; total 4736 -> 4686 -> 4634; {'VNC': 15322, 'CX': 24156, 'DNg33': 404, 'ALLN_ach': 0, 'ALLN_gaba': 168, 'ALPN': 4} wall 175s
+seed 3 identical to 1090 ms; ignited 3 s False 6 s False; precursor True True; total 4715 -> 4670 -> 4692; {'VNC': 19440, 'CX': 24652, 'DNg33': 404, 'ALLN_ach': 0, 'ALLN_gaba': 286, 'ALPN': 2} wall 178s
+seed 4 identical to 540 ms; ignited 3 s False 6 s False; precursor True True; total 4637 -> 4678 -> 4634; {'VNC': 17268, 'CX': 24384, 'DNg33': 404, 'ALLN_ach': 0, 'ALLN_gaba': 208, 'ALPN': 12} wall 169s
+seed 5 identical to 120 ms; ignited 3 s False 6 s False; precursor True True; total 4730 -> 4655 -> 4662; {'VNC': 17868, 'CX': 24358, 'DNg33': 402, 'ALLN_ach': 0, 'ALLN_gaba': 234, 'ALPN': 14} wall 175s
+seed 6 identical to 870 ms; ignited 3 s False 6 s False; precursor True True; total 4592 -> 4658 -> 4690; {'VNC': 19614, 'CX': 24246, 'DNg33': 400, 'ALLN_ach': 0, 'ALLN_gaba': 194, 'ALPN': 4} wall 165s
+seed 7 identical to 510 ms; ignited 3 s False 6 s False; precursor True True; total 4758 -> 4645 -> 4681; {'VNC': 18516, 'CX': 24796, 'DNg33': 402, 'ALLN_ach': 0, 'ALLN_gaba': 230, 'ALPN': 8} wall 188s
+seed 8 identical to 960 ms; ignited 3 s False 6 s False; precursor True True; total 4694 -> 4636 -> 4649; {'VNC': 16738, 'CX': 24232, 'DNg33': 402, 'ALLN_ach': 0, 'ALLN_gaba': 384, 'ALPN': 8} wall 171s
+seed 9 identical to 260 ms; ignited 3 s False 6 s False; precursor True True; total 4669 -> 4669 -> 4678; {'VNC': 17818, 'CX': 24942, 'DNg33': 402, 'ALLN_ach': 4, 'ALLN_gaba': 178, 'ALPN': 10} wall 147s
+seed 10 identical to 2770 ms; ignited 3 s False 6 s False; precursor True True; total 4626 -> 4662 -> 4665; {'VNC': 17076, 'CX': 24212, 'DNg33': 402, 'ALLN_ach': 0, 'ALLN_gaba': 244, 'ALPN': 8} wall 148s
