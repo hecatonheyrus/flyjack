@@ -2,6 +2,63 @@
 
 Newest first. Every run is kept, including failures.
 
+## 2026-12-19 — Antagonism grid finished: no point passes for L1, L2 and L3 together (model change, robustness repeats running)
+
+doomfly `v7-medulla-baseline`, grid code de54a14, robustness driver 050597c. Outputs: `outputs/diagnostics/2026-12-17-v7-antagonism/`
+(`antagonism.jsonl`, all 16 points; `antagonism-calib.jsonl`; `antagonism-3.log`, the last 12 runs).
+
+### Verdict
+
+**The existence rule fails: 0 of 12 points with dark release and antagonism pass `lamina_robust` for L1, L2 and L3.**
+L1 passes at 10 of those 12 points and at none of the four controls.
+
+Margins are spike-count ratios; above 1 passes. On = lowest 50 ms sustained-light window / on50. Off = off50 / highest
+50 ms late-dark window. The nominal check compares with mean rates instead of the extreme windows.
+
+| d | k | tau (ms) | L1 on | L1 off | L2 on | L2 off | L3 off | Robust | Nominal lamina | Medulla sign / transience |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | 0 | – | 0.826 | 0.780 | 0.783 | 0.706 | 0.938 | none | fail | fail / fail |
+| 0 | 0.75 | 30 | 1.181 | 0.963 | 1.008 | 0.937 | 0.885 | none | fail | fail / fail |
+| 7.5 | 0 | – | 0.936 | 0.780 | 0.973 | 0.716 | 0.872 | none | fail | fail / fail |
+| 7.5 | 0.75 | 10 | 1.017 | 1.035 | 1.053 | 0.970 | 0.916 | L1 | fail | fail / fail |
+| 7.5 | 0.75 | 30 | 1.036 | 1.014 | 1.043 | 0.984 | 0.942 | L1 | pass | fail / fail |
+| 7.5 | 0.75 | 100 | 1.025 | 0.926 | 1.052 | 0.846 | 0.943 | none | pass | pass / pass |
+| 7.5 | 0.9 | 10 | 1.098 | 1.052 | 1.095 | 1.006 | 0.907 | L1, L2 | pass | pass / pass |
+| 7.5 | 0.9 | 30 | 1.155 | 1.075 | 1.125 | 1.057 | 0.976 | L1, L2 | pass | pass / pass |
+| 7.5 | 0.9 | 100 | 1.092 | 0.952 | 1.125 | 0.902 | 0.864 | none | fail | pass / pass |
+| 10 | 0 | – | 0.967 | 0.848 | 0.856 | 0.934 | 0.890 | none | fail | fail / fail |
+| 10 | 0.75 | 10 | 1.022 | 1.118 | 0.892 | 1.044 | 0.961 | L1 | fail | pass / fail |
+| 10 | 0.75 | 30 | 1.042 | 1.118 | 0.898 | 1.073 | 0.990 | L1 | fail | pass / pass |
+| 10 | 0.75 | 100 | 1.043 | 1.023 | 0.910 | 0.988 | 0.973 | L1 | fail | pass / fail |
+| 10 | 0.9 | 10 | 1.069 | 1.127 | 0.919 | 1.069 | 0.930 | L1 | fail | pass / pass |
+| 10 | 0.9 | 30 | 1.112 | 1.180 | 0.937 | 1.098 | 0.982 | L1 | pass | pass / pass |
+| 10 | 0.9 | 100 | 1.087 | 1.084 | 0.932 | 1.128 | 1.007 | L1, L3 | pass | pass / pass |
+
+The d = 10 calibration chose bias 13.812 (dark L1 50.5, L2 21.5, L3 39.9 Hz, against targets 53.9, 24.1, 37.4).
+
+### Predictions
+
+1. **Held.** With k = 0, no robust L1 off-overshoot at d = 0, 7.5 or 10.
+2. **Held.** d = 0, k = 0.75: an L1 on-transient, no off-overshoot.
+3. **Held.** Robust L1 off-overshoot at 10 of 12 points (not at d = 7.5, tau = 100, either k), and the L1 off margin is
+   larger for d = 10 than for d = 7.5 in all six matched pairs.
+4. **Held.** L1 sustained light stays below late dark at every k > 0 point.
+
+### Interpretation
+
+- Dark release and antagonism together give L1 its on/off transients, as predicted. The failure is in the other types.
+- **What blocks the pass changes with d.** At d = 7.5 the L3 off side fails at every point. At d = 10 the L2 on side
+  fails at every point: L2's onset rate is within 1 Hz of its sustained light rate (slightly below it at two points). Why is not tested.
+- Closest: d = 7.5, k = 0.9, tau = 30 (L1 and L2 pass, L3 off 0.976).
+- Several points pass the medulla sign and transience criteria. These are single runs of a verdict already seen to flip,
+  so they are not results yet; the repeats below count them, as description only.
+
+### Robustness repeats (running)
+
+Rule and driver: `outputs/diagnostics/2026-12-18-v7-antagonism-robustness/`, hashed before any of the last 12 points had
+been looked at. Points within 10% of passing, at most 4, each repeated 5 times with ±0.5 mV noise on every starting voltage.
+Chosen by the rule: 7.5/0.9/30, 7.5/0.75/30, 10/0.9/30, 10/0.9/100 (d/k/tau). Only 5/5 counts as a pass.
+
 ## 2026-12-18 — Laughlin & Osorio full text; subtractive presynaptic antagonism: first L1 off-overshoot, grid stopped at 4 of 16 (model change, in progress)
 
 doomfly `v7-medulla-baseline` commits c9cb606 (code, driver, predictions) and de54a14 (bug fix, below).
