@@ -2,6 +2,44 @@
 
 Newest first. Every run is kept, including failures.
 
+## 2026-12-19 — The v7 medulla current makes the dark network run away: 10 of 10 with it, 0 of 10 without (diagnostic only, no model change)
+
+doomfly `v7-medulla-baseline`, driver `doom_learning_v7/medulla_dark.py` (on top of 77900f5). Rule, predictions and hashes, written before
+any run, with log and `runs.jsonl`: `outputs/diagnostics/2026-12-19-v7-medulla-dark/`. Raw spikes stay in doomfly, untracked:
+`outputs/doom-learning/physiology-v7/medulla-dark/`. 3 s dark, d = 0, lamina bias 12; medulla current 12 (v7) or 0 (v6) on Mi1, Tm3,
+Tm1 and Tm2; the same 10 noise seeds in both. Two unperturbed runs reproduced the stored runs exactly (first 2 s).
+
+### Verdict
+
+**Supported** (one-sided Fisher p = 5 × 10⁻⁶). Ignited means at least 10% of KCs active in the last 0.5 s.
+
+| Medulla current | Ignited | Active KCs, last 0.5 s | Spikes per 10 ms, last 0.5 s | Jump time |
+|---|---|---|---|---|
+| 12 (v7) | **10/10** | 1,389–1,497 (34–37%) | 9,334–9,645; seed 10: 6,603, jumped late | 0.15–1.12 s; seed 10: 2.79 s |
+| 0 (v6) | **0/10** | 0 | 2,666–2,677 | none |
+
+All three predictions held: n12 ≥ 4; n0 = 0; of the unperturbed runs, only the one with the current ignited (at 0.92 s).
+
+### Interpretation
+
+- **The v7 working point is not usable as it stands.** With this current, the network falls into the runaway within 3 s in the dark.
+- **The calibration target is contaminated** (the entry below said "probably"). The unperturbed d = 0 run that defines it ignited at
+  0.92 s, and the target window is 1.0–2.0 s. The lamina biases for d = 7.5 and 10 were matched to a network in runaway.
+- The light-step results since v7 was introduced need repeating on a quiet network before they are used. Their verdicts stay as records.
+- d = 7.5 ignited in 6 of the same 10 seeds, against 10 here. Dark drive and lamina bias both differ, so this is only a description.
+- **Limits.** 0/10 in 3 s only bounds the ignition probability below 26% (one-sided 95%), and v6 still runs away after some cues.
+  The test doesn't show which of the four types matters, the route to the central brain, or whether a smaller current is safe.
+
+### Next time: continue from here
+
+Nothing is running and no brain is loaded. All gates still fail. Lamina and medulla tuning stays paused.
+
+1. **Choose the direction (user's decision).** (a) Look for a smaller current that stays quiet: dark runs at, for example, 3, 6 and 9, same
+   scoring. (b) Go after the runaway itself, which v6 also has after cues, starting with the antennal-lobe local neurons.
+   Recommended: (b). A smaller current may only delay the jump, and cues would still set it off.
+2. After either: recalibrate on quiet runs over several seeds, then repeat the light-step tests with new seeds.
+3. Every later run should report total spikes and KC activity.
+
 ## 2026-12-19 — The dark "switch" is the network-wide runaway, with no light at all (diagnostic only, no model change)
 
 doomfly `v7-medulla-baseline` 77900f5 (`darkstate.py`). Outputs: `outputs/diagnostics/2026-12-19-v7-dark-state/` (rules and hashes,
@@ -43,7 +81,7 @@ spikes per second, and from 0 to about 1,500 of 4,064 KCs (37%) are active. The 
 - **The light-step benchmarks mix ignited and quiet networks.** Verdicts are unchanged as records, but the lamina and medulla
   comparisons need repeating on a network that stays quiet. Of the confirmation seeds, 7 and 9 ignited in the dark; 9 is the one that failed.
 
-### Next time: continue from here
+### Next time: step 1 done, see the entry above
 
 Nothing is running and no brain is loaded. All gates still fail. **Pause lamina and medulla tuning until the dark network is stable.**
 
