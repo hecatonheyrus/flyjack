@@ -1,0 +1,42 @@
+"""Exploratory, written after seeing the runs: ignition order aligned to the whole-network jump, start-up burst excluded."""
+import json, numpy as np
+from doom_learning.common import annotations
+from doom_learning_v7 import darkstate as S
+P = 'outputs/doom-learning/physiology-v7/darkstate/'
+ids = np.load(P + 'ids.npy'); A = annotations(ids); names, code, cells = S.type_table(ids)
+first = np.array([np.flatnonzero(code == i)[0] for i in range(len(names))])
+sup = A.superclass.fillna('none').to_numpy().astype(str); cls = A['class'].fillna('none').to_numpy().astype(str)
+an = json.load(open(P + 'analysis.json')); sw = [int(s) for s, v in an['switched'].items() if v]
+T, tot, t0, extra, kc = {}, {}, {}, 0, {}
+for s in range(1, 21):
+    x = np.load(P + f'seed{s:02d}.npz')['spikes']; T[s] = S.by_type(x, code, len(names)); tot[s] = x.sum(0).astype(float)
+    k = np.char.startswith(names[code], 'KC'); kc[s] = (int((x[k, 200:].sum(1) > 0).sum()), int(k.sum()))
+    if s in sw:
+        w = np.convolve(tot[s], np.ones(3) / 3, 'same'); t0[s] = int(np.flatnonzero(w[10:] > 7800)[0]) + 10
+        if t0[s] >= 45: extra = extra + x[:, 200:].sum(1) / 100. - x[:, 10:t0[s] - 15].sum(1) / (t0[s] - 25)
+print('network jump ms', {s: 10 * t for s, t in t0.items()})
+print('dark rate per s, low', np.mean([tot[s][200:].mean() * 100 for s in tot if s not in sw]).round(), 'high', np.mean([tot[s][200:].mean() * 100 for s in sw]).round())
+print('KCs active in last second', kc)
+for lab, g in (('superclass', sup), ('class', cls)):
+    u, c = np.unique(g, return_inverse=True); e = np.bincount(c, weights=extra) / extra.sum(); o = np.argsort(-e)[:9]
+    print(lab, 'share of extra spikes', {str(u[i]): round(float(e[i]), 3) for i in o})
+late = [s for s in sw if t0[s] >= 45]; R = []
+for i, n in enumerate(names):
+    if n == '': continue
+    on = []
+    for s in late:
+        x = T[s][i]; pre = x[10:t0[s] - 15].mean(); post = x[200:].mean()
+        if post < max(.01 * cells[i], 5 * pre): break   # >= 1 Hz per cell and >= 5x before
+        w = np.convolve(x, np.ones(3) / 3, 'same'); below = np.flatnonzero(w[:t0[s] + 30] < (pre + post) / 2)
+        on.append((below[-1] + 1 - t0[s]) * 10)
+    else: R.append((float(np.median(on)), n, on, int(cells[i]), round(post / cells[i] * 100, 1), sup[first[i]], cls[first[i]]))
+R.sort(); print('late switchers', late, 'types', len(R))
+for r in R[:45]: print(*r)
+# build-up: types raised 150-50 ms before the jump in every late switcher
+B = []
+for i, n in enumerate(names):
+    if n == '': continue
+    d = [(T[s][i, t0[s] - 15:t0[s] - 5].mean() - T[s][i, 10:t0[s] - 15].mean()) for s in late]; sd = [T[s][i, 10:t0[s] - 15].std() / 10 ** .5 for s in late]
+    z = [a / (b + .05) for a, b in zip(d, sd)]
+    if min(z) > 1: B.append((round(min(z), 1), n, np.round(d, 1).tolist(), int(cells[i]), sup[first[i]]))
+B.sort(reverse=True); print('build-up', len(B)); [print(*b) for b in B[:15]]

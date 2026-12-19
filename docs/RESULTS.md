@@ -2,6 +2,56 @@
 
 Newest first. Every run is kept, including failures.
 
+## 2026-12-19 — The dark "switch" is the network-wide runaway, with no light at all (diagnostic only, no model change)
+
+doomfly `v7-medulla-baseline` 77900f5 (`darkstate.py`). Outputs: `outputs/diagnostics/2026-12-19-v7-dark-state/` (rules and hashes,
+log, `analysis.json`, exploratory script and log). Raw spikes of every neuron (54 MB) stay in doomfly, untracked:
+`outputs/doom-learning/physiology-v7/darkstate/`. 20 dark-only runs of 3 s at d = 7.5; seeds 1–10 reproduce the stored runs exactly.
+
+### Verdict
+
+**In 10 of 20 dark runs the whole network ignites, at 0.16–1.25 s, and stays ignited.** Activity goes from 0.54 to 1.03 million
+spikes per second, and from 0 to about 1,500 of 4,064 KCs (37%) are active. The 3 Hz step in L3 is only a side effect.
+
+**Correction:** the entry below calls this "two dark levels" depending on the start. All 20 runs start low; half then switch, one way.
+
+### Preregistered result
+
+1. **Held.** All held-out runs start low.
+2. **Held.** No switched run returns to low.
+3. **Not supported.** Types do ignite (2,178 of them), but the five candidates (AVLP076, AVLP078, AVLP434_a, CB0609, CB0677) are an
+   artifact: the first five by alphabet in a 61-way tie at −325 ms. Their "onset" falls in the start-up burst (first 60 ms) of
+   early-switching runs. My onset rule did not exclude that burst.
+4. **Held formally, but uninformative.** The five marked the switch in 4/4 switched and 0/6 unswitched held-out runs. With 2,178
+   types igniting together, almost any of them would. It says nothing about the source.
+
+### Exploratory (written after seeing the runs)
+
+- Aligned to the network jump in the five late switchers (seeds 3, 7, 9, 12, 15), almost everything ignites within about 30 ms.
+  Among the earliest (median −20 ms) are the antennal-lobe local neuron lLN2P_c (9 cells, to 326 Hz) and five lateral-horn types.
+- Extra spikes: 80% central-brain intrinsic; by class, AL projection neurons 18%, AL local neurons 15%, olfactory receptor neurons 4%.
+  That resembles the 2026-12-13 plateau (16%, 14%, 4%), where lLN2P cells also ignited early.
+- **No build-up:** no type is raised in all five runs 150–50 ms before the jump. At this resolution it looks like a chance trigger.
+
+### What this means for earlier results
+
+- **The v7 working point is unstable in the dark.** The same L3 step shows in the stored unperturbed runs: at about 1 s with d = 0
+  and medulla current 12, but not with medulla current 0 (v6) in 2 s of dark. One run each, and read from L3 only. This suggests
+  that the medulla current makes ignition possible (inference, not tested).
+- **The calibration target is probably contaminated.** The d = 0 dark rates (1–2 s) were taken just after such a step, so
+  the lamina biases for d = 7.5 and 10 were matched to a network that was probably in runaway.
+- **The light-step benchmarks mix ignited and quiet networks.** Verdicts are unchanged as records, but the lamina and medulla
+  comparisons need repeating on a network that stays quiet. Of the confirmation seeds, 7 and 9 ignited in the dark; 9 is the one that failed.
+
+### Next time: continue from here
+
+Nothing is running and no brain is loaded. All gates still fail. **Pause lamina and medulla tuning until the dark network is stable.**
+
+1. **Test whether the medulla current causes it:** dark-only runs at d = 0 with medulla current 0 and 12, same seeds, 3 s, scored by
+   ignition (total spikes > 7,800 per 10 ms). Rule and predictions first. Note that no ignition in 3 s doesn't prove stability.
+2. **Then test cause in the antennal lobe** with in-memory cuts (local neurons, as in the 2026-12-14 entries), in the dark.
+3. Any later benchmark must report total spikes and KC activity, so that a runaway can't pass unnoticed.
+
 ## 2026-12-19 — Medulla confirmation at d = 7.5, k = 0.9, tau = 30: not confirmed, 4 of 5 (diagnostic only, no point adopted)
 
 doomfly `v7-medulla-baseline`, driver `doom_learning_v7/medulla_confirm.py` (on top of 050597c). Rule, predictions and hashes, written
@@ -33,11 +83,11 @@ light-off rate was 0.07 Hz *below* baseline, where it must be above.
   offset changes. This per-type reading was not the preregistered outcome.
 - **Tm2's light-off response is too small to be reliable.** It was 0.02–0.91 Hz in the earlier five repeats too. Adding those
   gives 9/10 overall, but the rule was 5/5 on new seeds, and the earlier five are what selected this point.
-- **The dark state has two levels at this bias.** Over seeds 1–10, L3 starts at about 37 Hz (seeds 1, 6, 8, 10) or 40 Hz (the
+- **The dark state has two levels at this bias** (corrected in the entry above: a one-way network-wide runaway)**.** Over seeds 1–10, L3 starts at about 37 Hz (seeds 1, 6, 8, 10) or 40 Hz (the
   other six); L2 and Mi1 shift with it. The d = 7.5 bias was calibrated on a run at the upper level. The one failure was at the
   upper level, but other upper-level seeds passed.
 
-### Next time: continue from here
+### Next time: step 1 done, see the entry above
 
 Nothing is running and no brain is loaded. All gates still fail, so no run counts as learning.
 

@@ -1,0 +1,52 @@
+network jump ms {2: 200, 3: 910, 4: 160, 5: 160, 7: 1110, 9: 540, 12: 1250, 15: 710, 16: 170, 19: 250}
+dark rate per s, low 543563.0 high 1026481.0
+KCs active in last second {1: (0, 4064), 2: (1532, 4064), 3: (1492, 4064), 4: (1545, 4064), 5: (1488, 4064), 6: (0, 4064), 7: (1515, 4064), 8: (0, 4064), 9: (1567, 4064), 10: (0, 4064), 11: (0, 4064), 12: (1505, 4064), 13: (0, 4064), 14: (0, 4064), 15: (1567, 4064), 16: (1558, 4064), 17: (0, 4064), 18: (0, 4064), 19: (1522, 4064), 20: (0, 4064)}
+superclass share of extra spikes {'cb_intrinsic': 0.796, 'ol_intrinsic': 0.059, 'cb_sensory': 0.056, 'vnc_intrinsic': 0.046, 'descending_neuron': 0.015, 'ascending_neuron': 0.008, 'visual_centrifugal': 0.008, 'vnc_motor': 0.006, 'visual_projection': 0.005}
+class share of extra spikes {'none': 0.574, 'ALPN': 0.177, 'ALLN': 0.153, 'olfactory': 0.039, 'Kenyon_Cell': 0.019, 'hygrosensory': 0.01, 'CX': 0.009, 'thermosensory': 0.007, 'ALIN': 0.004}
+late switchers [3, 7, 9, 12, 15] types 2100
+-20.0 LHAV3e4_b [0, -20, -20, -20, -20] 2 32.0 cb_intrinsic none
+-20.0 LHPV1c1 [0, -20, -20, -20, -20] 3 41.7 cb_intrinsic none
+-20.0 LHPV4a1 [-10, -20, -20, -20, -10] 6 30.7 cb_intrinsic none
+-20.0 LHPV5b2 [0, -20, -20, -10, -20] 17 3.5 cb_intrinsic none
+-20.0 LHPV6a3 [0, -20, -20, -10, -20] 6 7.8 cb_intrinsic none
+-20.0 lLN2P_c [-20, -20, -10, -10, -20] 9 325.8 cb_intrinsic ALLN
+-10.0 AL-AST1 [0, -10, -10, -10, -10] 3 202.0 cb_intrinsic ALON
+-10.0 AL-MBDL1 [-10, -10, -10, -10, -20] 2 223.5 cb_intrinsic ALIN
+-10.0 AMMC010 [-10, -10, -10, 0, -10] 2 25.5 cb_intrinsic none
+-10.0 AMMC036 [-10, 0, -10, 230, -10] 6 9.8 cb_intrinsic none
+-10.0 AN06B040 [-10, -10, -10, 0, -10] 2 61.5 ascending_neuron none
+-10.0 ANXXX013 [-10, -10, 0, 0, -10] 2 130.5 ascending_neuron none
+-10.0 CB0367 [0, -10, -10, 0, -10] 2 105.5 cb_intrinsic none
+-10.0 CB0396 [-10, -10, -10, 0, -10] 2 133.0 cb_intrinsic none
+-10.0 CB0650 [-10, -10, 0, 0, -10] 4 89.0 cb_intrinsic ALPN
+-10.0 CB0994 [-10, -10, -10, 0, -10] 4 57.5 cb_intrinsic none
+-10.0 CB1219 [-10, -10, -10, 0, -10] 6 83.2 cb_intrinsic none
+-10.0 CB1241 [-10, -10, -10, 0, -10] 4 61.0 cb_intrinsic none
+-10.0 CB1247 [-10, -10, -10, 0, -10] 2 84.5 cb_intrinsic none
+-10.0 CB1276 [0, -10, -10, 0, -10] 8 57.8 cb_intrinsic none
+-10.0 CB1326 [-10, -10, -10, 0, -10] 3 17.3 cb_intrinsic none
+-10.0 CB1359 [0, -10, -20, -10, -10] 10 4.3 cb_intrinsic none
+-10.0 CB1432 [0, -10, -10, 0, -10] 5 140.2 cb_intrinsic none
+-10.0 CB1483 [-10, -10, 0, 0, -10] 3 109.3 cb_intrinsic none
+-10.0 CB1503 [0, -10, -10, -10, -10] 5 51.2 cb_intrinsic none
+-10.0 CB1577 [-10, -10, 0, 0, -10] 3 79.3 cb_intrinsic none
+-10.0 CB1619 [0, -10, -10, 0, -10] 4 111.8 cb_intrinsic none
+-10.0 CB1663 [0, -20, -10, -10, -20] 4 11.5 cb_intrinsic none
+-10.0 CB1687 [-10, -10, 0, 0, -10] 5 24.0 cb_intrinsic none
+-10.0 CB1811 [0, -10, -10, 0, -10] 4 117.0 cb_intrinsic none
+-10.0 CB1846 [-10, -10, 0, 0, -10] 4 29.2 cb_intrinsic none
+-10.0 CB1927 [-10, -10, 0, 0, -10] 2 102.5 cb_intrinsic none
+-10.0 CB2111 [0, -10, -10, 0, -10] 2 112.0 cb_intrinsic none
+-10.0 CB2463 [0, -10, -10, 0, -10] 4 92.8 cb_intrinsic none
+-10.0 CB2480 [0, -10, -10, 0, -10] 6 92.7 cb_intrinsic none
+-10.0 CB2667 [10, -10, -10, -10, -10] 5 12.4 cb_intrinsic none
+-10.0 CB2725 [0, -10, -10, 0, -10] 2 100.5 cb_intrinsic none
+-10.0 CB2733 [0, -10, -10, 0, -10] 3 105.3 cb_intrinsic none
+-10.0 CB2770 [0, -10, -10, 0, -10] 5 102.6 cb_intrinsic none
+-10.0 CB2782 [-10, -20, -10, -10, -10] 3 40.0 cb_intrinsic none
+-10.0 CB2786 [0, -10, -10, 0, -10] 4 52.2 cb_intrinsic none
+-10.0 CB2790 [-10, -10, -10, 0, -10] 2 93.0 cb_intrinsic none
+-10.0 CB2861 [0, -10, -10, 0, -10] 2 112.5 cb_intrinsic none
+-10.0 CB2880 [0, -10, -10, 0, -10] 2 107.0 cb_intrinsic none
+-10.0 CB2889 [0, -10, -10, -10, -10] 1 102.0 cb_intrinsic none
+build-up 0
