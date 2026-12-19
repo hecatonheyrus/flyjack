@@ -2,6 +2,49 @@
 
 Newest first. Every run is kept, including failures.
 
+## 2026-12-19 — Review of the 2026-12-14 cuts against the v7 dark runaway (stored data only, no simulation)
+
+Question: do the antennal-lobe cuts made in v6 after cues carry over to v7, which runs away in the dark? Script and output:
+`outputs/diagnostics/2026-12-19-dark-runaway-route/` (read-only, exploratory, on the saved d = 0 spikes of the entry below).
+
+### What the earlier cuts established (v6, right_blue, blue and horizontal, one seed each)
+
+| Change | Plateau after |
+|---|---|
+| Cholinergic LN → LN edges cut (16,465), APL ×1 and ×3 | 0 of 3 cues |
+| Same edges × 0.25 / × 0.5 / × 0.75 (APL ×3) | 0 / 1 / 3 of 3 cues |
+| lLN1_bc output cut; ambiguous-sign LNs flipped (APL ×3) | 3 of 3; 2 of 3 |
+| All brain–VNC edges cut (APL ×3) | 1 of 3 |
+
+They left two gaps: a 1.3× precursor state (VNC loop and central complex) that survives the cut, and no physiological reason to
+change the LN → LN edges (full texts of Yaksi & Wilson 2010 and Huang et al. 2010 not read).
+
+### What the stored v7 runs show
+
+- **The same antennal-lobe stage.** In all 11 runs with the current, the cholinergic LNs go from at most 2 spikes per 10 ms to over
+  250 within about 40 ms around the jump, at or just before the projection neurons. In the 8 runs with a usable quiet stretch they
+  fire nothing before it. KCs follow.
+- **The "quiet" v7 state is not quiet.** Before the jump, in those 8 runs, VNC and ascending cells fire 17–21k spikes per second, the
+  central complex 21–24k and DNg33 about 400. These match the 1.3× precursor levels (18–20k, 22–24k, about 385). With the current at 0,
+  all these groups are silent in all 11 runs.
+- So the medulla current seems to hold v7 in the precursor state from the start, and the antennal lobe then ignites from it at a random
+  time. This is ordering, not cause.
+
+### What follows
+
+- The LN → LN cut will probably stop the dark jump but leave the precursor on. The network would then still not be at rest, so
+  **"no jump" is not enough to call the dark state healthy or to calibrate on it.**
+- A cut is a probe. It doesn't justify a model change; the physiology is still missing.
+
+### Next time: continue from here
+
+Nothing is running and no brain is loaded.
+
+1. **Preregister and run the cut in the dark:** v7, d = 0, current 12, cholinergic LN → LN edges cut, noise seeds 1–10, compared with the 10
+   stored uncut runs. Primary: KC ignition as below. Also score the precursor (VNC, central complex, DNg33) separately.
+2. **Then the precursor:** which of Mi1, Tm3, Tm1 and Tm2 drives it, and by what route.
+3. **Physiology:** read the two full texts before any change to the LN → LN edges.
+
 ## 2026-12-19 — The v7 medulla current makes the dark network run away: 10 of 10 with it, 0 of 10 without (diagnostic only, no model change)
 
 doomfly `v7-medulla-baseline`, driver `doom_learning_v7/medulla_dark.py` (on top of 77900f5). Rule, predictions and hashes, written before
@@ -30,7 +73,7 @@ All three predictions held: n12 ≥ 4; n0 = 0; of the unperturbed runs, only the
 - **Limits.** 0/10 in 3 s only bounds the ignition probability below 26% (one-sided 95%), and v6 still runs away after some cues.
   The test doesn't show which of the four types matters, the route to the central brain, or whether a smaller current is safe.
 
-### Next time: continue from here
+### Next time: direction (b) chosen, see the entry above
 
 Nothing is running and no brain is loaded. All gates still fail. Lamina and medulla tuning stays paused.
 
