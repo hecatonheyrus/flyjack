@@ -1,0 +1,160 @@
+== gain 0.9 seed 6
+current 12.0 jump 0.0 tau 100.0 use 0.0 rec 200.0 filter drive off_latency {'L1': 0, 'L2': 10, 'L3': 0} pass True {'Mi1': True, 'Tm3': True, 'Tm1': True, 'Tm2': True} pass_transient True lamina {'L1': True, 'L2': True, 'L3': True} robust {'L1': True, 'L2': True, 'L3': False} dark 7.5 bias 12.875 wall 137s
+  Mi1  {'baseline': 2.9, 'onset': 4.8, 'offset': 2.0, 'light_sustained': 4.0, 'late_dark': 2.8, 'on50': 5.5, 'off50': 2.2}
+  Tm3  {'baseline': 10.2, 'onset': 16.1, 'offset': 8.3, 'light_sustained': 13.8, 'late_dark': 10.1, 'on50': 18.4, 'off50': 7.8}
+  Tm1  {'baseline': 15.6, 'onset': 13.1, 'offset': 17.6, 'light_sustained': 13.7, 'late_dark': 15.9, 'on50': 12.5, 'off50': 16.5}
+  Tm2  {'baseline': 9.3, 'onset': 7.2, 'offset': 9.9, 'light_sustained': 7.8, 'late_dark': 9.4, 'on50': 6.9, 'off50': 9.6}
+  L1   {'baseline': 51.9, 'onset': 39.1, 'offset': 56.3, 'light_sustained': 42.2, 'late_dark': 51.9, 'on50': 35.6, 'off50': 57.5}
+  L2   {'baseline': 21.5, 'onset': 17.4, 'offset': 24.6, 'light_sustained': 18.2, 'late_dark': 21.7, 'on50': 16.6, 'off50': 24.4}
+  L3   {'baseline': 37.4, 'onset': 33.3, 'offset': 38.1, 'light_sustained': 34.5, 'late_dark': 37.2, 'on50': 29.0, 'off50': 38.6}
+  Mi4  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  Mi9  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  Tm9  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  T4a  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  T5a  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  R1-6 {'baseline': 17.7, 'onset': 55.3, 'offset': 5.4, 'light_sustained': 36.1, 'late_dark': 18.2, 'on50': 97.6, 'off50': 0.0}
+  R8   {'baseline': 11.4, 'onset': 129.9, 'offset': 17.9, 'light_sustained': 132.0, 'late_dark': 12.0, 'on50': 127.2, 'off50': 28.7}
+== gain 0.0 seed 6
+current 12.0 jump 0.0 tau 100.0 use 0.0 rec 200.0 filter drive off_latency {'L1': 30, 'L2': 10, 'L3': 0} pass False {'Mi1': False, 'Tm3': False, 'Tm1': False, 'Tm2': False} pass_transient False lamina {'L1': False, 'L2': False, 'L3': False} robust {'L1': False, 'L2': False, 'L3': False} dark 7.5 bias 12.875 wall 161s
+  Mi1  {'baseline': 2.9, 'onset': 5.9, 'offset': 3.6, 'light_sustained': 6.4, 'late_dark': 3.9, 'on50': 5.5, 'off50': 6.1}
+  Tm3  {'baseline': 10.2, 'onset': 19.1, 'offset': 11.4, 'light_sustained': 19.5, 'late_dark': 12.3, 'on50': 18.9, 'off50': 15.6}
+  Tm1  {'baseline': 15.6, 'onset': 11.7, 'offset': 15.1, 'light_sustained': 11.7, 'late_dark': 16.1, 'on50': 12.5, 'off50': 13.3}
+  Tm2  {'baseline': 9.3, 'onset': 6.0, 'offset': 8.7, 'light_sustained': 5.7, 'late_dark': 10.8, 'on50': 6.6, 'off50': 6.7}
+  L1   {'baseline': 51.9, 'onset': 33.3, 'offset': 49.2, 'light_sustained': 32.9, 'late_dark': 52.3, 'on50': 34.6, 'off50': 41.5}
+  L2   {'baseline': 21.5, 'onset': 15.7, 'offset': 20.9, 'light_sustained': 15.6, 'late_dark': 22.7, 'on50': 16.1, 'off50': 17.5}
+  L3   {'baseline': 37.4, 'onset': 29.0, 'offset': 37.1, 'light_sustained': 29.2, 'late_dark': 39.9, 'on50': 27.8, 'off50': 36.3}
+  Mi4  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  Mi9  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  Tm9  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  T4a  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  T5a  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  R1-6 {'baseline': 17.7, 'onset': 129.9, 'offset': 22.2, 'light_sustained': 131.6, 'late_dark': 17.5, 'on50': 125.8, 'off50': 32.6}
+  R8   {'baseline': 11.4, 'onset': 129.9, 'offset': 18.5, 'light_sustained': 131.9, 'late_dark': 10.4, 'on50': 127.3, 'off50': 29.5}
+== gain 0.9 seed 7
+current 12.0 jump 0.0 tau 100.0 use 0.0 rec 200.0 filter drive off_latency {'L1': 0, 'L2': 10, 'L3': 0} pass True {'Mi1': True, 'Tm3': True, 'Tm1': True, 'Tm2': True} pass_transient True lamina {'L1': True, 'L2': True, 'L3': True} robust {'L1': True, 'L2': True, 'L3': False} dark 7.5 bias 12.875 wall 226s
+  Mi1  {'baseline': 3.9, 'onset': 6.2, 'offset': 2.9, 'light_sustained': 5.3, 'late_dark': 3.9, 'on50': 5.7, 'off50': 3.0}
+  Tm3  {'baseline': 12.2, 'onset': 19.0, 'offset': 10.3, 'light_sustained': 17.0, 'late_dark': 12.3, 'on50': 19.3, 'off50': 9.7}
+  Tm1  {'baseline': 16.2, 'onset': 13.7, 'offset': 18.1, 'light_sustained': 14.2, 'late_dark': 16.2, 'on50': 13.0, 'off50': 17.7}
+  Tm2  {'baseline': 10.9, 'onset': 8.7, 'offset': 11.5, 'light_sustained': 9.4, 'late_dark': 11.0, 'on50': 8.2, 'off50': 11.2}
+  L1   {'baseline': 52.3, 'onset': 39.3, 'offset': 56.7, 'light_sustained': 42.7, 'late_dark': 52.3, 'on50': 35.6, 'off50': 57.5}
+  L2   {'baseline': 22.8, 'onset': 18.3, 'offset': 26.0, 'light_sustained': 19.7, 'late_dark': 22.9, 'on50': 16.6, 'off50': 25.4}
+  L3   {'baseline': 40.3, 'onset': 37.7, 'offset': 41.5, 'light_sustained': 38.3, 'late_dark': 40.0, 'on50': 33.4, 'off50': 41.3}
+  Mi4  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  Mi9  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  Tm9  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  T4a  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  T5a  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  R1-6 {'baseline': 17.7, 'onset': 55.4, 'offset': 5.5, 'light_sustained': 36.1, 'late_dark': 18.2, 'on50': 97.7, 'off50': 0.0}
+  R8   {'baseline': 10.1, 'onset': 130.0, 'offset': 16.6, 'light_sustained': 131.9, 'late_dark': 10.0, 'on50': 125.7, 'off50': 29.7}
+== gain 0.0 seed 7
+current 12.0 jump 0.0 tau 100.0 use 0.0 rec 200.0 filter drive off_latency {'L1': 30, 'L2': 40, 'L3': 10} pass False {'Mi1': False, 'Tm3': False, 'Tm1': False, 'Tm2': False} pass_transient False lamina {'L1': False, 'L2': False, 'L3': False} robust {'L1': False, 'L2': False, 'L3': False} dark 7.5 bias 12.875 wall 223s
+  Mi1  {'baseline': 3.9, 'onset': 7.2, 'offset': 5.0, 'light_sustained': 7.8, 'late_dark': 4.1, 'on50': 5.9, 'off50': 8.1}
+  Tm3  {'baseline': 12.2, 'onset': 21.4, 'offset': 14.4, 'light_sustained': 22.4, 'late_dark': 12.7, 'on50': 20.0, 'off50': 19.4}
+  Tm1  {'baseline': 16.2, 'onset': 12.3, 'offset': 15.8, 'light_sustained': 12.0, 'late_dark': 16.2, 'on50': 12.9, 'off50': 12.7}
+  Tm2  {'baseline': 10.9, 'onset': 7.3, 'offset': 10.8, 'light_sustained': 7.3, 'late_dark': 11.3, 'on50': 8.0, 'off50': 8.0}
+  L1   {'baseline': 52.3, 'onset': 33.4, 'offset': 49.5, 'light_sustained': 33.2, 'late_dark': 52.4, 'on50': 34.6, 'off50': 41.9}
+  L2   {'baseline': 22.8, 'onset': 16.7, 'offset': 22.2, 'light_sustained': 16.7, 'late_dark': 22.8, 'on50': 16.5, 'off50': 19.0}
+  L3   {'baseline': 40.3, 'onset': 32.5, 'offset': 40.4, 'light_sustained': 33.0, 'late_dark': 40.4, 'on50': 31.9, 'off50': 39.3}
+  Mi4  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  Mi9  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  Tm9  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  T4a  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  T5a  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  R1-6 {'baseline': 17.7, 'onset': 129.9, 'offset': 22.2, 'light_sustained': 131.6, 'late_dark': 17.5, 'on50': 126.0, 'off50': 32.4}
+  R8   {'baseline': 10.1, 'onset': 130.0, 'offset': 17.2, 'light_sustained': 131.9, 'late_dark': 10.3, 'on50': 125.7, 'off50': 30.7}
+== gain 0.9 seed 8
+current 12.0 jump 0.0 tau 100.0 use 0.0 rec 200.0 filter drive off_latency {'L1': 0, 'L2': 10, 'L3': 0} pass True {'Mi1': True, 'Tm3': True, 'Tm1': True, 'Tm2': True} pass_transient True lamina {'L1': True, 'L2': True, 'L3': True} robust {'L1': True, 'L2': True, 'L3': False} dark 7.5 bias 12.875 wall 132s
+  Mi1  {'baseline': 2.8, 'onset': 5.0, 'offset': 1.9, 'light_sustained': 4.2, 'late_dark': 2.7, 'on50': 5.1, 'off50': 2.0}
+  Tm3  {'baseline': 10.0, 'onset': 16.3, 'offset': 7.9, 'light_sustained': 14.1, 'late_dark': 10.0, 'on50': 17.6, 'off50': 7.5}
+  Tm1  {'baseline': 15.8, 'onset': 13.2, 'offset': 17.6, 'light_sustained': 13.7, 'late_dark': 15.9, 'on50': 12.5, 'off50': 16.1}
+  Tm2  {'baseline': 9.4, 'onset': 7.3, 'offset': 10.1, 'light_sustained': 7.8, 'late_dark': 9.3, 'on50': 7.1, 'off50': 9.5}
+  L1   {'baseline': 51.9, 'onset': 39.0, 'offset': 56.2, 'light_sustained': 42.2, 'late_dark': 51.8, 'on50': 35.2, 'off50': 57.0}
+  L2   {'baseline': 21.6, 'onset': 17.4, 'offset': 24.7, 'light_sustained': 18.3, 'late_dark': 21.4, 'on50': 16.6, 'off50': 24.1}
+  L3   {'baseline': 37.1, 'onset': 34.1, 'offset': 38.3, 'light_sustained': 34.3, 'late_dark': 37.1, 'on50': 33.0, 'off50': 37.6}
+  Mi4  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  Mi9  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  Tm9  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  T4a  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  T5a  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  R1-6 {'baseline': 17.7, 'onset': 55.4, 'offset': 5.4, 'light_sustained': 36.1, 'late_dark': 18.1, 'on50': 97.8, 'off50': 0.0}
+  R8   {'baseline': 11.6, 'onset': 130.0, 'offset': 18.3, 'light_sustained': 131.9, 'late_dark': 12.1, 'on50': 125.6, 'off50': 29.5}
+== gain 0.0 seed 8
+current 12.0 jump 0.0 tau 100.0 use 0.0 rec 200.0 filter drive off_latency {'L1': 30, 'L2': 0, 'L3': 0} pass False {'Mi1': False, 'Tm3': False, 'Tm1': False, 'Tm2': False} pass_transient False lamina {'L1': False, 'L2': False, 'L3': False} robust {'L1': False, 'L2': False, 'L3': False} dark 7.5 bias 12.875 wall 130s
+  Mi1  {'baseline': 2.8, 'onset': 6.0, 'offset': 3.8, 'light_sustained': 6.4, 'late_dark': 2.8, 'on50': 5.1, 'off50': 7.1}
+  Tm3  {'baseline': 10.0, 'onset': 19.1, 'offset': 11.4, 'light_sustained': 19.5, 'late_dark': 10.1, 'on50': 18.0, 'off50': 16.7}
+  Tm1  {'baseline': 15.8, 'onset': 11.9, 'offset': 15.0, 'light_sustained': 11.8, 'late_dark': 15.8, 'on50': 12.4, 'off50': 12.1}
+  Tm2  {'baseline': 9.4, 'onset': 6.0, 'offset': 8.9, 'light_sustained': 5.7, 'late_dark': 9.4, 'on50': 7.0, 'off50': 6.5}
+  L1   {'baseline': 51.9, 'onset': 33.2, 'offset': 49.2, 'light_sustained': 32.9, 'late_dark': 51.9, 'on50': 34.2, 'off50': 41.7}
+  L2   {'baseline': 21.6, 'onset': 15.8, 'offset': 20.9, 'light_sustained': 15.6, 'late_dark': 21.6, 'on50': 16.5, 'off50': 17.6}
+  L3   {'baseline': 37.1, 'onset': 29.3, 'offset': 37.1, 'light_sustained': 29.0, 'late_dark': 37.4, 'on50': 31.4, 'off50': 37.3}
+  Mi4  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  Mi9  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  Tm9  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  T4a  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  T5a  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  R1-6 {'baseline': 17.7, 'onset': 129.9, 'offset': 22.2, 'light_sustained': 131.6, 'late_dark': 17.5, 'on50': 125.7, 'off50': 32.7}
+  R8   {'baseline': 11.6, 'onset': 130.0, 'offset': 18.4, 'light_sustained': 131.9, 'late_dark': 12.0, 'on50': 125.6, 'off50': 30.4}
+== gain 0.9 seed 9
+current 12.0 jump 0.0 tau 100.0 use 0.0 rec 200.0 filter drive off_latency {'L1': 0, 'L2': 10, 'L3': 20} pass False {'Mi1': True, 'Tm3': True, 'Tm1': True, 'Tm2': False} pass_transient False lamina {'L1': True, 'L2': True, 'L3': True} robust {'L1': True, 'L2': True, 'L3': False} dark 7.5 bias 12.875 wall 237s
+  Mi1  {'baseline': 4.0, 'onset': 6.4, 'offset': 2.6, 'light_sustained': 5.4, 'late_dark': 4.1, 'on50': 6.6, 'off50': 2.9}
+  Tm3  {'baseline': 12.5, 'onset': 19.2, 'offset': 10.2, 'light_sustained': 17.0, 'late_dark': 12.8, 'on50': 20.6, 'off50': 10.0}
+  Tm1  {'baseline': 16.5, 'onset': 13.8, 'offset': 17.7, 'light_sustained': 14.4, 'late_dark': 16.6, 'on50': 13.9, 'off50': 17.7}
+  Tm2  {'baseline': 11.4, 'onset': 9.2, 'offset': 11.4, 'light_sustained': 9.4, 'late_dark': 11.3, 'on50': 9.2, 'off50': 11.1}
+  L1   {'baseline': 52.3, 'onset': 39.5, 'offset': 56.5, 'light_sustained': 42.7, 'late_dark': 52.3, 'on50': 35.5, 'off50': 57.3}
+  L2   {'baseline': 23.0, 'onset': 19.0, 'offset': 25.6, 'light_sustained': 19.7, 'late_dark': 22.9, 'on50': 17.4, 'off50': 25.0}
+  L3   {'baseline': 40.3, 'onset': 37.4, 'offset': 39.0, 'light_sustained': 38.4, 'late_dark': 39.9, 'on50': 33.5, 'off50': 41.3}
+  Mi4  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  Mi9  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  Tm9  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  T4a  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  T5a  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  R1-6 {'baseline': 17.7, 'onset': 55.4, 'offset': 5.4, 'light_sustained': 36.1, 'late_dark': 18.2, 'on50': 97.8, 'off50': 0.0}
+  R8   {'baseline': 9.9, 'onset': 130.0, 'offset': 17.3, 'light_sustained': 131.9, 'late_dark': 10.2, 'on50': 125.2, 'off50': 29.7}
+== gain 0.0 seed 9
+current 12.0 jump 0.0 tau 100.0 use 0.0 rec 200.0 filter drive off_latency {'L1': 30, 'L2': 0, 'L3': 10} pass False {'Mi1': False, 'Tm3': False, 'Tm1': False, 'Tm2': False} pass_transient False lamina {'L1': False, 'L2': False, 'L3': True} robust {'L1': False, 'L2': False, 'L3': False} dark 7.5 bias 12.875 wall 237s
+  Mi1  {'baseline': 4.0, 'onset': 7.8, 'offset': 4.8, 'light_sustained': 7.8, 'late_dark': 4.0, 'on50': 6.7, 'off50': 7.7}
+  Tm3  {'baseline': 12.5, 'onset': 22.3, 'offset': 14.2, 'light_sustained': 22.3, 'late_dark': 12.5, 'on50': 21.2, 'off50': 19.3}
+  Tm1  {'baseline': 16.5, 'onset': 12.9, 'offset': 15.4, 'light_sustained': 12.1, 'late_dark': 16.1, 'on50': 13.8, 'off50': 13.1}
+  Tm2  {'baseline': 11.4, 'onset': 8.1, 'offset': 10.5, 'light_sustained': 7.4, 'late_dark': 11.1, 'on50': 9.2, 'off50': 8.3}
+  L1   {'baseline': 52.3, 'onset': 33.6, 'offset': 49.6, 'light_sustained': 33.2, 'late_dark': 52.3, 'on50': 34.7, 'off50': 42.0}
+  L2   {'baseline': 23.0, 'onset': 17.3, 'offset': 22.0, 'light_sustained': 16.9, 'late_dark': 22.9, 'on50': 17.6, 'off50': 18.6}
+  L3   {'baseline': 40.3, 'onset': 33.4, 'offset': 40.3, 'light_sustained': 33.1, 'late_dark': 40.0, 'on50': 32.1, 'off50': 40.4}
+  Mi4  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  Mi9  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  Tm9  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  T4a  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  T5a  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  R1-6 {'baseline': 17.7, 'onset': 129.9, 'offset': 22.2, 'light_sustained': 131.7, 'late_dark': 17.5, 'on50': 126.0, 'off50': 32.3}
+  R8   {'baseline': 9.9, 'onset': 130.0, 'offset': 17.5, 'light_sustained': 131.9, 'late_dark': 10.5, 'on50': 125.2, 'off50': 30.8}
+== gain 0.9 seed 10
+current 12.0 jump 0.0 tau 100.0 use 0.0 rec 200.0 filter drive off_latency {'L1': 0, 'L2': 10, 'L3': 0} pass True {'Mi1': True, 'Tm3': True, 'Tm1': True, 'Tm2': True} pass_transient True lamina {'L1': True, 'L2': True, 'L3': True} robust {'L1': True, 'L2': False, 'L3': False} dark 7.5 bias 12.875 wall 145s
+  Mi1  {'baseline': 2.9, 'onset': 5.0, 'offset': 1.9, 'light_sustained': 4.1, 'late_dark': 2.8, 'on50': 5.3, 'off50': 1.9}
+  Tm3  {'baseline': 10.2, 'onset': 16.2, 'offset': 7.8, 'light_sustained': 14.0, 'late_dark': 10.0, 'on50': 17.7, 'off50': 6.7}
+  Tm1  {'baseline': 15.9, 'onset': 13.2, 'offset': 17.3, 'light_sustained': 13.8, 'late_dark': 16.0, 'on50': 13.1, 'off50': 15.9}
+  Tm2  {'baseline': 9.5, 'onset': 7.2, 'offset': 9.8, 'light_sustained': 7.9, 'late_dark': 9.5, 'on50': 7.2, 'off50': 9.4}
+  L1   {'baseline': 51.9, 'onset': 39.0, 'offset': 56.1, 'light_sustained': 42.2, 'late_dark': 51.9, 'on50': 35.5, 'off50': 56.9}
+  L2   {'baseline': 21.7, 'onset': 17.6, 'offset': 24.5, 'light_sustained': 18.4, 'late_dark': 21.8, 'on50': 16.8, 'off50': 24.0}
+  L3   {'baseline': 37.2, 'onset': 33.1, 'offset': 38.3, 'light_sustained': 34.4, 'late_dark': 37.2, 'on50': 29.3, 'off50': 37.5}
+  Mi4  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  Mi9  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  Tm9  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  T4a  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  T5a  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  R1-6 {'baseline': 17.7, 'onset': 55.3, 'offset': 5.4, 'light_sustained': 36.1, 'late_dark': 18.2, 'on50': 97.8, 'off50': 0.0}
+  R8   {'baseline': 11.6, 'onset': 130.0, 'offset': 18.2, 'light_sustained': 131.9, 'late_dark': 12.1, 'on50': 126.1, 'off50': 29.4}
+== gain 0.0 seed 10
+current 12.0 jump 0.0 tau 100.0 use 0.0 rec 200.0 filter drive off_latency {'L1': 30, 'L2': 40, 'L3': 30} pass False {'Mi1': False, 'Tm3': False, 'Tm1': False, 'Tm2': True} pass_transient False lamina {'L1': False, 'L2': False, 'L3': False} robust {'L1': False, 'L2': False, 'L3': False} dark 7.5 bias 12.875 wall 186s
+  Mi1  {'baseline': 2.9, 'onset': 6.1, 'offset': 4.5, 'light_sustained': 6.5, 'late_dark': 3.9, 'on50': 5.7, 'off50': 7.1}
+  Tm3  {'baseline': 10.2, 'onset': 19.2, 'offset': 13.3, 'light_sustained': 19.6, 'late_dark': 12.5, 'on50': 18.6, 'off50': 16.9}
+  Tm1  {'baseline': 15.9, 'onset': 12.2, 'offset': 15.4, 'light_sustained': 11.8, 'late_dark': 16.0, 'on50': 12.9, 'off50': 12.4}
+  Tm2  {'baseline': 9.5, 'onset': 6.0, 'offset': 9.9, 'light_sustained': 5.7, 'late_dark': 10.9, 'on50': 7.1, 'off50': 6.6}
+  L1   {'baseline': 51.9, 'onset': 33.4, 'offset': 49.5, 'light_sustained': 32.9, 'late_dark': 52.4, 'on50': 34.6, 'off50': 41.8}
+  L2   {'baseline': 21.7, 'onset': 16.2, 'offset': 21.5, 'light_sustained': 15.6, 'late_dark': 22.8, 'on50': 16.7, 'off50': 18.0}
+  L3   {'baseline': 37.2, 'onset': 29.3, 'offset': 39.0, 'light_sustained': 28.9, 'late_dark': 39.9, 'on50': 28.1, 'off50': 35.7}
+  Mi4  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  Mi9  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  Tm9  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  T4a  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  T5a  {'baseline': 0.0, 'onset': 0.0, 'offset': 0.0, 'light_sustained': 0.0, 'late_dark': 0.0, 'on50': 0.0, 'off50': 0.0}
+  R1-6 {'baseline': 17.7, 'onset': 129.9, 'offset': 22.2, 'light_sustained': 131.6, 'late_dark': 17.5, 'on50': 125.9, 'off50': 32.6}
+  R8   {'baseline': 11.6, 'onset': 130.0, 'offset': 17.6, 'light_sustained': 131.9, 'late_dark': 10.3, 'on50': 126.2, 'off50': 30.1}

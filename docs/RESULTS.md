@@ -2,6 +2,51 @@
 
 Newest first. Every run is kept, including failures.
 
+## 2026-12-19 — Medulla confirmation at d = 7.5, k = 0.9, tau = 30: not confirmed, 4 of 5 (diagnostic only, no point adopted)
+
+doomfly `v7-medulla-baseline`, driver `doom_learning_v7/medulla_confirm.py` (on top of 050597c). Rule, predictions and hashes, written
+before any run: `outputs/diagnostics/2026-12-19-v7-medulla-confirm/`, with the outputs. 10 runs: new noise seeds 6–10, each
+with antagonism and with k = 0, from the same starting voltages. Validity check passed: the dark part of every pair is identical.
+
+### Verdict
+
+**Not confirmed.** The rule needed 5/5 with antagonism; it got **4/5**. The control got 0/5. Seed 9 failed on Tm2 alone: its
+light-off rate was 0.07 Hz *below* baseline, where it must be above.
+
+| Type | Passes, antagonism | Passes, control | Onset − baseline, antagonism (Hz) | Offset − baseline, antagonism (Hz) | Offset − baseline, control (Hz) |
+|---|---|---|---|---|---|
+| Mi1 | 5/5 | 0/5 | +1.86 to +2.46 | −1.34 to −0.84 | +0.75 to +1.64 |
+| Tm3 | 5/5 | 0/5 | +5.89 to +6.80 | −2.41 to −1.92 | +1.16 to +3.04 |
+| Tm1 | 5/5 | 0/5 | −2.71 to −2.46 | +1.23 to +2.01 | −1.03 to −0.39 |
+| Tm2 | **4/5** | 1/5 | −2.27 to −2.12 | **−0.07 to +0.66** | −0.88 to +0.44 |
+
+### Predictions
+
+1. **Failed.** Antagonism passes 5/5: it was 4/5.
+2. **Held.** Control passes 0/5.
+3. **Held.** Robust L1: 5/5 with antagonism, 0/5 in the control.
+4. **Held.** L1, L2 and L3 together in at most 2/5: it was 0/5 (L2 4/5, L3 0/5).
+
+### Interpretation
+
+- **Mi1, Tm3 and Tm1 respond with the right signs in every antagonism run and in no control run**, with non-overlapping
+  offset changes. This per-type reading was not the preregistered outcome.
+- **Tm2's light-off response is too small to be reliable.** It was 0.02–0.91 Hz in the earlier five repeats too. Adding those
+  gives 9/10 overall, but the rule was 5/5 on new seeds, and the earlier five are what selected this point.
+- **The dark state has two levels at this bias.** Over seeds 1–10, L3 starts at about 37 Hz (seeds 1, 6, 8, 10) or 40 Hz (the
+  other six); L2 and Mi1 shift with it. The d = 7.5 bias was calibrated on a run at the upper level. The one failure was at the
+  upper level, but other upper-level seeds passed.
+
+### Next time: continue from here
+
+Nothing is running and no brain is loaded. All gates still fail, so no run counts as learning.
+
+1. **Find what sets the two dark levels** (about 37 or 40 Hz in L3). Use dark-only runs at d = 7.5 over many seeds, and compare spike
+   counts per cell type between levels. Dark doesn't depend on k or tau, so one set covers them all. It may also explain the
+   L2/L3 fluctuations that fail the lamina rule.
+2. **Then calibrate the bias over several seeds**, and only then retest lamina and medulla, with new seeds.
+3. Don't rerun this confirmation with more seeds or a looser Tm2 rule to turn it into a pass.
+
 ## 2026-12-19 — Antagonism robustness repeats: no robust pass; L1 transients hold in 20 of 20 runs (diagnostic only, no point adopted)
 
 doomfly `v7-medulla-baseline` 050597c. Outputs, rule and hashes: `outputs/diagnostics/2026-12-18-v7-antagonism-robustness/`.
@@ -31,7 +76,7 @@ passes `lamina_robust` for L1, L2 and L3 in 5 of 5 runs. Two points are fragile 
   that set the bias had L3 at 39.9 Hz, but four of five seeds give 42.4–43.7 (target 37.4). At d = 7.5, seed 1 gives
   L3 37.1 against 40.0–40.5 for the others. Calibrating on one deterministic run can pick an untypical state.
 
-### Next time: continue from here
+### Next time (step 1 done: see the entry above)
 
 Nothing is running and no brain is loaded. The vision, conditioning and operant gates still fail, so no run counts as learning.
 
