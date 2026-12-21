@@ -104,8 +104,8 @@ To try again, I'd want a model that settles back to rest through one known biolo
 
 Until then, the fly keeps its chips.
 
+**A reminder: you can still play.** The fly was a side experiment. My main blackjack project is a free game for humans: single deck, fair shuffle, play chips only, no real money (18+, free account). The fly never got to the table, but you can: **[play blackjack here](https://blackjack-sable-three.vercel.app/#play)**.
+
 ---
 
 *About the project: the wiring comes from the MaleCNS v1.0 connectome (male-cns.janelia.org). The simulator is doomfly, created by nftechie and contributors; I used [my own modified copy](https://github.com/hecatonheyrus/doomfly). The blackjack experiment, the full results log and the technical report are in [flyjack](https://github.com/hecatonheyrus/flyjack). Many details of the model, including how strongly neurons affect each other, are approximations.*
-
-*I used an AI assistant, Claude Code, to write and run many of the simulations and to draft this article and its charts.*
