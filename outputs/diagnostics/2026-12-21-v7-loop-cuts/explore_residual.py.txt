@@ -1,0 +1,14 @@
+"""Exploratory, written after the verdict: what is still on after the cuts, above the stored quiet dark run (2.5-3.0 s).
+Usage: cd ~/doomfly && PYTHONPATH=. .venv-neural/bin/python - < <this file>"""
+import json, numpy as np, pandas as pd
+from doom_learning.common import annotations, ROOT
+F = ROOT / 'outputs/doom-learning/physiology-v7'
+a = annotations(np.load(F / 'darkstate/ids.npy')); t, sc = (a[c].fillna('').to_numpy().astype(str) for c in ('type', 'superclass'))
+q = np.load(F / 'medulla-dark/cur0-seed01.npz')['spikes'][:, 250:].sum(1) * 2.
+for l in open(F / 'loop-cuts/runs.jsonl'):
+    r = json.loads(l); print(r['cut'], r['seed'], 'total/quiet %.3f' % (r['total'] / r['quiet_total']), {k: v[8:14] + v[-3:] for k, v in r['per_100ms'].items()})
+for c in ('pair+cx+neck', 'pair+cx', 'pair'):
+    e = np.mean([np.load(F / f'loop-cuts/{c}-seed{s:02d}.npz')['spikes'][:, 250:].sum(1) * 2. for s in (1, 2, 3)], 0) - q
+    d = pd.DataFrame({'t': t, 'sc': sc, 'hz': e})[np.abs(e) > 2]
+    print('\n', c, 'cells changed', len(d), 'net spikes/s', round(e.sum())); print(d.groupby('sc').hz.agg(['size', 'sum']).sort_values('sum', ascending=False).head(7).round(0).to_string())
+    print(d.groupby(['t', 'sc']).hz.agg(['size', 'sum']).sort_values('sum', ascending=False).head(12).round(0).to_string())

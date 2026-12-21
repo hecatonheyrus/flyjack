@@ -1,0 +1,19 @@
+edges {'pair': 2, 'cx': 439500, 'neck': 817529} quiet total per 10 ms 2669.96
+check: restored branch with nothing cut equals the stored run
+cut pair seed 1 {'VNC': 18640, 'CX': 23796, 'DNg33': 104} total 3457 wall 35s
+cut cx seed 1 {'VNC': 37934, 'CX': 1252, 'DNg33': 402} total 3662 wall 34s
+cut neck seed 1 {'VNC': 2264, 'CX': 24010, 'DNg33': 384} total 3317 wall 33s
+cut pair+cx seed 1 {'VNC': 18120, 'CX': 748, 'DNg33': 76} total 3137 wall 29s
+cut pair+neck seed 1 {'VNC': 2264, 'CX': 23866, 'DNg33': 46} total 3328 wall 39s
+cut cx+neck seed 1 {'VNC': 2264, 'CX': 164, 'DNg33': 382} total 2863 wall 29s
+cut pair+cx+neck seed 1 {'VNC': 2264, 'CX': 48, 'DNg33': 0} total 2807 wall 28s
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/vadim/doomfly/doom_learning_v7/loop_cuts.py", line 121, in <module>
+    else: main(*sys.argv[1:4])
+          ^^^^^^^^^^^^^^^^^^^^
+  File "/home/vadim/doomfly/doom_learning_v7/loop_cuts.py", line 99, in main
+    b.tonic[med] = CURRENT; b.reset(); first = run(SWITCH); assert np.array_equal(first, old[:, :SWITCH]), f'seed {seed}: first second differs from the stored run'
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: seed 2: first second differs from the stored run

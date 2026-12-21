@@ -2,6 +2,75 @@
 
 Newest first. Every run is kept, including failures.
 
+## 2026-12-21 — Loop cuts: the precursor is several loops, not one; DNg33 and the central complex each hold themselves (diagnostic only, no model change)
+
+doomfly `v7-medulla-baseline`, driver `doom_learning_v7/loop_cuts.py` (on top of 36e7612). Rule, predictions and hashes, written before any
+run, with logs, `runs.jsonl` and `verdict.json`: `outputs/diagnostics/2026-12-21-v7-loop-cuts/`. Raw spikes stay in doomfly, untracked:
+`outputs/doom-learning/physiology-v7/loop-cuts/`. State started as in the entry below (LN → LN edges cut, current for 1 s); at 1 s the
+current goes off and a set of loops is cut in memory; 2 s more. Seeds 1–3, all 7 sets, 21 runs.
+
+- **pair:** DNg33 → DNg33, 2 edges. **cx:** central complex → central complex, 439,500 edges. **neck:** brain–VNC, 817,529 edges.
+- **Checks passed:** each first second equals the stored run; for seed 1, a restored branch with nothing cut equals the stored run to 3 s.
+- **Driver bug, fixed after seed 1:** seed 1's last cuts were still in place when seed 2 started. The first-second check stopped the job.
+  The fix restores the weights before each seed; rule and predictions unchanged. Seed 1's runs restore weights per branch, so they stand.
+  Original driver (`loop_cuts-prereg.py.txt`) and amended hash are kept.
+
+### Verdict
+
+**DNg33 holds itself. The central complex holds itself. The VNC is unclear. No set of cuts meets the rule for a quiet network.**
+
+Seeds on (of 3), and total activity against the quiet dark run, at 2.5–3.0 s:
+
+| Cut | DNg33 | Central complex | VNC + ascending | Total / quiet |
+|---|---|---|---|---|
+| pair | 0 | 3 | 3 | 1.27–1.30 |
+| cx | 3 | 0 | 3 | 1.06–1.37 |
+| neck | 3 | 3 | 0 | 1.22–1.24 |
+| pair + cx | 0 | 0 | **1** | 1.01, 1.01, 1.17 |
+| pair + neck | 0 | 3 | 0 | 1.23–1.25 |
+| cx + neck | 3 | 0 | 0 | 1.00, 1.01, 1.07 |
+| all three | 0 | 0 | 0 | 1.00, 1.01, **1.051** |
+
+All three cuts miss the 5% limit by 0.1 points in one seed. The rule isn't relaxed: no quiet set.
+
+### Predictions
+
+1. **Held.** DNg33 holds itself.
+2. **Held.** The central complex holds itself.
+3. **Failed.** The VNC was predicted off with pair + cx cut. It was on in 1 of 3 (seed 1, where it died down and came back several times).
+4. **Failed.** pair + cx was predicted to be a quiet set. It isn't, though no single cut is quiet, as predicted.
+
+### Exploratory (written after the verdict; `explore_residual.py.txt`)
+
+- **A further loop inside the VNC:** in 2 of 3 seeds, about 2,300 spikes per s stay on in the VNC with the neck cut, whatever else is cut,
+  mostly flight motor neurons (DLMn, DVMn) and IN19B040. It is below the threshold for "on".
+- With the pair cut, DNg33 still fires at 104–142 spikes per s from other input, and at 40–46 with the neck cut as well.
+- The central complex goes from about 24,000 spikes per s to near 0 within 200 ms of its cut.
+
+### Interpretation
+
+- **There is no single loop to fix.** Together with the antennal lobe, at least three separate circuits latch on in this model: antennal-lobe
+  local neurons, DNg33 and the central complex; the brain–VNC loop and a flight motor loop probably do too.
+- **That points to something general** (inference, not tested): recurrent excitation that is too strong, or lacks what ends activity in the fly
+  (adaptation, synaptic depression, graded inhibition), rather than one wrong connection.
+- **Not all of it is necessarily wrong.** The compass loop is expected to hold activity in the fly. No evidence here says so for DNg33:
+  its two-cell loop rests on predicted transmitter and a uniform synapse strength.
+- **Limits.** 3 seeds, 2 s, one host, LN → LN edges cut, lamina bias on. The central-complex cut removes all its internal edges, inhibition too.
+
+### Stopping rule (agreed with the user on 2026-12-21, before these runs)
+
+If the loop cuts don't lead to a fix supported by physiology, stop and write up the negative result. **It applies:** the cuts show several
+loops and no physiological basis for changing any of them. (The message of commit 838ddb0 says the rule was already in this file; it was
+added only here.)
+
+### Next time: continue from here
+
+Nothing is running and no brain is loaded. All gates still fail. No more simulations under the stopping rule unless the user reopens it.
+
+1. **Write up the negative result:** what the model can't support (vision, conditioning and operant gates; no stable dark state) and the evidence.
+2. **If reopened,** the question is general: does a published, uniform mechanism (for example spike-frequency adaptation in all cells, not only
+   KCs) remove every latch while keeping the responses? That is a new model version with its own literature check and preregistration.
+
 ## 2026-12-21 — The dark precursor holds itself up: it stays on in 8 of 8 runs after the medulla current is switched off (diagnostic only, no model change)
 
 doomfly `v7-medulla-baseline`, driver `doom_learning_v7/current_off.py` (on top of be484df). Rule, predictions and hashes, written before any
@@ -37,7 +106,7 @@ All three predictions held: 5/5 on after; Mi1 sufficient and on after in 3/3; no
 - **Limits.** 2 s, one host, LN → LN edges cut, lamina bias still on. Sustained activity isn't wrong in itself (central-complex cells can
   persist in the fly); a state that never decays, triggered in the dark, isn't a usable rest state here.
 
-### Next time: continue from here
+### Next time: step 1 done, see the entry above
 
 Nothing is running and no brain is loaded. All gates still fail. Lamina and medulla tuning stays paused.
 

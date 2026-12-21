@@ -1,0 +1,32 @@
+import numpy as np, pandas as pd, pyarrow.feather as feather
+from doom_learning.common import annotations, ROOT
+from doom_learning_v7.calibration import calibrated_brain
+b=calibrated_brain(medulla_current=12.,photoreceptor_filter='drive')
+a=annotations(b.ids);t,sc,cl=(a[c].fillna('').to_numpy().astype(str) for c in('type','superclass','class'));sw=np.char.startswith
+nt=feather.read_table(ROOT/'connectome_data/malecns_v1/neurotransmitters.feather').to_pandas().set_index('body').reindex(b.ids).consensus_nt.fillna('?').to_numpy().astype(str)
+P=ROOT/'outputs/doom-learning/physiology-v7/current-off'
+X=[np.load(P/f'all-seed0{s}.npz')['spikes'] for s in(1,2,3)]
+hz=np.mean([x[:,250:300].sum(1)*2. for x in X],0)
+q=np.load(ROOT/'outputs/doom-learning/physiology-v7/medulla-dark/cur0-seed01.npz')['spikes'][:,250:300].sum(1)*2.
+S=(hz>=5)&(q<1);np.save('/tmp/S.npy',S)
+print('state cells',S.sum(),'extra spikes/s',(hz-q).sum(),'in S',hz[S].sum())
+D=pd.DataFrame({'t':t,'sc':sc,'cl':cl,'nt':nt,'hz':hz})[S]
+print(D.groupby('sc').hz.agg(['size','sum']).sort_values('sum',ascending=False).head(14))
+print(D.groupby(['cl']).hz.agg(['size','sum']).sort_values('sum',ascending=False).head(14))
+print(D.groupby(['t','sc','nt']).hz.agg(['size','sum','mean']).sort_values('sum',ascending=False).head(45).to_string())
+pre=np.repeat(np.arange(b.n,dtype=np.int32),np.diff(b.ptr));w=b.weight
+brain=~(sw(sc,'vnc_')|sw(sc,'ascending'));vn=sw(sc,'vnc_');asc=sw(sc,'ascending');desc=sw(sc,'descending');cx=cl=='CX'
+grp=np.where(vn,'vnc',np.where(asc,'asc',np.where(desc,'desc',np.where(cx,'CX','brain'))))
+m=S[pre]&S[b.post];p,o,ww=pre[m],b.post[m],w[m]
+E=pd.DataFrame({'a':grp[p],'b':grp[o],'drive':ww*hz[p]});E['exc']=E.drive.clip(lower=0);E['inh']=E.drive.clip(upper=0)
+print('state-cell edges',m.sum());print(E.groupby(['a','b'])[['exc','inh']].agg('sum').assign(n=E.groupby(['a','b']).size()).round(0).to_string())
+from scipy.sparse import csr_matrix
+from scipy.sparse.csgraph import connected_components
+k=ww>0;n,l=connected_components(csr_matrix((ww[k],(p[k],o[k])),shape=(b.n,b.n)),directed=True,connection='strong')
+u,c=np.unique(l[S],return_counts=True);print('strong components (exc)',np.sort(c)[::-1][:6])
+d=np.flatnonzero(t=='DNg33');print('DNg33',d,hz[d],nt[d],sc[d])
+for i in d:
+    e=np.flatnonzero(b.post==i);f=pd.DataFrame({'t':t[pre[e]],'sc':sc[pre[e]],'nt':nt[pre[e]],'w':w[e],'hz':hz[pre[e]]});f['drive']=f.w*f.hz
+    print(i,'self edge',(pre[e]==i).sum(),'other DNg33',np.isin(pre[e],d).sum(),'\n',f.groupby(['t','sc','nt'])[['w','hz','drive']].sum().sort_values('drive',key=abs,ascending=False).head(10).to_string())
+cxd=pd.DataFrame({'a':t[p],'b':t[o],'ca':cx[p],'cb':cx[o],'nt':nt[p],'d':ww*hz[p]});cxd=cxd[cxd.ca&cxd.cb]
+print(cxd.groupby(['a','b','nt']).d.sum().sort_values(ascending=False).head(25).to_string())

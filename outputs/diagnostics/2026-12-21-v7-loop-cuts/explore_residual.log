@@ -1,0 +1,96 @@
+pair 1 total/quiet 1.295 {'VNC': [2064, 1745, 1200, 986, 2013, 2497, 1615, 1958, 2097], 'CX': [2160, 2531, 2488, 2264, 2433, 2462, 2353, 2417, 2360], 'DNg33': [41, 40, 10, 8, 11, 9, 11, 9, 16]}
+cx 1 total/quiet 1.371 {'VNC': [2064, 1745, 1308, 1415, 1616, 3015, 3231, 4097, 3854], 'CX': [2160, 2531, 134, 0, 10, 122, 102, 172, 114], 'DNg33': [41, 40, 40, 40, 40, 40, 40, 41, 40]}
+neck 1 total/quiet 1.243 {'VNC': [2064, 1745, 372, 227, 225, 234, 231, 234, 215], 'CX': [2160, 2531, 2567, 2375, 2354, 2519, 2332, 2493, 2407], 'DNg33': [41, 40, 39, 39, 38, 39, 38, 39, 38]}
+pair+cx 1 total/quiet 1.175 {'VNC': [2064, 1745, 592, 994, 478, 574, 1553, 516, 2666], 'CX': [2160, 2531, 134, 9, 4, 8, 95, 2, 125], 'DNg33': [41, 40, 6, 0, 0, 0, 12, 0, 5]}
+pair+neck 1 total/quiet 1.247 {'VNC': [2064, 1745, 372, 227, 225, 234, 231, 234, 215], 'CX': [2160, 2531, 2577, 2333, 2333, 2388, 2378, 2376, 2372], 'DNg33': [41, 40, 5, 2, 2, 5, 4, 6, 3]}
+cx+neck 1 total/quiet 1.072 {'VNC': [2064, 1745, 372, 227, 225, 234, 231, 234, 215], 'CX': [2160, 2531, 130, 3, 5, 9, 29, 0, 6], 'DNg33': [41, 40, 39, 38, 39, 38, 37, 39, 38]}
+pair+cx+neck 1 total/quiet 1.051 {'VNC': [2064, 1745, 372, 227, 225, 234, 231, 234, 215], 'CX': [2160, 2531, 130, 3, 5, 12, 9, 3, 4], 'DNg33': [41, 40, 3, 0, 0, 0, 0, 0, 0]}
+pair 2 total/quiet 1.274 {'VNC': [1631, 1862, 2264, 2124, 1844, 1505, 2634, 1579, 1469], 'CX': [2514, 2370, 2523, 2308, 2502, 2408, 2502, 2494, 2296], 'DNg33': [39, 41, 13, 7, 11, 11, 17, 11, 9]}
+cx 2 total/quiet 1.106 {'VNC': [1631, 1862, 1528, 1868, 1237, 1235, 1288, 2312, 2172], 'CX': [2514, 2370, 57, 5, 2, 0, 0, 8, 88], 'DNg33': [39, 41, 40, 40, 39, 40, 40, 40, 41]}
+neck 2 total/quiet 1.222 {'VNC': [1631, 1862, 184, 0, 0, 0, 0, 0, 0], 'CX': [2514, 2370, 2416, 2484, 2394, 2498, 2403, 2497, 2321], 'DNg33': [39, 41, 39, 38, 39, 38, 38, 39, 38]}
+pair+cx 2 total/quiet 1.012 {'VNC': [1631, 1862, 482, 237, 243, 248, 241, 238, 236], 'CX': [2514, 2370, 44, 0, 0, 0, 0, 0, 0], 'DNg33': [39, 41, 2, 0, 0, 0, 0, 0, 0]}
+pair+neck 2 total/quiet 1.227 {'VNC': [1631, 1862, 184, 0, 0, 0, 0, 0, 0], 'CX': [2514, 2370, 2379, 2376, 2413, 2414, 2452, 2284, 2515], 'DNg33': [39, 41, 5, 4, 4, 4, 5, 4, 3]}
+cx+neck 2 total/quiet 1.002 {'VNC': [1631, 1862, 184, 0, 0, 0, 0, 0, 0], 'CX': [2514, 2370, 56, 0, 0, 0, 0, 0, 0], 'DNg33': [39, 41, 38, 39, 38, 39, 38, 39, 38]}
+pair+cx+neck 2 total/quiet 0.999 {'VNC': [1631, 1862, 184, 0, 0, 0, 0, 0, 0], 'CX': [2514, 2370, 53, 10, 0, 0, 0, 0, 0], 'DNg33': [39, 41, 1, 0, 0, 0, 0, 0, 0]}
+pair 3 total/quiet 1.291 {'VNC': [2516, 1781, 2441, 2461, 1678, 1438, 1881, 1681, 2635], 'CX': [2466, 2380, 2420, 2393, 2332, 2572, 2536, 2487, 2351], 'DNg33': [41, 40, 7, 13, 16, 10, 17, 14, 11]}
+cx 3 total/quiet 1.063 {'VNC': [2516, 1781, 1106, 1344, 1441, 1228, 952, 1193, 1204], 'CX': [2466, 2380, 84, 0, 1, 0, 0, 0, 0], 'DNg33': [41, 40, 40, 40, 40, 40, 40, 40, 40]}
+neck 3 total/quiet 1.225 {'VNC': [2516, 1781, 316, 244, 241, 252, 240, 231, 243], 'CX': [2466, 2380, 2451, 2316, 2464, 2395, 2400, 2397, 2370], 'DNg33': [41, 40, 39, 38, 38, 38, 39, 38, 39]}
+pair+cx 3 total/quiet 1.012 {'VNC': [2516, 1781, 570, 251, 248, 223, 239, 242, 234], 'CX': [2466, 2380, 71, 0, 0, 0, 0, 0, 0], 'DNg33': [41, 40, 2, 0, 0, 0, 0, 0, 0]}
+pair+neck 3 total/quiet 1.225 {'VNC': [2516, 1781, 316, 244, 241, 252, 240, 231, 243], 'CX': [2466, 2380, 2425, 2456, 2324, 2432, 2340, 2349, 2529], 'DNg33': [41, 40, 2, 6, 5, 3, 5, 4, 5]}
+cx+neck 3 total/quiet 1.012 {'VNC': [2516, 1781, 316, 244, 241, 252, 240, 231, 243], 'CX': [2466, 2380, 74, 0, 0, 0, 0, 0, 0], 'DNg33': [41, 40, 38, 39, 38, 39, 38, 39, 38]}
+pair+cx+neck 3 total/quiet 1.011 {'VNC': [2516, 1781, 316, 244, 241, 252, 240, 231, 243], 'CX': [2466, 2380, 74, 0, 34, 18, 0, 0, 0], 'DNg33': [41, 40, 2, 0, 1, 0, 0, 0, 0]}
+
+ pair+cx+neck cells changed 1839 net spikes/s 5467
+                    size     sum
+sc                              
+cb_intrinsic         365  2667.0
+vnc_motor             24  1207.0
+vnc_intrinsic         12   337.0
+descending_neuron     61   279.0
+visual_centrifugal    24   169.0
+ol_intrinsic        1342    62.0
+visual_projection     11    41.0
+                          size    sum
+t          sc                        
+DLMn c-f   vnc_motor         8  495.0
+DVMn 1a-c  vnc_motor         6  299.0
+L2         ol_intrinsic    260  264.0
+IN19B040   vnc_intrinsic     4  207.0
+DVMn 2a, b vnc_motor         4  147.0
+SLP314     cb_intrinsic      7  145.0
+DVMn 3a, b vnc_motor         4  133.0
+DLMn a, b  vnc_motor         2  132.0
+LHPV7a2    cb_intrinsic      4  116.0
+LHPV6o1    cb_intrinsic      2   88.0
+LHPV1c2    cb_intrinsic      2   85.0
+SLP313     cb_intrinsic      3   77.0
+
+ pair+cx cells changed 3452 net spikes/s 17697
+                    size     sum
+sc                              
+cb_intrinsic         917  6239.0
+vnc_intrinsic        509  3303.0
+vnc_motor            178  2262.0
+descending_neuron    160  1024.0
+ascending_neuron     113   815.0
+visual_centrifugal    56   441.0
+ol_intrinsic        1445   240.0
+                             size    sum
+t          sc                           
+DLMn c-f   vnc_motor            8  581.0
+L2         ol_intrinsic       278  371.0
+DVMn 1a-c  vnc_motor            6  360.0
+IN19B040   vnc_intrinsic        4  210.0
+DVMn 2a, b vnc_motor            4  179.0
+DVMn 3a, b vnc_motor            4  179.0
+DLMn a, b  vnc_motor            2  149.0
+SLP314     cb_intrinsic         7  141.0
+AN09A005   ascending_neuron    11  137.0
+LHPV7a2    cb_intrinsic         4  115.0
+Dm6        ol_intrinsic        34   88.0
+LHPV6o1    cb_intrinsic         2   88.0
+
+ pair cells changed 5418 net spikes/s 76512
+                    size      sum
+sc                               
+cb_intrinsic        1872  49263.0
+vnc_intrinsic       1059  11207.0
+vnc_motor            258   3609.0
+descending_neuron    236   3037.0
+ascending_neuron     160   2509.0
+visual_centrifugal    84   1713.0
+ol_intrinsic        1662   1095.0
+                              size     sum
+t           sc                            
+PEN_a(PEN1) cb_intrinsic        20  3597.0
+PEN_b(PEN2) cb_intrinsic        22  3355.0
+EPG         cb_intrinsic        46  2883.0
+FR1         cb_intrinsic        18  2791.0
+Delta7      cb_intrinsic        42  1611.0
+EL          cb_intrinsic        18  1133.0
+GLNO        cb_intrinsic         4   780.0
+FB4Y        cb_intrinsic         4   699.0
+ER1_a       cb_intrinsic        11   654.0
+AN09A005    ascending_neuron    11   633.0
+L2          ol_intrinsic       271   594.0
+ExR8        cb_intrinsic         4   532.0

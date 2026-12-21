@@ -1,0 +1,15 @@
+edges {'pair': 2, 'cx': 439500, 'neck': 817529} quiet total per 10 ms 2669.96
+cut pair seed 2 {'VNC': 17422, 'CX': 23836, 'DNg33': 118} total 3401 wall 39s
+cut cx seed 2 {'VNC': 16628, 'CX': 198, 'DNg33': 400} total 2953 wall 25s
+cut neck seed 2 {'VNC': 0, 'CX': 24118, 'DNg33': 384} total 3262 wall 31s
+cut pair+cx seed 2 {'VNC': 2368, 'CX': 0, 'DNg33': 0} total 2702 wall 22s
+cut pair+neck seed 2 {'VNC': 0, 'CX': 24100, 'DNg33': 40} total 3277 wall 31s
+cut cx+neck seed 2 {'VNC': 0, 'CX': 0, 'DNg33': 384} total 2676 wall 24s
+cut pair+cx+neck seed 2 {'VNC': 0, 'CX': 0, 'DNg33': 0} total 2667 wall 27s
+cut pair seed 3 {'VNC': 19610, 'CX': 24450, 'DNg33': 142} total 3447 wall 32s
+cut cx seed 3 {'VNC': 11518, 'CX': 2, 'DNg33': 398} total 2840 wall 25s
+cut neck seed 3 {'VNC': 2366, 'CX': 23906, 'DNg33': 386} total 3270 wall 29s
+cut pair+cx seed 3 {'VNC': 2318, 'CX': 0, 'DNg33': 0} total 2702 wall 22s
+cut pair+neck seed 3 {'VNC': 2366, 'CX': 23804, 'DNg33': 44} total 3270 wall 29s
+cut cx+neck seed 3 {'VNC': 2366, 'CX': 0, 'DNg33': 384} total 2702 wall 22s
+cut pair+cx+neck seed 3 {'VNC': 2366, 'CX': 0, 'DNg33': 0} total 2700 wall 26s

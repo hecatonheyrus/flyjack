@@ -1,0 +1,46 @@
+{
+ "groups": {
+  "DNg33": "holds itself",
+  "CX": "holds itself",
+  "VNC": "unclear"
+ },
+ "smallest_quiet_sets": [],
+ "quiet_sets": [],
+ "seeds_on": {
+  "pair": {
+   "DNg33": 0,
+   "CX": 3,
+   "VNC": 3
+  },
+  "cx": {
+   "DNg33": 3,
+   "CX": 0,
+   "VNC": 3
+  },
+  "neck": {
+   "DNg33": 3,
+   "CX": 3,
+   "VNC": 0
+  },
+  "pair+cx": {
+   "DNg33": 0,
+   "CX": 0,
+   "VNC": 1
+  },
+  "pair+neck": {
+   "DNg33": 0,
+   "CX": 3,
+   "VNC": 0
+  },
+  "cx+neck": {
+   "DNg33": 3,
+   "CX": 0,
+   "VNC": 0
+  },
+  "pair+cx+neck": {
+   "DNg33": 0,
+   "CX": 0,
+   "VNC": 0
+  }
+ }
+}
