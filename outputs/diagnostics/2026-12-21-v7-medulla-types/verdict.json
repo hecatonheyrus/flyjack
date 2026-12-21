@@ -1,0 +1,73 @@
+{
+ "types": {
+  "Mi1": [
+   "unclear",
+   "unclear"
+  ],
+  "Tm3": [
+   "sufficient",
+   "unclear"
+  ],
+  "Tm1": [
+   "not sufficient",
+   "unclear"
+  ],
+  "Tm2": [
+   "not sufficient",
+   "unclear"
+  ]
+ },
+ "states": {
+  "only-Mi1": [
+   "unscored",
+   "unscored",
+   "on"
+  ],
+  "only-Tm3": [
+   "on",
+   "on",
+   "on"
+  ],
+  "only-Tm1": [
+   "off",
+   "off",
+   "off"
+  ],
+  "only-Tm2": [
+   "off",
+   "off",
+   "off"
+  ],
+  "no-Mi1": [
+   "unscored",
+   "on",
+   "unscored"
+  ],
+  "no-Tm3": [
+   "on",
+   "unscored",
+   "on"
+  ],
+  "no-Tm1": [
+   "unscored",
+   "on",
+   "unscored"
+  ],
+  "no-Tm2": [
+   "on",
+   "on",
+   "unscored"
+  ]
+ },
+ "ignited": {
+  "only-Mi1": 2,
+  "only-Tm3": 1,
+  "only-Tm1": 0,
+  "only-Tm2": 0,
+  "no-Mi1": 2,
+  "no-Tm3": 2,
+  "no-Tm1": 3,
+  "no-Tm2": 2
+ },
+ "ignited_while_off": []
+}

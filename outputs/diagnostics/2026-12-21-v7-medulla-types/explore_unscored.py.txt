@@ -1,0 +1,12 @@
+"""Exploratory, written after the verdict: precursor groups per 10 ms bin before ignition in the runs too early to score.
+Usage: cd ~/doomfly && PYTHONPATH=. .venv-neural/bin/python <this file>"""
+import json, numpy as np
+from doom_learning.common import annotations, ROOT
+F = ROOT / 'outputs/doom-learning/physiology-v7'
+a = annotations(np.load(F / 'darkstate/ids.npy')); t, sc, cl = (a[c].fillna('').to_numpy().astype(str) for c in ('type', 'superclass', 'class')); sw = np.char.startswith
+G = {'VNC': sw(sc, 'vnc_') | sw(sc, 'ascending'), 'CX': cl == 'CX', 'DNg33': t == 'DNg33', 'KC': sw(t, 'KC'), 'ALPN': cl == 'ALPN'}
+for l in open(F / 'medulla-types/runs.jsonl'):
+    r = json.loads(l)
+    if r['window']: continue
+    i = r['ignition_bin']; x = np.load(F / f"medulla-types/{r['condition']}-seed{r['seed']:02d}.npz")['spikes']
+    print(r['condition'], r['seed'], 'ignition', i * 10, 'ms; spikes per s from 100 ms to 50 ms before ignition', {k: round(float(x[m][:, 10:i - 5].sum() / (i - 15) * 100)) for k, m in G.items()} if i > 15 else None)

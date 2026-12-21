@@ -1,0 +1,8 @@
+only-Mi1 1 ignition 200 ms; spikes per s from 100 ms to 50 ms before ignition {'VNC': 24460, 'CX': 25040, 'DNg33': 400, 'KC': 0, 'ALPN': 20}
+no-Mi1 1 ignition 130 ms; spikes per s from 100 ms to 50 ms before ignition None
+no-Tm1 1 ignition 200 ms; spikes per s from 100 ms to 50 ms before ignition {'VNC': 18680, 'CX': 22940, 'DNg33': 400, 'KC': 0, 'ALPN': 60}
+only-Mi1 2 ignition 210 ms; spikes per s from 100 ms to 50 ms before ignition {'VNC': 23883, 'CX': 21050, 'DNg33': 400, 'KC': 0, 'ALPN': 0}
+no-Tm3 2 ignition 170 ms; spikes per s from 100 ms to 50 ms before ignition {'VNC': 25150, 'CX': 26150, 'DNg33': 400, 'KC': 0, 'ALPN': 200}
+no-Mi1 3 ignition 170 ms; spikes per s from 100 ms to 50 ms before ignition {'VNC': 17250, 'CX': 22150, 'DNg33': 400, 'KC': 0, 'ALPN': 0}
+no-Tm1 3 ignition 170 ms; spikes per s from 100 ms to 50 ms before ignition {'VNC': 16200, 'CX': 21050, 'DNg33': 400, 'KC': 0, 'ALPN': 50}
+no-Tm2 3 ignition 270 ms; spikes per s from 100 ms to 50 ms before ignition {'VNC': 19775, 'CX': 22283, 'DNg33': 400, 'KC': 0, 'ALPN': 33}

@@ -2,6 +2,63 @@
 
 Newest first. Every run is kept, including failures.
 
+## 2026-12-21 — Which medulla type drives the dark precursor: Tm3 alone is enough, Tm1 and Tm2 are not, none is necessary (diagnostic only, no model change)
+
+doomfly `v7-medulla-baseline`, driver `doom_learning_v7/medulla_types.py` (on top of d00b15a). Rule, predictions and hashes, written before
+any run, with log, `runs.jsonl` and `verdict.json`: `outputs/diagnostics/2026-12-21-v7-medulla-types/`. Raw spikes stay in doomfly,
+untracked: `outputs/doom-learning/physiology-v7/medulla-types/`. Dark, d = 0, current 12 on one type or on all but one, noise seeds 1–3,
+up to 3 s; runs stop 50 ms after ignition. Validity check passed: all-on and all-off equal the stored runs for the first 300 ms.
+
+### Verdict
+
+| Current on | Precursor (3 seeds) | Ignited | Rule |
+|---|---|---|---|
+| Tm3 only | on, on, on | 1/3 | **sufficient** |
+| Mi1 only | on, unscored, unscored | 2/3 | unclear |
+| Tm1 only | off, off, off | 0/3 | **not sufficient** |
+| Tm2 only | off, off, off | 0/3 | **not sufficient** |
+| All but Mi1 | on, unscored, unscored | 2/3 | unclear |
+| All but Tm3 | on, on, unscored | 2/3 | unclear |
+| All but Tm1 | on, unscored, unscored | 3/3 | unclear |
+| All but Tm2 | on, on, unscored | 2/3 | unclear |
+
+"Unscored" means ignited before 300 ms, too early for the preregistered window: 8 of 24 runs. "Necessary" needed the precursor off in
+3/3, and every all-but-one condition has at least one run with it on, so **no type is necessary by the rule**. "Not necessary" needed
+on in 3/3, so that label isn't earned either.
+
+### Predictions
+
+1. **Not met as written.** Precursor on in 3/3 of every all-but-one condition: all 6 scored runs are on, but 6 are unscored.
+2. **Held.** At least one type is sufficient (Tm3).
+3. **Held where it can be scored.** The 6 ignited runs with a score all had the precursor on; the other 8 ignited runs are unscored.
+
+### Exploratory (written after the verdict; `explore_unscored.py.txt`)
+
+In 7 of the 8 unscored runs there is a short stretch from 100 ms to 50 ms before ignition (20–120 ms). All 7 are at full precursor level
+there (VNC 16–25k, central complex 21–26k, DNg33 400), with no KC spikes. The eighth ignited at 130 ms. So **Mi1 alone probably
+suffices too** (3 of 3 with this window), but that is not the preregistered result.
+
+### Interpretation
+
+- **Either ON type seems enough; neither OFF type is.** With only Tm3 driven Mi1 is silent, and the reverse, so neither works through
+  the other. Tm1 and Tm2 fire strongly (27–34k spikes per s) while the VNC, central complex and DNg33 stay at 0.
+- **The precursor looks all-or-none.** It has about the same level with one type driven as with four, as if the medulla switches on a
+  state that then keeps its own level. Whether it stays on without the current is not tested.
+- Removing the current from one type won't give a quiet dark network. Removing it from both Mi1 and Tm3 might, but those are the
+  cells that need a baseline for the light-off response.
+- **Limits.** 3 seeds; ignition counts can't rank types. The current is a stand-in, not physiology. The route is not shown.
+
+### Next time: continue from here
+
+Nothing is running and no brain is loaded. All gates still fail. Lamina and medulla tuning stays paused.
+
+1. **Does the precursor sustain itself?** Turn the current off after 1 s and see whether it persists. If it does, the fault is a
+   self-sustaining loop (probably the VNC loop of 2026-12-13) and the medulla is only a trigger. Rule and predictions first.
+   Use the cholinergic LN → LN cut in these runs: it blocks ignition, so no run is lost to an early jump.
+2. **Optional, in the same batch:** Mi1 only, seeds 1–3, with that cut, to settle the "unclear".
+3. **Then the route** from Tm3 and Mi1 to the central brain and VNC (first cells to fire after start-up, then cuts).
+4. **Physiology:** read Yaksi & Wilson 2010 and Huang et al. 2010 in full before any change to the LN → LN edges.
+
 ## 2026-12-19 — Antennal-lobe cut in the dark: the v7 runaway needs the cholinergic LN → LN edges, but the precursor stays on (diagnostic only, no model change)
 
 doomfly `v7-medulla-baseline`, d00b15a (`doom_learning_v7/dark_cut.py`). Rule, predictions and hashes, written before any
@@ -35,7 +92,7 @@ All four predictions held: no ignition by 3 s, none by 6 s, precursor on in 10/1
 - **Limits.** Necessity by lesion, on one host; 0/10 bounds the ignition probability within 6 s only below 26% (one-sided 95%). It doesn't
   show a physiological error in those edges, so it doesn't justify changing them.
 
-### Next time: continue from here
+### Next time: step 1 done, see the entry above
 
 Nothing is running and no brain is loaded. All gates still fail. Lamina and medulla tuning stays paused.
 

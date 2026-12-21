@@ -1,0 +1,26 @@
+check cur12: first 300 ms equal the stored run
+check cur0: first 300 ms equal the stored run
+only-Mi1 seed 1 precursor unscored ignition 200 ms; None wall 8s
+only-Tm3 seed 1 precursor on ignition None ms; {'VNC': 18776, 'CX': 24330, 'DNg33': 402, 'Mi1': 0, 'Tm3': 16300, 'Tm1': 102, 'Tm2': 0} wall 71s
+only-Tm1 seed 1 precursor off ignition None ms; {'VNC': 0, 'CX': 0, 'DNg33': 0, 'Mi1': 0, 'Tm3': 0, 'Tm1': 33892, 'Tm2': 0} wall 64s
+only-Tm2 seed 1 precursor off ignition None ms; {'VNC': 0, 'CX': 0, 'DNg33': 0, 'Mi1': 0, 'Tm3': 0, 'Tm1': 94, 'Tm2': 26806} wall 58s
+no-Mi1 seed 1 precursor unscored ignition 130 ms; None wall 7s
+no-Tm3 seed 1 precursor on ignition None ms; {'VNC': 18944, 'CX': 24574, 'DNg33': 402, 'Mi1': 3200, 'Tm3': 0, 'Tm1': 33264, 'Tm2': 23012} wall 80s
+no-Tm1 seed 1 precursor unscored ignition 200 ms; None wall 7s
+no-Tm2 seed 1 precursor on ignition None ms; {'VNC': 19776, 'CX': 24298, 'DNg33': 400, 'Mi1': 3470, 'Tm3': 19386, 'Tm1': 32180, 'Tm2': 0} wall 76s
+only-Mi1 seed 2 precursor unscored ignition 210 ms; None wall 9s
+only-Tm3 seed 2 precursor on ignition None ms; {'VNC': 18120, 'CX': 24402, 'DNg33': 402, 'Mi1': 0, 'Tm3': 15718, 'Tm1': 112, 'Tm2': 0} wall 63s
+only-Tm1 seed 2 precursor off ignition None ms; {'VNC': 0, 'CX': 0, 'DNg33': 0, 'Mi1': 0, 'Tm3': 0, 'Tm1': 33648, 'Tm2': 0} wall 56s
+only-Tm2 seed 2 precursor off ignition None ms; {'VNC': 0, 'CX': 0, 'DNg33': 0, 'Mi1': 0, 'Tm3': 0, 'Tm1': 96, 'Tm2': 26822} wall 44s
+no-Mi1 seed 2 precursor on ignition None ms; {'VNC': 18748, 'CX': 24020, 'DNg33': 400, 'Mi1': 0, 'Tm3': 16264, 'Tm1': 33112, 'Tm2': 19198} wall 84s
+no-Tm3 seed 2 precursor unscored ignition 170 ms; None wall 7s
+no-Tm1 seed 2 precursor on ignition 810 ms; {'VNC': 16474, 'CX': 24674, 'DNg33': 400, 'Mi1': 11484, 'Tm3': 17180, 'Tm1': 0, 'Tm2': 21910} wall 24s
+no-Tm2 seed 2 precursor on ignition 800 ms; {'VNC': 17964, 'CX': 22828, 'DNg33': 402, 'Mi1': 3270, 'Tm3': 18524, 'Tm1': 31910, 'Tm2': 0} wall 25s
+only-Mi1 seed 3 precursor on ignition None ms; {'VNC': 21796, 'CX': 22562, 'DNg33': 400, 'Mi1': 12454, 'Tm3': 0, 'Tm1': 0, 'Tm2': 0} wall 77s
+only-Tm3 seed 3 precursor on ignition 490 ms; {'VNC': 20693, 'CX': 24397, 'DNg33': 403, 'Mi1': 0, 'Tm3': 15938, 'Tm1': 97, 'Tm2': 0} wall 17s
+only-Tm1 seed 3 precursor off ignition None ms; {'VNC': 0, 'CX': 0, 'DNg33': 0, 'Mi1': 0, 'Tm3': 0, 'Tm1': 33440, 'Tm2': 0} wall 53s
+only-Tm2 seed 3 precursor off ignition None ms; {'VNC': 0, 'CX': 0, 'DNg33': 0, 'Mi1': 0, 'Tm3': 0, 'Tm1': 94, 'Tm2': 26810} wall 42s
+no-Mi1 seed 3 precursor unscored ignition 170 ms; None wall 9s
+no-Tm3 seed 3 precursor on ignition 2600 ms; {'VNC': 19712, 'CX': 24362, 'DNg33': 402, 'Mi1': 3268, 'Tm3': 0, 'Tm1': 32516, 'Tm2': 22474} wall 75s
+no-Tm1 seed 3 precursor unscored ignition 170 ms; None wall 7s
+no-Tm2 seed 3 precursor unscored ignition 270 ms; None wall 10s
