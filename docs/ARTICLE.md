@@ -106,6 +106,6 @@ Until then, the fly keeps its chips.
 
 ---
 
-*About the project: the wiring comes from the MaleCNS v1.0 connectome (male-cns.janelia.org). The simulator is [doomfly](https://github.com/hecatonheyrus/doomfly). Many details of the model, including how strongly neurons affect each other, are approximations.*
+*About the project: the wiring comes from the MaleCNS v1.0 connectome (male-cns.janelia.org). The simulator is doomfly, created by nftechie and contributors; I used [my own modified copy](https://github.com/hecatonheyrus/doomfly). The blackjack experiment, the full results log and the technical report are in [flyjack](https://github.com/hecatonheyrus/flyjack). Many details of the model, including how strongly neurons affect each other, are approximations.*
 
 *I used an AI assistant, Claude Code, to write and run many of the simulations and to draft this article and its charts.*

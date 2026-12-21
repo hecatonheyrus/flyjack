@@ -69,3 +69,8 @@ No tool lets the client choose HIT or STAND: the fixed decoder decides from spik
 
 Only one full graph fits in memory on the reference host: the server refuses a
 full-graph job while the doomfly brain is loaded, and the other way round.
+
+## License
+
+MIT, see [LICENSE](LICENSE). It covers this repository only. The doomfly model, the MaleCNS connectome and the
+blackjack engine are not included here and keep their own terms; see [provenance](docs/PROVENANCE.md).
