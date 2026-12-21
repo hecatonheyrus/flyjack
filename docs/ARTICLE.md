@@ -12,7 +12,7 @@ This is the story of that failure, and why I think it's worth sharing.
 
 ## The plan
 
-The model is called doomfly. It has 166,700 simulated neurons and about 25.6 million connections, taken from MaleCNS, a public map of a male fruit fly's nervous system. It was first built to connect a fly brain to the video game Doom. I connected it to blackjack instead.
+The model is called doomfly. It has 166,700 simulated neurons and about 25.6 million connections, taken from MaleCNS, a public map of a male fruit fly's nervous system [6]. It was first built to connect a fly brain to the video game Doom. I connected it to blackjack instead.
 
 Nobody expected a fly to count cards. The task was much simpler:
 
@@ -45,13 +45,35 @@ In a fly, memories of this kind form in cells called Kenyon cells. A useful pict
 
 The low-hand picture activated one cell out of 4,064. The high-hand picture activated 1,464.
 
-At first glance, that second number looks like a strong response. It wasn't vision at all. When I blocked one small set of connections in a different part of the brain, the memory cells' response to that picture fell from 4,829 spikes to 6. The picture had set off something else.
+At first glance, that second number looks like a strong response. Almost none of it was vision. When I blocked one small set of connections in a different part of the brain, the memory cells' response to that picture fell from 4,829 spikes to 6. The picture had set off something else.
+
+## The 1989 paper that helped me repair part of the eye
+
+The low-hand picture had the opposite problem: its signal died out early in the visual system. To understand why, I went back to a paper that is older than any wiring map of a whole fly brain: Simon Laughlin and Daniel Osorio's 1989 study of the blowfly eye [1].
+
+They recorded from large monopolar cells, the first cells to receive signals from the eye's light detectors. These cells mostly report *change*. They give a brief response when the light comes on, and a brief opposite one when it goes off. My simulated versions didn't do that properly.
+
+Here is what I took from the paper, and what I did with it:
+
+- **The change signal is made mostly at the input.** The authors conclude that these cells mainly add up what the light detectors send them, and that the shaping happens before the signal arrives. I had already tried building the effect into the cells themselves, and it had failed. The paper told me to work on their input instead.
+- **The light detectors keep signaling in the dark.** In my model they were silent in darkness, so their signal could never dip below its dark level when the light went off. I added a steady dark signal. A 1995 study of fly eyes [2] also reports it.
+- **How big that dark signal might be.** The paper doesn't give this number directly. From its electrical measurements, partly combined with the 1995 study, I estimated roughly 5 to 13% of the peak signal. That gave me a starting value, and told me that the higher values I had planned were probably too strong.
+- **It probably isn't fatigue.** I had tried letting the connections run low on transmitter, and was about to run another set of tests on that idea. The paper argues against that explanation, because the real cells respond reliably to rapidly repeated flashes. I dropped those tests.
+- **Subtraction is a better candidate.** The authors favor, but don't prove, a mechanism that subtracts the steady background before the signal is passed on. I built a simple version of that.
+
+It helped. In a plain light-on, light-off test, one of the three cell types I was checking, called L1, gave both brief responses in all 20 repeat runs, across four settings. In a later test with new random seeds, it did so in five runs out of five with the subtraction, and in none without it.
+
+It wasn't enough. The other two types, L2 and L3, weren't reliable. Cells one step deeper, which I compared with fruit fly recordings from 2014 [3], responded correctly in four runs out of five, and I had required five. I also found later that some of these runs were caught up in the runaway described below, so the comparisons would need repeating. I never adopted the change, and never tested it on the card pictures.
+
+So the paper didn't rescue the experiment. It gave me a reason for each change, and saved me from spending longer on an idea that recordings from real flies argue against. One caution: it studied blowflies, and my model is a fruit fly.
 
 ## Problem 2: the brain that wouldn't switch off
 
-That something else was a runaway. After certain pictures, activity across the whole network jumped to almost three times its resting level and stayed there, long after the picture was gone.
+The strong response to the high-hand picture, the one that wasn't really vision, came from a runaway. After certain pictures, activity across the whole network jumped to almost three times its resting level and stayed there, long after the picture was gone.
 
-I traced it to about 16,000 connections between neurons in the fly's smell center, just 0.06% of all the wiring. These cells excite each other. Once enough of them fire, they keep each other going. With those connections blocked, the runaway never appeared in my tests.
+I traced it to about 16,000 connections between neurons in the fly's smell center, just 0.06% of all the wiring. Once enough of these cells fire, they keep each other going. With those connections blocked, the runaway never appeared in my tests.
+
+That didn't make blocking them a fix. Studies of real flies report that cells of this kind pass on much of their excitation through direct electrical contacts [4, 5], which my model doesn't have. That may be part of the problem, but I haven't tested it.
 
 I had also tried to help the vision problem by adding a small constant current to four types of vision cells. That made things worse. With the current on, the network ran away in complete darkness.
 
@@ -81,7 +103,7 @@ There was a trap here too. The "always stand" version lost only 15% of its bet p
 
 ## What I took away from this
 
-**A wiring diagram is not a brain.** The map says who connects to whom. It doesn't fully say how strong each connection is, or what makes a circuit calm down again. Real neurons tire, their connections run low on transmitter, and inhibition is finely graded. My model has very little of that. I suspect this is why several circuits get stuck on, but I haven't tested it.
+**A wiring diagram is not a brain.** The map says who connects to whom. It doesn't fully say how strong each connection is, or what makes a circuit calm down again. Real neurons tire, many of their connections weaken with heavy use, and inhibition is finely graded. My model has very little of that. I suspect this is why several circuits get stuck on, but I haven't tested it.
 
 **Not every loop is a bug.** Part of the central complex works as the fly's compass, and it is thought to hold on to a heading even without fresh input. A circuit that keeps itself going may be doing its job. The trouble is a whole network with no reliable way back to rest.
 
@@ -105,6 +127,17 @@ To try again, I'd want a model that settles back to rest through one known biolo
 Until then, the fly keeps its chips.
 
 **A reminder: you can still play.** The fly was a side experiment. My main blackjack project is a free game for humans: single deck, fair shuffle, play chips only, no real money (18+, free account). The fly never got to the table, but you can: **[play blackjack here](https://blackjack-sable-three.vercel.app/#play)**.
+
+## References
+
+1. Laughlin, S. B. & Osorio, D. (1989). [Mechanisms for neural signal enhancement in the blowfly compound eye](https://journals.biologists.com/jeb/article-abstract/144/1/113/5541/Mechanisms-for-Neural-Signal-Enhancement-in-the). *Journal of Experimental Biology* 144, 113–146. *The main source for my changes to the simulated eye. Read in full.*
+2. Uusitalo, R. O., Juusola, M., Kouvalainen, E. & Weckström, M. (1995). [Tonic transmitter release in a graded potential synapse](https://doi.org/10.1152/jn.1995.74.1.470). *Journal of Neurophysiology* 74, 470–473. *Evidence that the light detectors signal in the dark. Abstract only.*
+3. Behnia, R., Clark, D. A., Carter, A. G., Clandinin, T. R. & Desplan, C. (2014). [Processing properties of ON and OFF pathways for Drosophila motion detection](https://doi.org/10.1038/nature13427). *Nature* 512, 427–430. *The recordings I used to judge the deeper vision cells. Main text and methods read.*
+4. Yaksi, E. & Wilson, R. I. (2010). [Electrical coupling between olfactory glomeruli](https://doi.org/10.1016/j.neuron.2010.08.041). *Neuron* 67, 1034–1047. *Electrical contacts in the smell center. Abstract only.*
+5. Huang, J., Zhang, W., Qiao, W., Hu, A. & Wang, Z. (2010). [Functional connectivity and selective odor responses of excitatory local interneurons in Drosophila antennal lobe](https://doi.org/10.1016/j.neuron.2010.08.025). *Neuron* 67, 1021–1033. *Found both chemical and electrical connections there. Abstract only.*
+6. Berg, S. et al. (2025). [Sexual dimorphism in the complete connectome of the Drosophila male central nervous system](https://doi.org/10.1101/2025.10.09.680999). *bioRxiv* preprint. *The MaleCNS wiring map. Cited as the source of the data.*
+
+The other papers I consulted, with notes on how much of each I read, are in the project's [physiology notes](https://github.com/hecatonheyrus/flyjack/blob/main/docs/PHYSIOLOGY.md).
 
 ---
 
