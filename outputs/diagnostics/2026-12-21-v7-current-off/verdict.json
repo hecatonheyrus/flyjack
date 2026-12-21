@@ -1,0 +1,44 @@
+{
+ "verdict": "self-sustaining",
+ "Mi1": "sufficient",
+ "states_before_after": {
+  "all": [
+   [
+    "on",
+    "on"
+   ],
+   [
+    "on",
+    "on"
+   ],
+   [
+    "on",
+    "on"
+   ],
+   [
+    "on",
+    "on"
+   ],
+   [
+    "on",
+    "on"
+   ]
+  ],
+  "Mi1": [
+   [
+    "on",
+    "on"
+   ],
+   [
+    "on",
+    "on"
+   ],
+   [
+    "on",
+    "on"
+   ]
+  ]
+ },
+ "still_driven": [],
+ "ignited": 0
+}

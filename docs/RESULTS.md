@@ -2,6 +2,51 @@
 
 Newest first. Every run is kept, including failures.
 
+## 2026-12-21 — The dark precursor holds itself up: it stays on in 8 of 8 runs after the medulla current is switched off (diagnostic only, no model change)
+
+doomfly `v7-medulla-baseline`, driver `doom_learning_v7/current_off.py` (on top of be484df). Rule, predictions and hashes, written before any
+run, with log, `runs.jsonl` and `verdict.json`: `outputs/diagnostics/2026-12-21-v7-current-off/`. Raw spikes stay in doomfly, untracked:
+`outputs/doom-learning/physiology-v7/current-off/`. Dark, d = 0, cholinergic LN → LN edges cut (blocks ignition); current 12 for 1 s, then
+0 for 2 s with no reset. Current on all four types (seeds 1–5) or on Mi1 only (seeds 1–3).
+
+### Verdict
+
+**Self-sustaining** (on after the switch in 5/5 four-type runs). **Mi1 alone is sufficient** with the edges cut (on before it in 3/3), which
+settles the "unclear" below. Both validity checks passed: the four-type runs equal the stored cut runs for the first 1 s, and in every
+run the driven types fell below 10% of their rate (Mi1 and Tm3 to 0).
+
+| Spikes per s | Before (0.5–1.0 s), 8 runs | After (2.5–3.0 s), 8 runs | Current 0 from the start (stored) |
+|---|---|---|---|
+| VNC + ascending | 17,052–20,796 | 15,570–25,112 | 0 |
+| Central complex | 22,434–24,168 | 23,096–24,374 | 0 |
+| DNg33 | 400–404 | 398–402 | 0 |
+| Precursor | on 8/8 | **on 8/8** | off |
+
+All three predictions held: 5/5 on after; Mi1 sufficient and on after in 3/3; no KC ignition.
+
+### Interpretation
+
+- **The dark network has two states under the same input:** silent in these groups, or in the precursor. The medulla current only
+  triggers the second. There is no sign of decay over the 2 s (per 100 ms, in `runs.jsonl`).
+- **So a smaller or shorter medulla current doesn't remove the fault.** It could at best avoid the trigger. Any input that reaches
+  the same cells, such as a cue, can switch the state on.
+- **It looks like v6's precursor after cues:** total activity afterwards is 34–37k spikes per 100 ms against 26.7k in the quiet dark,
+  about 1.3× (1.27–1.40), with matching group rates. The medulla current is a second way into a v6 fault.
+- **What may hold it** (from the 2026-12-13 v6 cuts, not tested here): with all brain–VNC edges cut, DNg33 still kept firing at about 385 Hz
+  total, and in one of three cues the central complex came on without the VNC. There may be more than one loop.
+- **Limits.** 2 s, one host, LN → LN edges cut, lamina bias still on. Sustained activity isn't wrong in itself (central-complex cells can
+  persist in the fly); a state that never decays, triggered in the dark, isn't a usable rest state here.
+
+### Next time: continue from here
+
+Nothing is running and no brain is loaded. All gates still fail. Lamina and medulla tuning stays paused.
+
+1. **Find which loop holds the state.** Start it as here (current for 1 s, then off), then cut edges at the switch: brain–VNC, recurrence within
+   the central complex, inputs to DNg33, and combinations. Score VNC, central complex and DNg33 separately, since each may hold itself.
+   Check the wiring first (signs, strengths and transmitter of the recurrent edges), then write the rule and predictions.
+2. **Then the physiology of that loop,** before any model change. A cut is a probe, not a fix.
+3. **Physiology:** read Yaksi & Wilson 2010 and Huang et al. 2010 in full before any change to the LN → LN edges.
+
 ## 2026-12-21 — Which medulla type drives the dark precursor: Tm3 alone is enough, Tm1 and Tm2 are not, none is necessary (diagnostic only, no model change)
 
 doomfly `v7-medulla-baseline`, driver `doom_learning_v7/medulla_types.py` (on top of d00b15a). Rule, predictions and hashes, written before
@@ -48,7 +93,7 @@ suffices too** (3 of 3 with this window), but that is not the preregistered resu
   cells that need a baseline for the light-off response.
 - **Limits.** 3 seeds; ignition counts can't rank types. The current is a stand-in, not physiology. The route is not shown.
 
-### Next time: continue from here
+### Next time: steps 1 and 2 done, see the entry above
 
 Nothing is running and no brain is loaded. All gates still fail. Lamina and medulla tuning stays paused.
 
