@@ -1,5 +1,7 @@
 # I Tried to Teach a Simulated Fly Brain to Play Blackjack. It Never Got to the Table.
 
+![Cartoon of a nervous fly in a red bow tie at a blackjack table, holding a 5 and a 6 against the dealer's 10 and saying "Bzzz... HIT ME!"](figures/cartoon-fly-blackjack.png)
+
 *What 166,700 simulated neurons taught me about the gap between a wiring diagram and a working brain*
 
 Scientists have mapped the wiring of a fruit fly's nervous system, neuron by neuron. You can download it. You can also turn it into a simulation and show it pictures.
