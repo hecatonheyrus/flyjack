@@ -2,6 +2,64 @@
 
 Newest first. Every run is kept, including failures.
 
+## 2026-12-26 — Gate 4 candidates: both action-dependent rule forms solve the task abstractly; action-contingency is the necessary ingredient (abstract simulation, no brain model, no gate pass)
+
+Question: do the two rule forms named in `docs/PROTOCOL.md` gate 4 (cue×action conjunctive eligibility; two compartments with
+opposite action effects and action-contingent reinforcement) give D > 0, where the v6 rule gives D ≈ 0? Abstract simulation only,
+extending `scripts/valence_check.py`: same hand generator, same credit assignment (only the last decision of a lost hand), 200,000
+hands, 5 seeds. Rules and predictions written and hashed before the run: `outputs/diagnostics/2026-12-26-operant-rules/`
+(`operant_rules-prereg.md`, `prereg.sha256`, `operant_rules.py`, `operant_rules.log`). No brain was loaded; no simulation was run,
+so the 2026-12-21 stopping rule is untouched.
+
+| Mode | Action term | D (mean of 5 seeds) | P(HIT) LOW / MID / HIGH, seed 3 | Return per hand |
+|---|---|---|---|---|
+| none | — | +0.00 | 0.50 / 0.50 / 0.50 | −30.3% |
+| valence (v6), punished cue → HIT | none | −0.02 | 0.99 / 1.00 / 1.00 | −64.3% |
+| valence (v6), punished cue → STAND | none | −0.00 | — | −15.9% |
+| **conjunctive** | eligibility tagged by the action taken | **+0.61** | 0.99 / 0.56 / 0.37 | −23.3% |
+| **twocomp** | depression of the taken action's compartment | **+0.48** | 0.98 / 0.50 / 0.50 | −28.3% |
+| twocomp_noaction (control) | both compartments depressed equally | +0.00 | 0.50 / 0.50 / 0.50 | −30.3% |
+
+Optimal is D = +1.00 (HIT at LOW, STAND at HIGH). Seed-to-seed spread is ≤ 0.02 for every mode.
+
+### Verdict
+
+**Both rule forms work; neither needs reward, only punishment that knows which action was taken.** The control pins down why: with
+the action term removed, the two-compartment rule collapses to D = 0.00, exactly matching no learning. Action-contingency, not the
+number of compartments, is what the v6 rule lacks.
+
+### Predictions
+
+1. **Held.** conjunctive ≥ +0.30: +0.61.
+2. **Held.** twocomp ≥ +0.30: +0.48.
+3. **Held.** twocomp_noaction |D| ≤ 0.10: +0.00.
+4. **Held.** valence |D| ≤ 0.10: −0.02 (replicates 2026-12-07 at new seeds).
+5. **Failed.** Not every rule with |D| ≤ 0.10 beats the `none` return. The v6 rule mapped to HIT returns −64.3%, twice as bad as
+   no learning. The 2026-12-07 figure (−15.2%) was the STAND mapping, the favourable one of the two.
+
+### Interpretation
+
+- **Return is still not evidence, in both directions.** The best return of any arm here (−15.9%) belongs to a rule with D = 0, and the
+  worst (−64.3%) to the same rule under the other mapping. A rule that learns nothing can look like the best or the worst performer.
+- **Most of D comes from LOW.** The two-compartment rule never moves HIGH off 0.50. That follows from the credit assignment the protocol
+  deliberately keeps: hitting at LOW moves the hand to MID, so HIGH is the credited cue only when the player stands there. A rule form
+  can pass this check while still learning only half the task.
+- **This is not a gate 4 pass, and it does not reopen the project.** It shows the rule form is capable in an abstract simulation with
+  stochastic choice. It does not show the fly has such a rule, that it can be built in the doomfly engine, or that it works with the
+  deterministic spike decoder the protocol specifies.
+- **Limits.** Choice is stochastic here, which supplies the exploration an action-dependent rule needs; the real decoder compares spike
+  counts and is deterministic. No noise, no eligibility decay, one learning rate (0.002), one hand generator. Where such a rule sits in
+  the fly (conjunctive KC input, or paired compartments of opposite valence) was not checked against any source.
+
+### Next time
+
+1. **If this line is followed up,** the open question is biological, not computational: is there evidence for action-contingent
+   reinforcement at KC → MBON synapses, or for paired compartments driving opposite actions? That needs a literature check before any
+   doomfly version.
+2. **Exploration needs its own answer.** With a deterministic decoder, nothing varies the action for a given cue, so no action-dependent
+   rule can sample the alternative. That is a second unresolved requirement, separate from the rule.
+3. Findings 1 and 2 (vision, no stable resting state) are untouched by this.
+
 ## 2026-12-26 — T4/T5 motion output barely reaches the cells that feed the KCs, so HRC filtering wouldn't fix the vision gate (wiring only, no simulation)
 
 Question: could Hassenstein-Reichardt correlator (HRC) filtering, as in Behnia et al. 2014 (`docs/PHYSIOLOGY.md`), improve the results?

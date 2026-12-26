@@ -1,0 +1,9 @@
+mode               D mean                         D per seed  P(HIT) LOW/MID/HIGH (seed 3)   return%
+none                +0.00  +0.00  +0.00  +0.00  +0.00  +0.00  0.50 0.50 0.50    -30.3
+valence             -0.02  -0.01  -0.02  -0.01  -0.02  -0.01  0.99 1.00 1.00    -64.3
+conjunctive         +0.61  +0.62  +0.61  +0.60  +0.60  +0.60  0.99 0.56 0.37    -23.3
+twocomp             +0.48  +0.48  +0.48  +0.48  +0.48  +0.48  0.98 0.50 0.50    -28.3
+twocomp_noaction    +0.00  +0.00  +0.00  +0.00  +0.00  +0.00  0.50 0.50 0.50    -30.3
+
+valence with the opposite mapping (punished cue -> STAND):
+  D mean -0.00  return -15.9%
