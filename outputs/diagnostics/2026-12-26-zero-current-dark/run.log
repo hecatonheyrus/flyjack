@@ -1,0 +1,24 @@
+== v6 seed 1 (lamina_bias 12.0, tonic on)
+   late 0.5 s total 133498 from 7963 cells; groups {'kc': 0, 'vnc': 0, 'dn': 21, 'ol': 133284}; 36.9 s
+== v6 seed 2 (lamina_bias 12.0, tonic on)
+   late 0.5 s total 133577 from 7965 cells; groups {'kc': 0, 'vnc': 0, 'dn': 23, 'ol': 133361}; 34.9 s
+== v6 seed 3 (lamina_bias 12.0, tonic on)
+   late 0.5 s total 133717 from 7976 cells; groups {'kc': 0, 'vnc': 0, 'dn': 21, 'ol': 133503}; 33.8 s
+== nobias seed 1 (lamina_bias 0.0, tonic on)
+   late 0.5 s total 57 from 4 cells; groups {'kc': 0, 'vnc': 0, 'dn': 0, 'ol': 0}; 4.2 s
+== nobias seed 2 (lamina_bias 0.0, tonic on)
+   late 0.5 s total 57 from 4 cells; groups {'kc': 0, 'vnc': 0, 'dn': 0, 'ol': 0}; 3.6 s
+== nobias seed 3 (lamina_bias 0.0, tonic on)
+   late 0.5 s total 57 from 4 cells; groups {'kc': 0, 'vnc': 0, 'dn': 0, 'ol': 0}; 4.7 s
+== notonic seed 1 (lamina_bias 12.0, tonic off)
+   late 0.5 s total 133441 from 7959 cells; groups {'kc': 0, 'vnc': 0, 'dn': 21, 'ol': 133284}; 33.3 s
+== notonic seed 2 (lamina_bias 12.0, tonic off)
+   late 0.5 s total 133520 from 7961 cells; groups {'kc': 0, 'vnc': 0, 'dn': 23, 'ol': 133361}; 34.0 s
+== notonic seed 3 (lamina_bias 12.0, tonic off)
+   late 0.5 s total 133660 from 7972 cells; groups {'kc': 0, 'vnc': 0, 'dn': 21, 'ol': 133503}; 38.2 s
+== zero seed 1 (lamina_bias 0.0, tonic off)
+   late 0.5 s total 0 from 0 cells; groups {'kc': 0, 'vnc': 0, 'dn': 0, 'ol': 0}; 6.1 s
+== zero seed 2 (lamina_bias 0.0, tonic off)
+   late 0.5 s total 0 from 0 cells; groups {'kc': 0, 'vnc': 0, 'dn': 0, 'ol': 0}; 3.9 s
+== zero seed 3 (lamina_bias 0.0, tonic off)
+   late 0.5 s total 0 from 0 cells; groups {'kc': 0, 'vnc': 0, 'dn': 0, 'ol': 0}; 4.1 s

@@ -1,0 +1,140 @@
+{
+ "late_total": {
+  "v6": [
+   133498,
+   133577,
+   133717
+  ],
+  "nobias": [
+   57,
+   57,
+   57
+  ],
+  "notonic": [
+   133441,
+   133520,
+   133660
+  ],
+  "zero": [
+   0,
+   0,
+   0
+  ]
+ },
+ "late_cells": {
+  "v6": [
+   7963,
+   7965,
+   7976
+  ],
+  "nobias": [
+   4,
+   4,
+   4
+  ],
+  "notonic": [
+   7959,
+   7961,
+   7972
+  ],
+  "zero": [
+   0,
+   0,
+   0
+  ]
+ },
+ "late_by_group": {
+  "v6": [
+   {
+    "kc": 0,
+    "vnc": 0,
+    "dn": 21,
+    "ol": 133284
+   },
+   {
+    "kc": 0,
+    "vnc": 0,
+    "dn": 23,
+    "ol": 133361
+   },
+   {
+    "kc": 0,
+    "vnc": 0,
+    "dn": 21,
+    "ol": 133503
+   }
+  ],
+  "nobias": [
+   {
+    "kc": 0,
+    "vnc": 0,
+    "dn": 0,
+    "ol": 0
+   },
+   {
+    "kc": 0,
+    "vnc": 0,
+    "dn": 0,
+    "ol": 0
+   },
+   {
+    "kc": 0,
+    "vnc": 0,
+    "dn": 0,
+    "ol": 0
+   }
+  ],
+  "notonic": [
+   {
+    "kc": 0,
+    "vnc": 0,
+    "dn": 21,
+    "ol": 133284
+   },
+   {
+    "kc": 0,
+    "vnc": 0,
+    "dn": 23,
+    "ol": 133361
+   },
+   {
+    "kc": 0,
+    "vnc": 0,
+    "dn": 21,
+    "ol": 133503
+   }
+  ],
+  "zero": [
+   {
+    "kc": 0,
+    "vnc": 0,
+    "dn": 0,
+    "ol": 0
+   },
+   {
+    "kc": 0,
+    "vnc": 0,
+    "dn": 0,
+    "ol": 0
+   },
+   {
+    "kc": 0,
+    "vnc": 0,
+    "dn": 0,
+    "ol": 0
+   }
+  ]
+ },
+ "silent": {
+  "v6": false,
+  "nobias": true,
+  "notonic": false,
+  "zero": true
+ },
+ "predictions": {
+  "1_zero_silent": true,
+  "2_nobias_silent_or_under_5pct": true,
+  "3_notonic_active_within_2x": true,
+  "4_v6_matches_no_cue_runs": true
+ }
+}

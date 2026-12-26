@@ -2,6 +2,71 @@
 
 Newest first. Every run is kept, including failures.
 
+## 2026-12-26 — The dark activity is entirely the lamina bias: with it off and tonic currents off, the network is exactly silent (diagnostic only, no model change)
+
+Question: doomfly uses the Shiu et al. 2024 parameterisation exactly, and that model states "The baseline firing of each neuron in
+our model is 0 Hz", yet doomfly's dark network fires about 267,000 spikes/s with no input. Is that caused by the currents doomfly
+adds, or by the extra graph (optic lobe and VNC, neither of which Shiu et al. include)? Stopping rule reopened by the user for this
+run. doomfly `a568b66`, v6 calibrated brain, 3 s dark, weights frozen, 4 conditions x seeds 1-3. Preregistration hashed before any
+run, with driver, log, runs and verdict: `outputs/diagnostics/2026-12-26-zero-current-dark/`.
+
+### Parameter comparison (reading only, full text via NCBI E-utilities)
+
+Shiu et al. 2024, *Nature* ([PMC11446845](https://pmc.ncbi.nlm.nih.gov/articles/PMC11446845/)) against doomfly: V_rest = V_reset =
+−52 mV, V_threshold = −45 mV, T_refractory = 2.2 ms, membrane tau 20 ms, synapse tau 5 ms, spike delay 1.8 ms, and **W_syn =
+0.275 mV**, their single free parameter, which is doomfly's `doom/prepare.py:23` factor. **Every constant matches.** The
+differences are that doomfly adds currents (lamina bias 12, MBON 9.87, DAN 11.3125, KC rest −60 with adaptation; v7 adds a medulla
+current) and runs a larger graph: Shiu et al. model the FlyWire **central brain only**, 125,000 neurons; the strings "optic lobe"
+and "ventral nerve cord" do not occur in their paper.
+
+### Results: total spikes in the last 0.5 s of 3 s dark
+
+| Condition | Lamina bias | Tonic | Seeds 1-3 | Cells firing | Of which optic-lobe intrinsic |
+|---|---|---|---|---|---|
+| `v6` | 12 | on | 133,498 / 133,577 / 133,717 | 7,963-7,976 | 133,284-133,503 (99.8%) |
+| `notonic` | 12 | **off** | 133,441 / 133,520 / 133,660 | 7,959-7,972 | same |
+| `nobias` | **0** | on | 57 / 57 / 57 | 4 | 0 |
+| **`zero`** | **0** | **off** | **0 / 0 / 0** | **0** | 0 |
+
+KCs and the VNC fire 0 spikes late in every condition; descending neurons fire 21-23 with the bias on, 0 without.
+
+### Verdict
+
+**The connectome and the published parameters do not self-ignite. All of doomfly's dark activity is the lamina bias.** With the bias
+and the tonic currents off, the network is exactly silent: 0 spikes from 0 cells, in 3 of 3 seeds, matching Shiu et al.'s stated
+0 Hz baseline. Removing the tonic currents alone changes the late total by 0.04%. Removing the bias alone leaves 57 spikes from the
+4 tonic cells.
+
+### Predictions
+
+All four held: `zero` silent 3/3; `nobias` under 5% of v6; `notonic` active and within 2x of v6; `v6` reproducing about 26,700
+spikes per 100 ms, matching the 2026-12-26 no-cue runs.
+
+### Interpretation
+
+- **The extra graph is not the cause.** The optic lobe and VNC that Shiu et al. omit are in this graph and are silent without drive.
+  This removes the hypothesis raised earlier today that the larger connectome sustains activity by itself.
+- **The cause is a compensation, and it is hard to remove.** Photoreceptors are histaminergic, so every photoreceptor output edge is
+  inhibitory (2026-12-15) and light can only *reduce* activity. A tonic lamina baseline is what gives light something to reduce. The
+  bias of 12 was added for that, and it alone produces about 267,000 spikes/s, 99.8% of it in optic-lobe intrinsic cells. **Switching
+  it off makes the model silent, which also makes it blind.** So this is not a fix; it is a statement of the trap.
+- **This bears on finding 2 but does not settle it.** It shows what the dark activity is, not that the latching is caused by it. The
+  runaway and the precursor were measured on networks carrying this bias, and the precursor needed the v7 medulla current on top.
+  Whether a model that encodes light some other way still latches is untested.
+- **It does revise how the earlier loop results should be read.** "Several recurrent circuits hold themselves on" (2026-12-21) was
+  measured on a network already flooded with about 133,000 spikes per 0.5 s of standing optic-lobe activity, not on a quiet one.
+- **Limits.** 3 seeds, 3 s, dark only, v6, one host. KC rest and adaptation were left in place; both reduce KC excitability. "Silent"
+  here is the absence of spikes, not a demonstration that the model is stable under input.
+
+### Next time
+
+Nothing is running and no brain is loaded. No further runs under the stopping rule unless the user reopens it again.
+
+1. **The question this sharpens:** can this model encode light without a standing current, for example with graded optic-lobe units
+   (2026-12-15), sign-inverting input, or a baseline small enough not to flood the optic lobe? That is the same model question as
+   before, now with evidence that the standing current is the thing to remove.
+2. Findings 1 and 3 are untouched. Gate 4 still blocks any learning experiment.
+
 ## 2026-12-26 — Odour cues fail the gate on all four criteria: the two cues drive almost the same KCs, because the runaway overwrites the odour code (stopping rule reopened for this run, then applied again)
 
 The user reopened the 2026-12-21 stopping rule on 2026-12-26 for this run. doomfly `a568b66`, **v6** calibrated brain, no engine
