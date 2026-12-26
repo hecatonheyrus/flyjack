@@ -1,6 +1,6 @@
 # Flyjack: why the learning experiment was not run
 
-Status: **draft, updated 2026-12-26.** Dates in brackets refer to entries in [RESULTS.md](RESULTS.md), which holds the full record, including
+Status: **draft, updated 2026-12-26** (odour-cue run included). Dates in brackets refer to entries in [RESULTS.md](RESULTS.md), which holds the full record, including
 failed and stopped runs. The planned experiment is in [PROTOCOL.md](PROTOCOL.md).
 
 ## Summary
@@ -11,9 +11,12 @@ beforehand for it to mean anything.** This is a result about the model as built,
 
 Three problems each block it:
 
-1. **No usable visual code.** The task cues activate almost no Kenyon cells (KCs), or about a third of them in a runaway.
+1. **No usable cue code, in either sense.** The visual task cues activate almost no Kenyon cells (KCs), or about a third of them in
+   a runaway. Odour cues, tried afterwards, activate 40% of KCs and **the same ones for both cues**.
 2. **No resting state it reliably returns to.** Several recurrent circuits switch on and stay on after the input ends.
 3. **No way to learn an action.** The plasticity rule sees the cue but not the action, so it can't learn a different choice for each cue.
+
+Problems 1 and 2 turned out not to be independent: see "Why the cue cannot be fixed on its own" below.
 
 ## What was tested
 
@@ -24,12 +27,12 @@ The protocol required these gates before any training:
 
 | Gate | Requirement | Result |
 |---|---|---|
-| Vision | each task cue activates 0.5–15% of KCs, the two codes differ, and activity recovers | **Fail** (v6) |
+| Vision | each task cue activates 0.5–15% of KCs, the two codes differ, and activity recovers | **Fail** (v6; also fails with odour cues) |
 | Conditioning | doomfly's own development gate | **Fail** (recorded for v5; not rerun here) |
 | Decoder | a path from MBON11 to the readout cells | Path exists on paper only: the chosen pair, DNp52, never fired in 16 cue presentations |
 | Operant | plasticity can depend on the action taken | **Fail** (by design of the rule) |
 
-## Finding 1: no usable visual code
+## Finding 1: no usable cue code
 
 - **The LOW cue activates 1 of 4,064 KCs. The HIGH cue activates 1,464 (36%)** and the network runs away [2026-12-07, repeated exactly
   2026-12-08].
@@ -40,6 +43,26 @@ The protocol required these gates before any training:
 - **Attempts to repair the early visual path gave no adopted fix.** The medulla current, lamina adaptation, synaptic depression and
   photoreceptor antagonism were tried. The best point failed its preregistered confirmation, 4 of 5 seeds where 5 were needed
   [2026-12-15 to 2026-12-19]. Those light-step runs also need repeating, because some were made on a network already in runaway.
+
+### Why the cue cannot be fixed on its own
+
+Odour cues were tried as a way round the visual path, since the mushroom body is built for them: the median olfactory KC needs its
+projection neurons at about 38 Hz, against about 150 Hz for the median visual KC, and the wiring puts the KC overlap between two
+odours at 0.008 [2026-12-26]. Two cues of six glomeruli each, a size inside the measured 4–8 channels per odour, were run through
+the same gate [2026-12-26].
+
+- **All four criteria failed, in 3 of 3 seeds.** Each cue activated about 40% of KCs, against the 0.5–15% band.
+- **The two cues activated almost the same KCs: Jaccard 0.89–0.90, where the wiring predicted 0.008.** The code the connectome
+  offers is not what the network expresses.
+- **The end state matches the visual runaway.** About 1,650 KCs (40%) and about 9,000 KC spikes in the last recovery second, against
+  1,464 KCs (36%) and about 9,287 for the right_blue cue [2026-12-08]. The same state is reached from a different sense.
+
+So the two cue failures are the same failure seen from opposite sides: too little reaches the KCs through the eye, too much through
+the antenna, and none of it is cue-specific once the network latches. **Finding 2 is the blocking problem**, and findings 1 and 2 are
+not two of three independent reasons, as this report said before 2026-12-26.
+
+A further caveat follows from the same run: **static wiring was a poor predictor of the active code**, by two orders of magnitude.
+Wiring-only results in this report and in RESULTS.md say which cells could be addressed, not which fire.
 
 ## Finding 2: activity that switches on and stays on
 
@@ -92,7 +115,9 @@ KC → MBON synapses was not checked against any source. Two further limits show
 
 **Supported by the tests**
 
-- This model can't support the planned experiment, for three separate reasons.
+- This model can't support the planned experiment. Three gates fail: the cue code, the resting state and the learning rule.
+- **The cue failure is downstream of the resting-state failure**, shown by the odour runs [2026-12-26]. They are not independent.
+  The learning rule is independent of both.
 - The runaway and the precursor are separate problems. The first needs the antennal-lobe connections; the second doesn't.
 
 **Inference, not tested**
@@ -125,7 +150,8 @@ result. They showed several loops and no such fix.
 ## What would reopen the project
 
 1. A stable resting state, from one published mechanism applied uniformly (for example adaptation in all neurons), without a separate fix for each loop.
-2. KC responses to the two cues that are sparse, distinct and recover, across seeds and platforms.
+2. KC responses to the two cues that are sparse, distinct and recover, across seeds and platforms. This follows item 1 rather than
+   standing beside it, and changing the cue, including to odour, does not substitute for it [2026-12-26].
 3. A plasticity model that can depend on the action, validated separately. Two forms are now known to work in an abstract simulation
    [2026-12-26]; what is missing is evidence that either exists in the fly.
 4. A source of variation in the action, since a deterministic decoder gives an action-dependent rule nothing to compare against.
