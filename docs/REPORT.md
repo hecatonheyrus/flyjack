@@ -13,7 +13,8 @@ Three problems each block it:
 
 1. **No usable cue code, in either sense.** The visual task cues activate almost no Kenyon cells (KCs), or about a third of them in
    a runaway. Odour cues, tried afterwards, activate 40% of KCs and **the same ones for both cues**.
-2. **No resting state it reliably returns to.** Several recurrent circuits switch on and stay on after the input ends.
+2. **No resting state it reliably returns to.** Several recurrent circuits switch on and stay on after the input ends. The network
+   is silent without an added current, but that current is what makes it see at all.
 3. **No way to learn an action.** The plasticity rule sees the cue but not the action, so it can't learn a different choice for each cue.
 
 Problems 1 and 2 turned out not to be independent: see "Why the cue cannot be fixed on its own" below.
@@ -65,6 +66,23 @@ A further caveat follows from the same run: **static wiring was a poor predictor
 Wiring-only results in this report and in RESULTS.md say which cells could be addressed, not which fire.
 
 ## Finding 2: activity that switches on and stays on
+
+**What the model rests on.** With the lamina bias and the tonic currents switched off, the network is **exactly silent**: 0 spikes
+from 0 cells in 3 of 3 seeds [2026-12-26]. The connectome and the published parameters do not ignite by themselves. doomfly uses the
+Shiu et al. 2024 parameterisation exactly, down to their one free parameter (W_syn = 0.275 mV), and that model states "The baseline
+firing of each neuron in our model is 0 Hz".
+
+All of doomfly's dark activity, about 267,000 spikes/s, comes from one addition: the lamina bias of 12. Removing the tonic MBON and
+DAN currents instead changes it by 0.04%. 99.8% of that activity is in optic-lobe intrinsic cells.
+
+**Why the bias is there, and why removing it is not a fix.** Photoreceptors are histaminergic, so every photoreceptor output edge is
+inhibitory and light can only *reduce* activity [2026-12-15]. The lamina needs a standing baseline for light to have something to
+reduce. Switch it off and the model is silent, and also blind. The compensation that makes vision possible is what floods the optic
+lobe. This is the shape of the problem, not a bug with a known fix.
+
+Two things follow. The earlier loop results below were measured on a network already carrying that standing activity, not on a quiet
+one. And it is still **untested** whether a model that encodes light some other way latches at all: this run shows what the dark
+activity is, not that the latching is caused by it.
 
 **The runaway.** After some cues, the v6 network jumps to about 2.9 times its dark activity and stays there. Which cue does it depends on the
 protocol, and a run on another platform gave different outcomes [2026-12-07, 2026-12-08].
@@ -149,7 +167,10 @@ result. They showed several loops and no such fix.
 
 ## What would reopen the project
 
-1. A stable resting state, from one published mechanism applied uniformly (for example adaptation in all neurons), without a separate fix for each loop.
+1. A way to encode light without a standing current that floods the optic lobe — graded units, sign-inverting input, or a small
+   enough baseline — and then a stable resting state under input. The parameters are already those of a published model that rests
+   at 0 Hz, and this graph does rest at 0 Hz without the added current [2026-12-26], so the work is in the encoding, not in
+   per-loop fixes or a different parameterisation.
 2. KC responses to the two cues that are sparse, distinct and recover, across seeds and platforms. This follows item 1 rather than
    standing beside it, and changing the cue, including to odour, does not substitute for it [2026-12-26].
 3. A plasticity model that can depend on the action, validated separately. Two forms are now known to work in an abstract simulation
