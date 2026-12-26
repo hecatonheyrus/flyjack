@@ -102,6 +102,43 @@ and the descending pair DNg33 active. Cutting the antennal-lobe connections does
 - **No combination of cuts met the preregistered rule for a quiet network.** The closest, all three loops cut, missed the 5% limit in one of
   three seeds (5.1%).
 
+## Why every repair failed: a chain of compensations
+
+The three findings above were collected separately, over three weeks. Read together with the 2026-12-26 runs, they describe one
+mechanism rather than three accidents.
+
+**The root is a sign.** Photoreceptors are histaminergic, so the transmitter rule makes every photoreceptor output edge inhibitory
+[2026-12-15]. Light therefore cannot excite anything in this model. It can only *reduce* activity, and only where there is activity
+to reduce. That is a property of the connectome plus one uniform sign rule, not a bug in any particular circuit.
+
+**So each layer needs a standing baseline, and each one costs more than the last.**
+
+| Layer | Compensation added | What it bought | What it cost |
+|---|---|---|---|
+| Lamina | bias 12 on L1–L3 | L1–L3 fire 24–53 Hz in the dark, so light can lower them | 267,000 spikes/s with no input, 99.8% of it optic-lobe intrinsic [2026-12-26] |
+| Medulla | v7 current 12 on Mi1, Tm3, Tm1, Tm2 | the first light response past the lamina, in the right sign [2026-12-15] | the dark network ignites: 10 of 10 runs with the current, 0 of 10 without [2026-12-19] |
+| Next layer | never attempted | — | T4, T5, Mi4, Mi9 and Tm9 remained silent at every current tried [2026-12-15] |
+
+The lamina bias alone leaves Mi1, Tm3, Mi4, Mi9, Tm9, T4 and T5 at exactly zero spikes, in the dark and for every cue
+[2026-12-15]. So the first compensation does not propagate; it only moves the problem one layer deeper, where the same sign
+inversion demands the same fix again. The second compensation ignites the network. There is no reason to expect the third to behave
+better, and it was never reached.
+
+**This explains the shape of every failure in this report.** The visual cues failed because the signal stops where the standing
+baseline stops. The odour cues failed in the opposite direction, because the antennal lobe needs no such compensation and so gets
+too much, with the runaway overwriting the cue code [2026-12-26]. The loop hunt found several circuits latching because it was
+conducted on a network already carrying 133,000 spikes per half-second of standing optic-lobe activity — the cuts were applied to
+the symptom. And switching the compensations off restores the published model's 0 Hz rest exactly [2026-12-26], which shows the
+instability was never in the connectome or the parameters.
+
+**What this does and does not establish.** It is an account that fits every result here, assembled from them after the fact, not a
+prediction tested in advance. It does not show that a model encoding light differently would be stable; that is untested. It says
+only where the next attempt should start: not with per-loop fixes, not with a different parameterisation, and not with a different
+cue, but with how a sign-inverting sensory pathway is represented at all. Graded, non-spiking units — which is what these cells
+are in the fly [2026-12-15] — would remove the need for a standing baseline at every layer, because a graded cell can signal both
+directions around a resting potential without firing. That is an engine change, and it is the one change this report can point to
+with evidence behind it.
+
 ## Finding 3: the learning rule can't solve the task
 
 - The rule weakens KC → MBON11 connections for whichever cue was active when punishment came. It has no term for the action, and only one
