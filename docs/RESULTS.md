@@ -2,6 +2,65 @@
 
 Newest first. Every run is kept, including failures.
 
+## 2026-12-26 — Odour cues: the olfactory route into the KCs is strong and gives distinct codes, but it drives the runaway circuit harder than the projection path (wiring only, no simulation)
+
+Question (user, 2026-12-26): can odour cues replace the visual cues that fail the vision gate? doomfly `a568b66`, v6 calibrated brain,
+read only. Script and output: `outputs/diagnostics/2026-12-26-olfactory-wiring/`. A measurement with no criterion and no
+preregistration; the 2026-12-21 stopping rule is untouched, since nothing was simulated.
+
+**The olfactory receptor neurons are in the graph.** 2,639 cells in 54 glomeruli, under class `olfactory` (not `ORN`, which matches
+nothing). They can be driven with the existing per-cell current injection, the same mechanism as the PPL101 punishment, so no engine
+change is needed to present an odour cue.
+
+| ORN excitatory efficacy onto | Units |
+|---|---|
+| Antennal-lobe projection neurons (ALPN) | 138,290 |
+| **Antennal-lobe local neurons (ALLN)** | **174,145** |
+| Kenyon cells, direct | 0 |
+
+Per glomerulus, KC input attributable in two steps (the share of each ALPN's input from that glomerulus, times its efficacy onto each KC):
+
+| Glomerulus | ORNs | Attributable KC units | Max single KC |
+|---|---|---|---|
+| ORN_DP1m | 31 | 3,454 | 14.5 |
+| ORN_DM1 | 74 | 3,364 | 14.9 |
+| ORN_VA2 | 83 | 2,566 | 12.5 |
+| ORN_DA1 | 204 | 2,194 | 12.6 |
+
+Jaccard overlap of the top-200 KCs by attributable drive, between the six strongest glomeruli: **0.01 to 0.05**, against the gate's
+limit of 0.5. Across all 54 glomeruli the median KC has 15.9 attributable units, against 36.9 units of total ALPN input for the median
+olfactory KC (2026-12-14).
+
+### Verdict
+
+**Anatomically this is the pathway the visual route never was, and it has the one property the visual cues could not produce: different
+odours address almost disjoint sets of KCs.** The median olfactory KC needs its projection neurons at about 38 Hz to fire, against
+about 150 Hz for the median visual KC. But ORNs put **more efficacy onto the local neurons than onto the projection neurons**, and the
+cholinergic LN → LN loop among those local neurons is what carries the runaway (2026-12-14, 2026-12-19).
+
+### Interpretation
+
+- **An odour cue feeds the runaway circuit head-on, and harder than it feeds the route to the KCs.** Finding 2 is therefore not
+  bypassed by changing the cue; it is approached from the worst side. Whether a cue of a plausible size triggers the runaway is a
+  simulation question this check cannot answer.
+- **The overlap numbers are a wiring proxy, not the gate.** Gate 1 measures active KCs during a real cue, with APL feedback inhibition
+  running. Static efficacy says which KCs *could* be addressed, not how many fire.
+- **No KC reaches threshold from one synchronous volley** of attributable drive. That is expected rather than a failure: KCs are driven
+  by sustained projection-neuron rates, not single volleys, and the attributable share dilutes the total ALPN input roughly in half.
+- **Gate 4 still blocks the experiment** (2026-12-26, above). Even a clean olfactory KC code would not make a training run
+  interpretable, because the v6 rule has no action term. Odour cues address finding 1 only.
+- **It is a protocol change, not a repair.** The cue is engineered either way, so two odours are no less legitimate than two colour
+  fields, but the fly would no longer look at anything, and `docs/PROTOCOL.md` would need a v1 with its own cue choice and gate.
+- **Limits.** Efficacies come from the model's uniform rule. Two steps only; ORN → ALLN → ALPN → KC routes are not counted in the
+  attributable drive. No source was checked for which glomeruli the two cue odours should activate, or at what rate ORNs fire.
+
+### Next time
+
+1. **The decision is whether to reopen the stopping rule.** If it stays closed, this entry stands as a wiring result.
+2. **If reopened,** the first run is cheap and decisive: drive one glomerulus set in the dark under the gate protocol, and record KC
+   activation, overlap with a second set, and whether the network runs away. That needs a preregistered rule, cue rates with a source,
+   and a decision on what ORN firing rate an odour means.
+
 ## 2026-12-26 — Gate 4 candidates: both action-dependent rule forms solve the task abstractly; action-contingency is the necessary ingredient (abstract simulation, no brain model, no gate pass)
 
 Question: do the two rule forms named in `docs/PROTOCOL.md` gate 4 (cue×action conjunctive eligibility; two compartments with

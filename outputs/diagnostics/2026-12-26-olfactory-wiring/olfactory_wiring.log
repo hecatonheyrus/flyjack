@@ -1,0 +1,38 @@
+ORN 2639 cells in 54 glomeruli; ALPN 686; ALLN 420; KC 4064
+ORN excitatory efficacy onto: ALPN 138290 | ALLN 174145 | KC 0 (direct)
+for comparison, all visual cells onto KC: 2937 (2026-12-14)
+
+one-volley threshold 44 units. Top glomeruli by attributable KC drive:
+glomerulus     ORNs  KC units KCs>=thr median KC  max KC
+ORN_DP1m         31      3454        0      0.00    14.5
+ORN_DM1          74      3364        0      0.00    14.9
+ORN_VA2          83      2566        0      0.00    12.5
+ORN_DC1          32      2397        0      0.00     9.6
+ORN_DM6          58      2208        0      0.00    13.5
+ORN_DA1         204      2194        0      0.00    12.6
+ORN_DM2          54      2170        0      0.00    12.0
+ORN_VM5d         84      2023        0      0.00     9.7
+ORN_DL1          83      1747        0      0.00     9.8
+ORN_DM4          32      1714        0      0.00     9.1
+ORN_DL2v         23      1686        0      0.00     8.6
+ORN_DP1l         33      1575        0      0.00     6.8
+
+Jaccard overlap of the top-200 KCs by attributable drive (wiring proxy for gate 1):
+  ORN_DP1m     vs ORN_DM1      J=0.03
+  ORN_DP1m     vs ORN_VA2      J=0.02
+  ORN_DP1m     vs ORN_DC1      J=0.03
+  ORN_DP1m     vs ORN_DM6      J=0.02
+  ORN_DP1m     vs ORN_DA1      J=0.01
+  ORN_DM1      vs ORN_VA2      J=0.04
+  ORN_DM1      vs ORN_DC1      J=0.03
+  ORN_DM1      vs ORN_DM6      J=0.04
+  ORN_DM1      vs ORN_DA1      J=0.01
+  ORN_VA2      vs ORN_DC1      J=0.02
+  ORN_VA2      vs ORN_DM6      J=0.03
+  ORN_VA2      vs ORN_DA1      J=0.04
+  ORN_DC1      vs ORN_DM6      J=0.04
+  ORN_DC1      vs ORN_DA1      J=0.01
+  ORN_DM6      vs ORN_DA1      J=0.05
+
+all glomeruli together: median KC 15.9 units, KCs >= threshold 0 of 4064 (0.0%)
+median KC excitatory input from ALPNs overall: 36.9 units (KCg-m, 2026-12-14); median KC needs ALPNs at about 38 Hz to reach threshold
