@@ -1,6 +1,6 @@
 # Flyjack: why the learning experiment was not run
 
-Status: **draft, 2026-12-21.** Dates in brackets refer to entries in [RESULTS.md](RESULTS.md), which holds the full record, including
+Status: **draft, updated 2026-12-26.** Dates in brackets refer to entries in [RESULTS.md](RESULTS.md), which holds the full record, including
 failed and stopped runs. The planned experiment is in [PROTOCOL.md](PROTOCOL.md).
 
 ## Summary
@@ -68,9 +68,25 @@ and the descending pair DNg33 active. Cutting the antennal-lobe connections does
 - In an abstract simulation of 200,000 hands, every cue ended up with the same action. The learning measure D, the difference in HIT
   probability between the two cues, was −0.01 or 0.00 [2026-12-07].
 - One fixed mapping still lost less money (−15.2% per hand against −30.2% without learning), with no discrimination between cues at all.
-  **Better returns alone would not have shown learning.**
+  **Better returns alone would not have shown learning.** The other mapping of the same rule loses −64.3%, twice as much as not learning
+  at all [2026-12-26]. Return misleads in both directions.
 
 This would block the experiment even if findings 1 and 2 were solved.
+
+**What the rule would need.** Two rule forms were tested in the same abstract simulation, with the action term added and nothing else
+changed [2026-12-26]: eligibility tagged by the action taken (D = +0.61) and two compartments driving opposite actions, with punishment
+applied to the one for the action taken (D = +0.48), against D ≈ 0 for the v6 rule and +1.00 for perfect play. Neither needs reward;
+punishment is enough, provided it knows which action was taken. Removing only the action term from the second rule collapses it to
+D = 0.00, exactly matching no learning, so **action-contingency, not the number of compartments, is what the v6 rule lacks.**
+
+These are results about rule forms in an abstract simulation, not about the fly and not a gate pass. Whether either exists at
+KC → MBON synapses was not checked against any source. Two further limits showed up:
+
+- **Most of the learning is on one cue.** The two-compartment rule never moves HIGH off chance. Hitting at LOW turns the hand into MID,
+  so HIGH is the credited cue only when the player stands there. A rule form can pass this check and still learn half the task.
+- **A deterministic decoder can't explore.** The simulation chooses stochastically. The protocol's decoder compares spike counts, so for
+  a given cue the action never varies, and no action-dependent rule can sample the alternative. This is a second requirement, separate
+  from the plasticity rule, and it is not in the protocol.
 
 ## Interpretation
 
@@ -110,8 +126,10 @@ result. They showed several loops and no such fix.
 
 1. A stable resting state, from one published mechanism applied uniformly (for example adaptation in all neurons), without a separate fix for each loop.
 2. KC responses to the two cues that are sparse, distinct and recover, across seeds and platforms.
-3. A plasticity model that can depend on the action, validated separately.
-4. Readout cells that fire and respond to changes at MBON11.
+3. A plasticity model that can depend on the action, validated separately. Two forms are now known to work in an abstract simulation
+   [2026-12-26]; what is missing is evidence that either exists in the fly.
+4. A source of variation in the action, since a deterministic decoder gives an action-dependent rule nothing to compare against.
+5. Readout cells that fire and respond to changes at MBON11.
 
 Each needs its own literature check and preregistration. Only then would the protocol's five-arm experiment be worth running.
 
