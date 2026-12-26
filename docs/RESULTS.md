@@ -2,6 +2,37 @@
 
 Newest first. Every run is kept, including failures.
 
+## 2026-12-26 — T4/T5 motion output barely reaches the cells that feed the KCs, so HRC filtering wouldn't fix the vision gate (wiring only, no simulation)
+
+Question: could Hassenstein-Reichardt correlator (HRC) filtering, as in Behnia et al. 2014 (`docs/PHYSIOLOGY.md`), improve the results?
+doomfly `a568b66`, v6 calibrated brain, read only. Script and output: `outputs/diagnostics/2026-12-26-t4t5-kc-wiring/`. A measurement
+with no criterion and no preregistration. The simulation stopping rule of 2026-12-21 still applies; nothing was simulated.
+
+Method: for the visual cells with excitatory synapses onto KCs, the share of their input that traces back to a source in exactly 1, 2 or 3
+steps, averaged with each cell weighted by its efficacy onto KCs. Shares ignore sign, so they show reach, not activity.
+
+| Steps back | From T4/T5 (13,580 cells) | From Mi1, Tm3, Tm1, Tm2 (7,370 cells) | Reference: T4/T5 onto HS/VS |
+|---|---|---|---|
+| 1 | 0.01% | 0.09% | 79.2% |
+| 2 | 0.38% | 1.48% | 20.3% |
+| 3 | 0.95% | 3.30% | 16.4% |
+
+### Verdict
+
+**T4/T5 have no direct synapses onto KCs, and supply under 1% of the input to the visual cells that do, at each of 1–3 steps.** The
+HS/VS reference shows that the method finds a strong T4/T5 target where one is known.
+
+### Interpretation
+
+- **The task cues don't move.** A basic opponent HRC with linear inputs gives zero for a static half-field switched on or off, so it
+  can't tell LOW from HIGH (argument from the equations, not a run).
+- Moving cues would give an HRC a signal, but they change the protocol, and the route to the KCs stays weak.
+- The four medulla types reach further than T4/T5, but their share is small too. Imposing their recorded responses would bypass the early visual
+  path; whether that drives any KC is untested, and it couldn't count as passing the light-step benchmark.
+- An HRC doesn't address the other blocks: weak visual input per KC, no stable resting state, and a learning rule with no action term.
+- **Limits.** Efficacies come from the model's uniform rule. Routes longer than 3 steps weren't measured. A small share doesn't prove
+  that a path can't matter.
+
 ## 2026-12-21 — Loop cuts: the precursor is several loops, not one; DNg33 and the central complex each hold themselves (diagnostic only, no model change)
 
 doomfly `v7-medulla-baseline`, driver `doom_learning_v7/loop_cuts.py` (on top of 36e7612). Rule, predictions and hashes, written before any
