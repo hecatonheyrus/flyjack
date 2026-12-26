@@ -39,6 +39,34 @@ details (blockers used, coupling coefficients, connection rates) are unconfirmed
 3. Schlegel, Bates et al. 2021, *eLife* 66018: hemibrain olfactory connectome, antennal-lobe local neuron types
    (cross-check lLN1_bc / lLN2X12 identity with the krasavietz eLNs).
 
+## Olfactory receptor neurons: firing rates — checked 2026-12-26
+
+Question: what ORN firing rate should an odour cue produce, and what baseline should the antennal lobe sit at?
+
+**Depth of check: collected by a delegated fetch agent, not read in full by hand.** Full tables, quotes and the access route are in
+`outputs/diagnostics/2026-12-26-olfactory-cue-gate/sources.md`.
+
+| Quantity | Value | Source |
+|---|---|---|
+| Spontaneous rate | **8 spikes/s** mean, ~1-30 across types | Wilson 2013, *Annu Rev Neurosci* 36:217-241 ([PMC3933953](https://pmc.ncbi.nlm.nih.gov/articles/PMC3933953/)), citing de Bruyne et al. 1999, 2001 (those **not retrieved**) |
+| Typical evoked, sustained | **< 50 spikes/s** | Wilson 2013; corroborated by Seki et al. 2017 ([PMC5493115](https://pmc.ncbi.nlm.nih.gov/articles/PMC5493115/)) and Gorur-Shandilya et al. 2017, *eLife* 27670 |
+| "Strong" evoked | > 100 spikes/s | Hallem, Ho & Carlson 2004, *Cell* 117:965-979 (their own threshold) |
+| Maximum | ~300 spikes/s (290 observed) | Olsen et al. 2010 ([PMC2866644](https://pmc.ncbi.nlm.nih.gov/articles/PMC2866644/)); Hallem & Carlson 2006 itself **abstract only** |
+| Peak latency | **100-300 ms** after onset | Bhandawat et al. 2007, *Nat Neurosci* 10:1474-1482. PNs peak faster; ORNs do not |
+| Channels per odour | **~4-8 of ~50**, concentration-dependent | Hallem, Ho & Carlson 2004; Seki et al. 2017. No source states "N of 54" |
+| Adaptation in a 1 s pulse | Present; peak-to-steady ratio **< 1.7**, exact value not in any text | Wilson 2013; Nagel & Wilson 2011 ([PMC3030680](https://pmc.ncbi.nlm.nih.gov/articles/PMC3030680/)) |
+
+**What it settles for the model:** the v6 network cannot produce any ORN rate between 0 and 44 Hz (2026-12-26 sweep), so it cannot
+have the 8 Hz spontaneous rate the fly has, and its antennal lobe starts from silence. Its cue is a step with neither the
+100-300 ms rise nor the within-pulse adaptation. 44.2 Hz is inside the measured evoked band, so the cue strength itself is sound.
+
+**Citation correction.** Hallem & Carlson 2006, *Cell* 125:143-160 is **"Coding of odors by a receptor repertoire"**. "The
+molecular basis of odor coding in the Drosophila antenna" is Hallem, Ho & Carlson 2004, *Cell* 117:965-979.
+
+**Access note.** PMC, Europe PMC, the EBI REST endpoint, cell.com and jneurosci.org all refuse automated fetches, but **NCBI
+E-utilities works**: `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=<numeric PMCID>&retmode=xml`. Several
+earlier entries here record papers abandoned as unreachable; they may be retrievable this way.
+
 ## Medulla columnar neurons of the ON and OFF pathways — checked 2026-12-15
 
 Question (RESULTS 2026-12-15): the model's Mi1, Tm3, Mi4, Mi9, Tm2 and Tm9 are silent in the dark and during

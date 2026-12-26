@@ -1,0 +1,18 @@
+== cue none seed 1
+   KCs active 0 (0.0%), KC spikes cue 0, last second 0, 70.3 s
+== cue A seed 1
+   KCs active 1651 (40.6%), KC spikes cue 11091, last second 8753, 214.5 s
+== cue B seed 1
+   KCs active 1638 (40.3%), KC spikes cue 11151, last second 9011, 158.4 s
+== cue none seed 2
+   KCs active 0 (0.0%), KC spikes cue 0, last second 0, 59.5 s
+== cue A seed 2
+   KCs active 1645 (40.5%), KC spikes cue 10939, last second 8895, 155.8 s
+== cue B seed 2
+   KCs active 1687 (41.5%), KC spikes cue 11532, last second 8894, 167.0 s
+== cue none seed 3
+   KCs active 0 (0.0%), KC spikes cue 0, last second 0, 80.9 s
+== cue A seed 3
+   KCs active 1641 (40.4%), KC spikes cue 11066, last second 9164, 267.0 s
+== cue B seed 3
+   KCs active 1662 (40.9%), KC spikes cue 11316, last second 9108, 228.4 s

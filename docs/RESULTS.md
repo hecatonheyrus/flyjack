@@ -2,6 +2,75 @@
 
 Newest first. Every run is kept, including failures.
 
+## 2026-12-26 — Odour cues fail the gate on all four criteria: the two cues drive almost the same KCs, because the runaway overwrites the odour code (stopping rule reopened for this run, then applied again)
+
+The user reopened the 2026-12-21 stopping rule on 2026-12-26 for this run. doomfly `a568b66`, **v6** calibrated brain, no engine
+change; odour delivered through the existing `stimulation` argument, screen black throughout. Preregistration, hashed before the
+runs, with driver, sweep, logs, per-run records and verdict: `outputs/diagnostics/2026-12-26-olfactory-cue-gate/`. Sources for the
+drive, which arrived after launch: `sources.md`. 9 runs: cues A, B and no-cue, seeds 1-3, 6 s each.
+
+### Drive calibration (sweep, run before the gate runs)
+
+**The model has no low ORN rate.** Output jumps from silence to 44 Hz between currents 6 and 8; achievable rates are {0, 44, 57, 68} Hz.
+
+| ORN current | ORN Hz | ALPN Hz | ALLN Hz | Total spikes per 100 ms |
+|---|---|---|---|---|
+| 0, 2, 4, 6 | 0 | 0 | 0 | 26,773 |
+| **8 (used)** | **44.2** | **142.3** | **190.9** | **95,820** |
+| 12 | 68.4 | 150.5 | 196.0 | 106,419 |
+
+Cue current 8 was chosen because 44.2 Hz is the only achievable rate inside the measured "typical evoked, below 50 spikes/s" band
+(Wilson 2013, full text). Spontaneous current 0 was forced: real ORNs fire at about 8 Hz with no odour, and this model cannot
+produce it, so the lead-in and recovery windows are **not physiological**.
+
+### Results
+
+| Measure | Cue A, seeds 1-3 | Cue B, seeds 1-3 | No cue | Criterion |
+|---|---|---|---|---|
+| KCs active in cue | 40.6, 40.5, 40.4% | 40.3, 41.5, 40.9% | 0% | 0.5-15% — **fail** |
+| **A vs B KC Jaccard** | **0.899, 0.903, 0.891** | | — | < 0.5 — **fail** |
+| KC spikes, last recovery second | 8,753, 8,895, 9,164 | 9,011, 8,894, 9,108 | 0, 0, 0 | <= 2 x baseline + 50 — **fail** |
+| Total spikes, last recovery second | ~790,000 | 790,000-816,000 | 267,568-267,697 | <= 1.05 x baseline — **fail** (2.95x) |
+
+### Verdict
+
+**Gate 1 fails on all four criteria, in 3 of 3 seeds.** The decisive number is the overlap: **the two cues activate almost the same
+KCs (Jaccard 0.90), where the wiring predicted almost disjoint sets (0.008, 2026-12-26).** The odour-specific code the connectome
+offers is not what the network expresses.
+
+### Predictions
+
+1. **Held.** Both cues activate KCs above 0.5%: about 40%.
+2. **Failed, and this is the finding.** Separation was predicted to pass with Jaccard < 0.2. It is 0.89-0.90.
+3. **Held.** Sparseness fails high: about 40% against the 15% limit, for both cues.
+4. **Held.** The quiet-network criterion fails for both cues in 3 of 3 seeds, at 2.95x the no-cue baseline.
+5. **Failed as stated.** Gate 1 was predicted to fail on the network state but pass on the cue code. It fails on both.
+
+### Interpretation
+
+- **The runaway overwrites the cue code.** About 1,650 KCs fire whichever cue is given. The earlier visual runaway reached a
+  closely matching state: 1,464 KCs (36%) and about 9,287 KC spikes in the last recovery second for right_blue (2026-12-08),
+  against about 1,650 KCs (40%) and about 9,000 here. **The same end state is reached from a different sensory modality**, which
+  supports the 2026-12-21 reading that the latching is general rather than a property of the visual path.
+- **Changing the cue cannot fix finding 1 while finding 2 stands.** The visual cues failed because almost nothing reached the KCs;
+  the odour cues fail because far too much does, and none of it is cue-specific. Both failures are downstream of the same unstable
+  network. Finding 2 is therefore the blocking problem, not one of three parallel ones.
+- **The wiring proxy was a poor predictor of the active code, by two orders of magnitude** (0.008 against 0.90). Static efficacy
+  says which KCs could be addressed; it says nothing under runaway. Earlier wiring-only conclusions in this log should be read
+  with that in mind.
+- **The drive is harsher than a real odour in two ways now named with sources:** the lead-in is 8 Hz too quiet, and the cue is a
+  step with no adaptation and no 100-300 ms rise to peak (`sources.md`). A gentler, adapting cue from a non-silent baseline is a
+  different experiment, and would need the engine to produce sub-44 Hz ORN rates at all.
+- **Limits.** 3 seeds, one host, one cue rate, one cue size (6 glomeruli), 6 s runs, v6 only. The cue sets were chosen by a fixed
+  rule from the wiring, not from any odour. No claim is made about flies.
+
+### Stopping rule: applied
+
+The preregistration said that if prediction 4 held, stop and record, and specifically **not** to cut the LN -> LN edges, raise APL
+inhibition or lower the cue rate to make the criteria pass. Prediction 4 held in 3 of 3 seeds. **No further runs.** The question
+this leaves is the one already stated on 2026-12-21: whether a single published, uniform mechanism removes the latching across the
+whole network. That is a new model version with its own literature check and preregistration.
+
 ## 2026-12-26 — Odour cues: the olfactory route into the KCs is strong and gives distinct codes, but it drives the runaway circuit harder than the projection path (wiring only, no simulation)
 
 Question (user, 2026-12-26): can odour cues replace the visual cues that fail the vision gate? doomfly `a568b66`, v6 calibrated brain,

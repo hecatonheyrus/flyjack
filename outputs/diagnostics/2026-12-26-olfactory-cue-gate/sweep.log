@@ -1,0 +1,7 @@
+{'current': 0.0, 'orn_hz': 0.0, 'alpn_hz': 0.0, 'alln_hz': 0.0, 'kc_hz': 0.0, 'total_spikes_per_100ms': 26773}
+{'current': 2.0, 'orn_hz': 0.0, 'alpn_hz': 0.0, 'alln_hz': 0.0, 'kc_hz': 0.0, 'total_spikes_per_100ms': 26773}
+{'current': 4.0, 'orn_hz': 0.0, 'alpn_hz': 0.0, 'alln_hz': 0.0, 'kc_hz': 0.0, 'total_spikes_per_100ms': 26773}
+{'current': 6.0, 'orn_hz': 0.0, 'alpn_hz': 0.0, 'alln_hz': 0.0, 'kc_hz': 0.0, 'total_spikes_per_100ms': 26773}
+{'current': 8.0, 'orn_hz': 44.24, 'alpn_hz': 142.32, 'alln_hz': 190.86, 'kc_hz': 3.32, 'total_spikes_per_100ms': 95820}
+{'current': 10.0, 'orn_hz': 56.7, 'alpn_hz': 147.1, 'alln_hz': 193.7, 'kc_hz': 3.41, 'total_spikes_per_100ms': 100646}
+{'current': 12.0, 'orn_hz': 68.38, 'alpn_hz': 150.54, 'alln_hz': 196.04, 'kc_hz': 3.76, 'total_spikes_per_100ms': 106419}

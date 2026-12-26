@@ -1,0 +1,62 @@
+{
+ "criteria": {
+  "1_sparseness": false,
+  "2_separation": false,
+  "3_recovery": false,
+  "4_quiet_network": false
+ },
+ "per_run": {
+  "A": {
+   "kc_fraction": [
+    0.4062,
+    0.4048,
+    0.4038
+   ],
+   "kc_spikes_last_second": [
+    8753,
+    8895,
+    9164
+   ],
+   "late_total": [
+    788095,
+    791683,
+    792281
+   ]
+  },
+  "B": {
+   "kc_fraction": [
+    0.4031,
+    0.4151,
+    0.409
+   ],
+   "kc_spikes_last_second": [
+    9011,
+    8894,
+    9108
+   ],
+   "late_total": [
+    790513,
+    816343,
+    794291
+   ]
+  },
+  "none": {
+   "kc_spikes_last_second": [
+    0,
+    0,
+    0
+   ],
+   "late_total": [
+    267576,
+    267697,
+    267568
+   ]
+  }
+ },
+ "jaccard": [
+  0.899,
+  0.903,
+  0.891
+ ],
+ "gate_1_passes": false
+}
